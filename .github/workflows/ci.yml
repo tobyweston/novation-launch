@@ -29,13 +29,14 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      - if: github.ref == 'refs/heads/main'
+      # GitHub Pages needs a public repo on the free plan, so only deploy once it is public.
+      - if: github.ref == 'refs/heads/main' && !github.event.repository.private
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
     needs: check
     runs-on: ubuntu-latest
     permissions:
