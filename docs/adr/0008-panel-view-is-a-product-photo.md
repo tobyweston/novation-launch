@@ -6,6 +6,8 @@ The photo looks like the Device in front of the learner: real labels, staggered 
 
 The Panel Map (`src/panel/circuitTracks.ts`) stays as the list of Controls, with their names, labels, Shift functions and shapes. Lessons still name Controls and never use screen positions.
 
+The sockets and power button on the back are shown the same way, on a rear photo. Their names, labels and spots are in `src/panel/circuitTracksRear.ts`, apart from the Panel Map, so the panel reference and MIDI capture pages don't list them.
+
 ## Considered Options
 
 - **Keep the schematic (ADR 0007).** Rejected: harder to match to the real Device than the photo.

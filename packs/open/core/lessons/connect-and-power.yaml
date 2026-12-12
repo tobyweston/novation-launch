@@ -17,6 +17,7 @@ steps:
   - id: power
     title: Plug in the power
     kind: self-tick
+    highlight: [usb-c, power-button]
     instructions: |
       Connect the USB cable from the power adapter to the **USB-C port on the back** of the Circuit
       Tracks, and plug the adapter into the wall.
@@ -36,6 +37,7 @@ steps:
   - id: audio
     title: Connect your headphones or speakers
     kind: self-tick
+    highlight: [headphones, out-left, out-right]
     instructions: |
       On the back panel, either:
 
@@ -48,6 +50,7 @@ steps:
   - id: switch-on
     title: Switch on
     kind: self-tick
+    highlight: [power-button]
     instructions: |
       Press and hold the **power button** on the back for about a second. (It needs a long press so you
       can't switch it on or off by accident.)
@@ -78,6 +81,7 @@ steps:
     title: Connect other MIDI gear
     kind: self-tick
     optional: true
+    highlight: [midi-in, midi-out, midi-thru]
     instructions: |
       If you have other synths or controllers, the back panel has **MIDI In**, **Out** and **Thru** on
       standard 5-pin DIN sockets. Use them to play other gear from the Circuit Tracks' MIDI tracks, or
@@ -86,6 +90,7 @@ steps:
     title: Sync with analogue gear
     kind: self-tick
     optional: true
+    highlight: [sync-out]
     instructions: |
       The **Sync** socket on the back (3.5 mm) sends a clock pulse that follows the tempo, for keeping
       analogue gear such as a modular system or drum machine in time. By default it sends two pulses
@@ -94,6 +99,7 @@ steps:
     title: Record into a computer
     kind: self-tick
     optional: true
+    highlight: [out-left, out-right]
     instructions: |
       The USB connection carries MIDI, not audio. To record the Circuit Tracks into your computer,
       connect its **main outputs** to an audio interface.
@@ -101,6 +107,7 @@ steps:
     title: Bring in other sounds
     kind: self-tick
     optional: true
+    highlight: [input-1, input-2]
     instructions: |
       **Inputs 1 and 2** on the back take line-level audio from other gear. That sound is mixed with the
       Circuit Tracks' own sounds and can go through its effects.

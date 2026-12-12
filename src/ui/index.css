@@ -1201,6 +1201,10 @@ p {
   border-radius: var(--radius);
 }
 
+.highlight-photo + .highlight-photo {
+  margin-top: 1rem;
+}
+
 .highlight-photo .dim {
   fill: rgb(0 0 0 / 0.6);
 }

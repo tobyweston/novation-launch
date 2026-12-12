@@ -38,11 +38,11 @@ One of the Device's 64 sample slots, played by a Drum Device Track.
 _Avoid_: drum patch, kit
 
 **Control**:
-A named physical control on the Device, such as a pad, button or knob (for example `shift`, `pad-17`, `macro-1`). Lessons refer to Controls by name, never by screen position.
+A named physical control on the Device, such as a pad, button, knob or rear socket (for example `shift`, `pad-17`, `macro-1`, `usb-c`). Lessons refer to Controls by name, never by screen position.
 _Avoid_: button (for knobs and pads), hotspot
 
 **Panel Map**:
-The list of every Control on the Device's panel, with its name, label, Shift function and place.
+The list of every Control on the Device's top panel, with its name, label, Shift function and place.
 _Avoid_: hotspot map, image map
 
 **Firmware Target**:

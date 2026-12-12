@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
+import { rearControls } from '../panel/circuitTracksRear.ts'
 import { formatLoadError, loadPacks } from './load.ts'
 import { toSong } from './target.ts'
 
@@ -22,7 +23,10 @@ describe('the packs in this repo', () => {
   })
 
   it('only highlight Controls that are on the Panel Map', () => {
-    const known = new Set(circuitTracksPanel.controls.map((c) => c.id))
+    const known = new Set([
+      ...circuitTracksPanel.controls.map((c) => c.id),
+      ...Object.keys(rearControls),
+    ])
     const unknown = Object.values(catalog.lessons).flatMap((lesson) =>
       lesson.steps.flatMap((step) =>
         (step.highlight ?? [])

@@ -22,6 +22,7 @@ steps:
   - id: plug-in
     title: Plug in and switch on
     kind: self-tick
+    highlight: [usb-c, power-button]
     instructions: |
       Connect the Circuit Tracks to your computer with its USB cable (as you did for Easy Start and
       Components) and switch it on.
@@ -46,6 +47,7 @@ steps:
     title: Unplug and plug back in
     kind: self-tick
     optional: true
+    highlight: [usb-c]
     instructions: |
       Unplug the USB cable and watch the status at the top of the page change, then plug it back in.
       The app reconnects on its own.

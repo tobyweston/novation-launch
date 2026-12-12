@@ -33,6 +33,7 @@ steps:
   - id: connect-computer
     title: Connect to your computer
     kind: self-tick
+    highlight: [usb-c]
     instructions: |
       Unplug the USB cable from the power adapter and plug it into a USB port on your computer instead.
       The Circuit Tracks is powered (and charges) from the computer, and the computer can now talk to

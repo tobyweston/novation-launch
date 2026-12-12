@@ -4,6 +4,7 @@ import { matchesExpectation } from '../device/match.ts'
 import type { Catalog } from '../lessons/load.ts'
 import type { Lesson, Step } from '../lessons/schema.ts'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
+import { rearControls } from '../panel/circuitTracksRear.ts'
 import { findControl } from '../panel/panelMap.ts'
 import {
   completeStep,
@@ -395,8 +396,13 @@ function StepCard({
         <figure className="step-panel">
           <HighlightPhoto highlight={step.highlight} />
           <figcaption>
-            Lit: the controls for this step. <a href="#/panel">Open the panel reference</a>. Photo:
-            Novation.
+            Lit: the controls for this step.{' '}
+            {step.highlight.some((id) => !rearControls[id]) && (
+              <>
+                <a href="#/panel">Open the panel reference</a>.{' '}
+              </>
+            )}
+            Photo: Novation.
           </figcaption>
         </figure>
       )}

@@ -40,6 +40,7 @@ steps:
   - id: own-audio
     title: Get headphones or a cable ready
     kind: self-tick
+    highlight: [headphones, out-left, out-right]
     instructions: |
       There are no headphones or audio cables in the box. To hear the Circuit Tracks you need either:
 
