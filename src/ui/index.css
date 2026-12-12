@@ -1047,6 +1047,24 @@ p {
   max-width: 40rem;
 }
 
+/* Side by side once both fit: the text takes what the photo leaves (about half at full width,
+   capped at a readable line length) and the photo sits against the right edge. */
+@media (min-width: 64rem) {
+  .step-layout.with-panel {
+    display: grid;
+    grid-template-columns: minmax(24rem, 1fr) minmax(0, 600px);
+  }
+
+  .step-layout.with-panel .step-card {
+    max-width: 40rem;
+  }
+
+  .step-layout.with-panel .step-panel {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
 /* The Step title takes focus when a new Step appears; it isn't a control, so no ring. */
 .step-card h2:focus {
   outline: none;
