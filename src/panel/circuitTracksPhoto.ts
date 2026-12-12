@@ -85,3 +85,6 @@ export const photoSpots: Record<string, PhotoSpot> = {
     ]),
   ),
 }
+
+/** The part of the photo the Device fills, without the black border around it. */
+export const PHOTO_CROP = { x: 0, y: 12, w: 1532, h: 1358 }

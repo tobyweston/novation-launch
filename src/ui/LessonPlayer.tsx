@@ -17,7 +17,7 @@ import {
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { HearTarget } from './HearTarget.tsx'
 import { pathOf } from './learning.ts'
-import { PanelView } from './PanelView.tsx'
+import { LessonPhoto } from './LessonPhoto.tsx'
 import { genreHref, learnHref, lessonHref } from './useHashRoute.ts'
 
 type Props = {
@@ -385,9 +385,10 @@ function StepCard({
 
       {step.highlight && (
         <figure className="step-panel">
-          <PanelView highlight={step.highlight} />
+          <LessonPhoto highlight={step.highlight} />
           <figcaption>
-            Lit: the controls for this step. <a href="#/panel">Open the panel reference</a>
+            Lit: the controls for this step. <a href="#/panel">Open the panel reference</a>. Photo:
+            Novation.
           </figcaption>
         </figure>
       )}

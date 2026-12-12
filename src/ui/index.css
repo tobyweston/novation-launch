@@ -1174,6 +1174,26 @@ p {
   margin: 0;
 }
 
+/* Sized to match the height of the schematic it replaced, so the Step text stays put. */
+.lesson-photo {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.lesson-photo .dim {
+  fill: rgb(0 0 0 / 0.6);
+}
+
+.lesson-photo .ring {
+  fill: rgb(255 178 63 / 0.14);
+  stroke: var(--amber);
+  stroke-width: 7;
+  filter: drop-shadow(0 0 10px rgb(255 178 63 / 0.75));
+}
+
 .step-panel figcaption {
   margin-top: 0.75rem;
   font-size: 0.85rem;
