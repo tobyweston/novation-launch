@@ -70,15 +70,20 @@ Claude may use its available native capabilities to produce a storyboard, animat
 preview for review. Do not imply that a preview is a finished production video, or assume a
 particular video-generation capability is available. If the desired quality exceeds the available
 tools, explain the gap and recommend a practical external production workflow, including costs,
-asset and hardware requirements, and the steps requiring human involvement. The user cannot manually model or animate in Blender or
-similar tools, so prioritise workflows an AI agent can execute or straightforward hosted tools
-that require only simple user actions. Do not make manual 3D production a prerequisite.
+asset and hardware requirements, and the steps requiring human involvement. The user cannot
+manually model or animate in Blender or similar tools, so prioritise workflows an AI agent can
+execute or straightforward hosted tools that require only simple user actions. Do not make manual
+3D production a prerequisite.
 
 Suggested options to evaluate:
 
-- **AI video generation:** evaluate [Runway](https://runwayml.com/product/) for image-to-video
-  generation and editing, and compare it with other currently available tools for reference-image
-  fidelity, cinematic motion, access, cost and usage rights.
+- **Preferred AI video tool:** evaluate [Higgsfield](https://higgsfield.ai/) first for
+  reference-driven cinematic video generation, including its
+  [Claude integration](https://higgsfield.ai/mcp?tab=claude) where available. Confirm access,
+  costs, usage rights and whether it preserves the device accurately before committing to it.
+- **Alternative:** compare [Runway](https://runwayml.com/product/) and other currently available
+  tools for reference-image fidelity, cinematic motion, access, cost and usage rights if
+  Higgsfield cannot meet the brief.
 - **Accuracy-first fallback:** if generated footage distorts the hardware, animate an approved
   product image with agent-created camera movement and compositing, or use licensed footage.
   Be clear about any remaining limitations rather than presenting a mockup as finished video.
