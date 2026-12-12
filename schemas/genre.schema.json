@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "history": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tempo": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 300
+        },
+        "max": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 300
+        }
+      },
+      "required": ["min", "max"],
+      "additionalProperties": false
+    },
+    "swing": {
+      "type": "string"
+    },
+    "gear": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "signaturePatterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["name", "description"],
+        "additionalProperties": false
+      }
+    },
+    "referenceTracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artist": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": ["artist", "title"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "history",
+    "tempo",
+    "gear",
+    "signaturePatterns",
+    "referenceTracks"
+  ],
+  "additionalProperties": false
+}

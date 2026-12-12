@@ -18,9 +18,10 @@ npm install
 npm run dev       # start the app at http://localhost:5173
 npm test          # run the tests once (npm run test:watch to keep watching)
 npm run check     # lint, format check, tests and build: what CI runs
+npm run schemas   # regenerate schemas/ after changing src/lessons/schema.ts
 ```
 
-Pushes to `main` run CI and deploy to GitHub Pages.
+Lesson content lives in [`packs/`](packs/README.md). Pushes to `main` run CI and deploy to GitHub Pages.
 
 ## Licence
 

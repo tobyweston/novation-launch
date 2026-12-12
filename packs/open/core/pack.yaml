@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../../../schemas/pack.schema.json
+id: core
+title: Core lessons
+visibility: open
+description: Getting started, Skill Lessons and genre Paths for the Circuit Tracks.

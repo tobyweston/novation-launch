@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { App } from './App.tsx'
 
@@ -10,8 +10,9 @@ describe('App', () => {
     ).toBeInTheDocument()
   })
 
-  it('points the learner at the Getting started Path', () => {
+  it('shows the Getting started Path and its lessons from the bundled packs', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: 'Getting started' })).toBeInTheDocument()
+    const path = screen.getByRole('region', { name: 'Getting started' })
+    expect(within(path).getByRole('listitem', { name: /Unboxing/ })).toBeInTheDocument()
   })
 })

@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["skill", "track-build"]
+    },
+    "status": {
+      "default": "draft",
+      "description": "\"ready\" once checked on a real Device.",
+      "type": "string",
+      "enum": ["draft", "ready"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "genre": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "firmwareTarget": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Device firmware the Lesson was checked against, or \"latest\"."
+    },
+    "soundPack": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "\"factory\" for the Device's factory sounds, otherwise a downloadable pack."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "description": "Where to download the pack.",
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "skills": {
+      "default": {
+        "teaches": [],
+        "requires": []
+      },
+      "type": "object",
+      "properties": {
+        "teaches": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "requires": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instructions": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What to do, in our own words. Markdown."
+              },
+              "optional": {
+                "default": false,
+                "description": "Optional Steps can be skipped.",
+                "type": "boolean"
+              },
+              "highlight": {
+                "description": "Controls to highlight on the panel view.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["label", "url"],
+                  "additionalProperties": false
+                }
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "youtubeId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{11}$"
+                  },
+                  "start": {
+                    "default": 0,
+                    "description": "Start time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "description": "End time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["youtubeId"],
+                "additionalProperties": false
+              },
+              "kind": {
+                "type": "string",
+                "const": "self-tick"
+              }
+            },
+            "required": ["id", "instructions", "kind"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instructions": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What to do, in our own words. Markdown."
+              },
+              "optional": {
+                "default": false,
+                "description": "Optional Steps can be skipped.",
+                "type": "boolean"
+              },
+              "highlight": {
+                "description": "Controls to highlight on the panel view.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["label", "url"],
+                  "additionalProperties": false
+                }
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "youtubeId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{11}$"
+                  },
+                  "start": {
+                    "default": 0,
+                    "description": "Start time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "description": "End time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["youtubeId"],
+                "additionalProperties": false
+              },
+              "kind": {
+                "type": "string",
+                "const": "detected"
+              },
+              "expect": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "device-connected"
+                      }
+                    },
+                    "required": ["type"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "note-on"
+                      },
+                      "channel": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16,
+                        "description": "MIDI channel, 1–16"
+                      },
+                      "note": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      }
+                    },
+                    "required": ["type"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "cc"
+                      },
+                      "channel": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16,
+                        "description": "MIDI channel, 1–16"
+                      },
+                      "controller": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      }
+                    },
+                    "required": ["type"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "program-change"
+                      },
+                      "channel": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 16,
+                        "description": "MIDI channel, 1–16"
+                      },
+                      "program": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 127
+                      }
+                    },
+                    "required": ["type"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": ["id", "instructions", "kind", "expect"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instructions": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What to do, in our own words. Markdown."
+              },
+              "optional": {
+                "default": false,
+                "description": "Optional Steps can be skipped.",
+                "type": "boolean"
+              },
+              "highlight": {
+                "description": "Controls to highlight on the panel view.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["label", "url"],
+                  "additionalProperties": false
+                }
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "youtubeId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{11}$"
+                  },
+                  "start": {
+                    "default": 0,
+                    "description": "Start time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "description": "End time in seconds",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["youtubeId"],
+                "additionalProperties": false
+              },
+              "kind": {
+                "type": "string",
+                "const": "applied"
+              },
+              "apply": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "note-on"
+                        },
+                        "channel": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16,
+                          "description": "MIDI channel, 1–16"
+                        },
+                        "note": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 127
+                        },
+                        "velocity": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 127
+                        }
+                      },
+                      "required": ["type", "channel", "note", "velocity"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "cc"
+                        },
+                        "channel": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16,
+                          "description": "MIDI channel, 1–16"
+                        },
+                        "controller": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 127
+                        },
+                        "value": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 127
+                        }
+                      },
+                      "required": ["type", "channel", "controller", "value"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "program-change"
+                        },
+                        "channel": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 16,
+                          "description": "MIDI channel, 1–16"
+                        },
+                        "program": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 127
+                        }
+                      },
+                      "required": ["type", "channel", "program"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "required": ["id", "instructions", "kind", "apply"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": ["id", "title", "kind", "summary", "firmwareTarget", "soundPack", "steps"],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: unboxing
+title: Unboxing
+kind: skill
+status: draft
+summary: Check what's in the box, and what you need that isn't.
+estimatedMinutes: 5
+firmwareTarget: latest
+soundPack: { id: factory }
+skills:
+  teaches: [unboxing]
+steps:
+  - id: check-contents
+    kind: self-tick
+    instructions: |
+      Open the box and check you have everything:
+
+      - the Circuit Tracks
+      - a USB-A to USB-C cable
+      - a USB power adapter
+      - a safety information sheet
+  - id: own-audio
+    kind: self-tick
+    instructions: |
+      There are no headphones or audio cables in the box. To hear the Circuit Tracks you need
+      headphones, or a cable from its main outputs to powered speakers or a mixer.
