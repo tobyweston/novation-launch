@@ -41,16 +41,10 @@ steps:
       registered owners can download a standalone Components app instead, and on Windows Novation
       recommends installing their driver.
     success: Components shows your Circuit Tracks as connected.
-    troubleshoot:
-      - Not connected? Components needs Chrome, Edge or Opera, and you must allow MIDI access when
-        the browser asks.
-      - 'Close this app in other tabs first: only one page can talk to the Circuit Tracks at a time
-        on some systems.'
-    links:
-      - label: Open Novation Components
-        url: https://components.novationmusic.com/
-      - label: Circuit Tracks Components guide
-        url: https://support.novationmusic.com/hc/en-gb/articles/360020976619-Circuit-Tracks-Components-guide
+    screenshots:
+      - src: media/screens/components-connected.jpg
+        alt: Components with a green Connected badge in the top right corner.
+        caption: The badge at the top right says Connected.
   - id: sign-in
     title: Sign in
     kind: self-tick
@@ -114,9 +108,11 @@ steps:
       1. In Components, open **Packs**. If you're already looking at a Pack, click **New Pack** at
          the top left to get back to the start screen.
       2. Click **Get Pack from Circuit Tracks**.
-      3. If it asks which Pack, choose the first one: that's the Circuit Tracks' own memory.
-      4. Wait for it to finish copying. It can take a while, so leave the cable in.
-      5. Give it a name you'll recognise, such as *Factory backup*, in the box at the top left.
+      3. Click the first slot, **PACK0**, which has a green dot. That's the Circuit Tracks' own
+         memory.
+      4. Wait for it to finish copying, which takes a minute or two. Leave the cable in.
+      5. In the box at the top left, change **PACK0** to a name you'll recognise, such as
+         *Factory backup*.
       6. Click **Save**, then **Download Pack**. This puts a `.circuittrackspack` file in your
          downloads folder. Move it somewhere you'll keep it.
 
@@ -127,6 +123,19 @@ steps:
       **Send** and pick the first Pack slot. This replaces everything on the Circuit Tracks, so back
       up anything of your own first.
     success: a .circuittrackspack file is saved on your computer.
+    screenshots:
+      - src: media/screens/components-get-pack.jpg
+        alt: The Packs start screen, with Get Pack from Circuit Tracks highlighted.
+        caption: 'Step 2: the start screen.'
+      - src: media/screens/components-choose-pack.jpg
+        alt: A grid of Pack slots. Only the first, PACK0, is filled and has a green dot.
+        caption: 'Step 3: your Pack is the first slot.'
+      - src: media/screens/components-getting.jpg
+        alt: A progress bar reading Getting Project 5.
+        caption: 'Step 4: copying.'
+      - src: media/screens/components-download.jpg
+        alt: The Save menu, listing Save, Save as, Download Pack and Download samples.
+        caption: 'Step 6: the Save menu.'
     troubleshoot:
       - Get Pack from Circuit Tracks is greyed out? Components can't see the device. Check the badge
         at the top right says connected, then check the cable and reload the page.

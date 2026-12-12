@@ -1216,6 +1216,22 @@ p {
   filter: drop-shadow(0 0 10px rgb(255 178 63 / 0.75));
 }
 
+.step-panel figure {
+  margin: 0;
+}
+
+.step-panel figure + figure {
+  margin-top: 1.5rem;
+}
+
+.screenshot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
 .step-panel figcaption {
   margin-top: 0.75rem;
   font-size: 0.85rem;

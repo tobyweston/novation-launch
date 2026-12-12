@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
@@ -64,5 +64,16 @@ describe('the packs in this repo', () => {
 
   it('include the Getting started Path', () => {
     expect(catalog.paths['getting-started']?.lessons.length).toBeGreaterThan(0)
+  })
+
+  it('only show screenshots that are in public/', () => {
+    const missing = Object.values(catalog.lessons).flatMap((lesson) =>
+      lesson.steps.flatMap((step) =>
+        (step.screenshots ?? [])
+          .filter((shot) => !existsSync(`${process.cwd()}/public/${shot.src}`))
+          .map((shot) => `${lesson.source}: step "${step.id}" has no file ${shot.src}`),
+      ),
+    )
+    expect(missing).toEqual([])
   })
 })

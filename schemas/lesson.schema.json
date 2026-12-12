@@ -151,6 +151,31 @@
                   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
                 }
               },
+              "screenshots": {
+                "description": "Pictures of what the learner should see, shown beside the instructions.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "^media\\/screens\\/[\\w-]+\\.(jpg|png|webp)$",
+                      "description": "Path under public/."
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What the picture shows, for someone who cannot see it."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["src", "alt"],
+                  "additionalProperties": false
+                }
+              },
               "links": {
                 "type": "array",
                 "items": {
@@ -241,6 +266,31 @@
                 "items": {
                   "type": "string",
                   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "screenshots": {
+                "description": "Pictures of what the learner should see, shown beside the instructions.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "^media\\/screens\\/[\\w-]+\\.(jpg|png|webp)$",
+                      "description": "Path under public/."
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What the picture shows, for someone who cannot see it."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["src", "alt"],
+                  "additionalProperties": false
                 }
               },
               "links": {
@@ -414,6 +464,31 @@
                 "items": {
                   "type": "string",
                   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "screenshots": {
+                "description": "Pictures of what the learner should see, shown beside the instructions.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "src": {
+                      "type": "string",
+                      "pattern": "^media\\/screens\\/[\\w-]+\\.(jpg|png|webp)$",
+                      "description": "Path under public/."
+                    },
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What the picture shows, for someone who cannot see it."
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["src", "alt"],
+                  "additionalProperties": false
                 }
               },
               "links": {

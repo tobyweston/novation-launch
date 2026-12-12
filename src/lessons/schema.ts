@@ -76,6 +76,15 @@ const Video = z.strictObject({
   end: z.int().min(0).optional().describe('End time in seconds'),
 })
 
+const Screenshot = z.strictObject({
+  src: z
+    .string()
+    .regex(/^media\/screens\/[\w-]+\.(jpg|png|webp)$/, 'an image under public/media/screens/')
+    .describe('Path under public/.'),
+  alt: z.string().min(1).describe('What the picture shows, for someone who cannot see it.'),
+  caption: z.string().min(1).optional(),
+})
+
 const stepBase = {
   id: Id,
   title: z.string().min(1).optional(),
@@ -93,6 +102,10 @@ const stepBase = {
     .optional()
     .describe('Common slips and how to recover, shown under "Not working?". Markdown.'),
   highlight: z.array(ControlName).optional().describe('Controls to highlight on the panel view.'),
+  screenshots: z
+    .array(Screenshot)
+    .optional()
+    .describe('Pictures of what the learner should see, shown beside the instructions.'),
   links: z.array(Link).optional(),
   video: Video.optional(),
 }

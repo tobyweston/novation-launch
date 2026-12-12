@@ -264,7 +264,7 @@ function StepCard({
   }, [alreadyConnected, onDone, step])
 
   return (
-    <div className={`step-layout${step.highlight ? ' with-panel' : ''}`}>
+    <div className={`step-layout${step.highlight || step.screenshots ? ' with-panel' : ''}`}>
       <section className="step-card" aria-labelledby="step-title">
         {heard && (
           <p role="status" className="heard">
@@ -392,19 +392,33 @@ function StepCard({
         )}
       </section>
 
-      {step.highlight && (
-        <figure className="step-panel">
-          <HighlightPhoto highlight={step.highlight} />
-          <figcaption>
-            Lit: the controls for this step.{' '}
-            {step.highlight.some((id) => !rearControls[id]) && (
-              <>
-                <a href="#/panel">Open the panel reference</a>.{' '}
-              </>
-            )}
-            Photo: Novation.
-          </figcaption>
-        </figure>
+      {(step.highlight || step.screenshots) && (
+        <div className="step-panel">
+          {step.highlight && (
+            <figure>
+              <HighlightPhoto highlight={step.highlight} />
+              <figcaption>
+                Lit: the controls for this step.{' '}
+                {step.highlight.some((id) => !rearControls[id]) && (
+                  <>
+                    <a href="#/panel">Open the panel reference</a>.{' '}
+                  </>
+                )}
+                Photo: Novation.
+              </figcaption>
+            </figure>
+          )}
+          {step.screenshots?.map((shot) => (
+            <figure key={shot.src} className="screenshot">
+              <a href={`${import.meta.env.BASE_URL}${shot.src}`} target="_blank" rel="noreferrer">
+                <img src={`${import.meta.env.BASE_URL}${shot.src}`} alt={shot.alt} />
+              </a>
+              <figcaption>
+                {shot.caption && <>{shot.caption} </>}Screenshot: Novation Components.
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       )}
     </div>
   )
