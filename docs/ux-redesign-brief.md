@@ -59,6 +59,36 @@ restrained colour and large, confident branding. Draw on the visual language of 
 and Novation without presenting the app as official. Lessons should favour clear hierarchy,
 readability and orientation over decorative effects.
 
+## Product video production
+
+Prefer a polished, AI-generated product video for the landing-page hero over a purely CSS-animated
+mockup. Aim for professional, cinematic shots that faithfully show the Circuit Tracks, its
+controls and lighting. Use approved reference images or footage where the tools support them, and
+check generated output for invented controls, inaccurate branding and inconsistent device details.
+
+Claude may use its available native capabilities to produce a storyboard, animatic or rough
+preview for review. Do not imply that a preview is a finished production video, or assume a
+particular video-generation capability is available. If the desired quality exceeds the available
+tools, explain the gap and recommend a practical external production workflow, including costs,
+asset and hardware requirements, and the steps requiring human involvement. The user cannot manually model or animate in Blender or
+similar tools, so prioritise workflows an AI agent can execute or straightforward hosted tools
+that require only simple user actions. Do not make manual 3D production a prerequisite.
+
+Suggested options to evaluate:
+
+- **AI video generation:** evaluate [Runway](https://runwayml.com/product/) for image-to-video
+  generation and editing, and compare it with other currently available tools for reference-image
+  fidelity, cinematic motion, access, cost and usage rights.
+- **Accuracy-first fallback:** if generated footage distorts the hardware, animate an approved
+  product image with agent-created camera movement and compositing, or use licensed footage.
+  Be clear about any remaining limitations rather than presenting a mockup as finished video.
+
+Choose the workflow based on the approved concept, available assets and budget rather than
+assuming any one tool guarantees the result. Before sending assets to an external service,
+explain what would be uploaded and obtain approval; check the service's terms and the rights to
+all input and output assets. Deliver a web-optimised video and poster image, retaining the
+muted-by-default, sound-control and reduced-motion requirements above.
+
 ## Research and validation
 
 - Investigate evidence relevant to beginner learning, including clear goals, manageable cognitive
