@@ -12,6 +12,7 @@ import {
   stepOutcome,
   type Progress,
 } from '../progress/progress.ts'
+import { PanelView } from './PanelView.tsx'
 import { lessonHref } from './useHashRoute.ts'
 
 type Props = {
@@ -110,17 +111,7 @@ function StepCard({
         <Markdown>{step.instructions}</Markdown>
       </div>
 
-      {step.highlight && (
-        <p className="muted">
-          Look for:{' '}
-          {step.highlight.map((control, i) => (
-            <span key={control}>
-              {i > 0 && ', '}
-              <code>{control}</code>
-            </span>
-          ))}
-        </p>
-      )}
+      {step.highlight && <PanelView highlight={step.highlight} />}
 
       {step.links && (
         <ul className="links">

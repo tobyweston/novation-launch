@@ -14,8 +14,6 @@ packs/
   open/          Open Packs (CC BY-SA 4.0)
     core/        Paths, Skill Lessons, Genre Cards, Track Builds
   private/       Private Packs (not for release; see ADR 0005)
-assets/
-  private/       Product photos and other non-distributable images (see ADR 0007)
 fixtures/
   captures/      MIDI Captures from the real Device
 ```
@@ -27,7 +25,7 @@ fixtures/
 3. **Register with Easy Start.** Send the learner to Novation's own Easy Start tool (also reachable from the "Click Here to Get Started" file on the Device's USB drive) and tick off when done. Registration unlocks the software bundle and Sound Collective, and is required for firmware updates.
 4. **Connect to Components.** Update the firmware first: Novation calls this crucial on first plug-in. Then a short tour of what Components manages (Projects, Drum Samples, Patches) and a first backup of the factory Projects.
 5. **Connect to this app.** Allow MIDI access in Chrome. Detected: the step ticks itself off when the Device's MIDI port appears.
-6. **Panel tour.** Each Control in turn on the product photo. "Press this pad" and "turn this knob" are Detected where the Device sends MIDI. The same actions record the MIDI Captures.
+6. **Panel tour.** Each Control in turn on the panel view. "Press this pad" and "turn this knob" are Detected where the Device sends MIDI. The same actions record the MIDI Captures.
 7. **Play the demo Projects.** Load, play, stop and switch Projects, so the first hour ends with music playing. Check what factory content exists against the user guide.
 8. **Views and Shift.** The main views and what Shift does. Check names against the user guide.
 9. **Tempo and swing.**
@@ -38,7 +36,7 @@ fixtures/
 1. ✅ **Scaffold.** Vite + React + TypeScript, Vitest, lint and format, and a GitHub Pages deploy. _Done when:_ an empty app is deployed and CI runs the tests.
 2. ✅ **Lesson format: Paths, Lessons, Steps.** YAML schemas for Lesson Pack manifests, Paths, Lessons (with Firmware Target, Sound Pack, Skills, Genre) and Steps. Each Step has a kind (Detected, Self-Tick or Applied), an optional flag, instructions in our own words, and optional guide links and embedded YouTube clips (with a start time). Loader for `packs/`. _Done when:_ invalid content fails the tests with a clear message. _Built as:_ Zod schemas in `src/lessons/schema.ts` (the source of truth), JSON Schemas generated into `schemas/` for editor autocompletion, and a pure loader that reports every error with its file and field.
 3. ✅ **Lesson player, Self-Tick only.** A Path view showing "your next Lesson", a Step-by-step player, optional Steps you can skip, a link and video panel, and Progress in localStorage with JSON export and import. _Done when:_ you can work through a test Path in the browser with no Device.
-4. **Panel view.** The product photo plus a **Panel Map** from Control names to positions. Lessons highlight Controls by name. _Done when:_ a Step can say "highlight `shift`" and the photo shows it.
+4. ✅ **Panel view.** An SVG schematic drawn from a **Panel Map** of Control names to positions (ADR 0007). Lessons highlight Controls by name. _Done when:_ a Step can say "highlight `shift`" and the panel shows it. _Also built:_ a panel reference page where clicking a Control names it and its Shift function.
 5. **Getting started content, lessons 1–4.** Research the official user guide, Easy Start and the Components guide. Write the lessons in our own words and check them on your Device as you unbox it. _Done when:_ you have unboxed, registered and updated the firmware by following the app.
 6. **MIDI codec.** Pure functions that turn raw bytes into typed messages and back: note, CC, NRPN, Program Change, clock and transport, SysEx. _Done when:_ round-trip tests pass for every message type in the PRD.
 7. **Device Adapter + Web MIDI backend + Detected Steps.** Find the Circuit Tracks port, request SysEx permission, show connection state, filter out clock, and match incoming messages against a Detected Step's expected MIDI. _Done when:_ lesson 5 ticks itself off when you plug in.
@@ -49,7 +47,6 @@ fixtures/
 
 - **Emulator core**, tested against the captures from slice 8 (ADR 0004).
 - **"Build a classic 909 beat"** and the 909 Genre Card, the first lesson in the 909 house Path.
-- A drawn SVG of the panel to replace the product photo before any public release (ADR 0007).
 
 ## Open questions
 

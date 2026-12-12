@@ -24,7 +24,7 @@ estimatedMinutes: 5
 firmwareTarget: latest
 soundPack: { id: factory }
 steps:
-  - { id: a, kind: self-tick, title: Step A, instructions: Do **A**. }
+  - { id: a, kind: self-tick, title: Step A, instructions: Do **A**., highlight: [shift] }
   - id: b
     kind: self-tick
     title: Step B

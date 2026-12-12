@@ -42,7 +42,7 @@ A named physical control on the Device, such as a pad, button or knob (for examp
 _Avoid_: button (for knobs and pads), hotspot
 
 **Panel Map**:
-The link between each Control and its position on the current picture of the Device (for now a product photo, later a drawn diagram).
+The list of every Control with its position on the app's drawing of the Device's panel.
 _Avoid_: hotspot map, image map
 
 **Firmware Target**:

@@ -23,6 +23,32 @@ describe('App with the bundled packs', () => {
   })
 })
 
+describe('Panel reference page', () => {
+  it('shows the whole panel with every Control labelled', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await user.click(screen.getByRole('link', { name: 'Panel reference' }))
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Panel reference' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Master Filter', { selector: 'text' })).toBeInTheDocument()
+  })
+
+  it('names a control and its Shift function when you click it', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/panel'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Pattern Settings' }))
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Pattern Settings. With Shift: Probability',
+    )
+    expect(document.querySelector('[data-control="pattern-settings"]')).toHaveAttribute(
+      'data-highlighted',
+      'true',
+    )
+  })
+})
+
 describe('Path view', () => {
   it('lists the lessons with their status and offers the next one', () => {
     renderApp()
@@ -45,6 +71,7 @@ describe('Lesson player', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('Step 1 of 2')).toBeInTheDocument()
     expect(screen.getByText('A', { selector: 'strong' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Look for: Shift/ })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Done' }))
     expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
@@ -63,6 +90,7 @@ describe('Lesson player', () => {
     renderApp()
     await user.click(screen.getByRole('button', { name: 'Done' }))
 
+    expect(screen.queryByRole('img', { name: /Circuit Tracks panel/ })).toBeNull()
     expect(screen.getByRole('link', { name: /User guide/ })).toHaveAttribute(
       'href',
       'https://example.com/guide',
