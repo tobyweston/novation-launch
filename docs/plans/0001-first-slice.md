@@ -45,7 +45,7 @@ fixtures/
 
 ## After this slice
 
-- **Emulator core**, tested against the captures from slice 8 (ADR 0004).
+- ✅ **Emulator core** (moved earlier, built while the Device was still boxed): four drum tracks with a 16-step sequencer, tempo, transport, sample select and master filter, behind the Device Adapter, with basic Web Audio sounds and an Emulator page. Still to do: test it against the captures from slice 8 (ADR 0004).
 - **"Build a classic 909 beat"** and the 909 Genre Card, the first lesson in the 909 house Path.
 
 ## Open questions

@@ -437,3 +437,53 @@ a {
 .device-status .button {
   padding: 0.25rem 0.75rem;
 }
+
+/* Emulator */
+.emulator .transport {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.emulator input[type='number'] {
+  width: 4.5rem;
+}
+
+.drum-row {
+  display: grid;
+  grid-template-columns: 6rem 5rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+}
+
+.step {
+  aspect-ratio: 1;
+  min-width: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.step.beat {
+  border-color: var(--muted);
+}
+
+.step.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.step.playing {
+  outline: 2px solid var(--done);
+  outline-offset: 1px;
+}

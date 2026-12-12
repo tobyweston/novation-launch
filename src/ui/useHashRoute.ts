@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 
-export type Route = { page: 'path' } | { page: 'panel' } | { page: 'lesson'; lessonId: string }
+export type Route =
+  { page: 'path' } | { page: 'panel' } | { page: 'emulator' } | { page: 'lesson'; lessonId: string }
 
 export function parseHash(hash: string): Route {
   if (hash === '#/panel') return { page: 'panel' }
+  if (hash === '#/emulator') return { page: 'emulator' }
   const match = /^#\/lesson\/([^/]+)$/.exec(hash)
   return match ? { page: 'lesson', lessonId: decodeURIComponent(match[1]!) } : { page: 'path' }
 }

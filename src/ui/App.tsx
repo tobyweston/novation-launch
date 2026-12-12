@@ -1,8 +1,17 @@
+import { useEffect, useState } from 'react'
 import type { DeviceAdapter } from '../device/adapter.ts'
 import { createWebMidiAdapter } from '../device/webMidi.ts'
+import { createEmulator, type Emulator } from '../emulator/emulator.ts'
+import { createWebAudioSound } from '../emulator/webAudioSound.ts'
 import { bundledCatalog } from '../lessons/bundled.ts'
 import type { Catalog } from '../lessons/load.ts'
-import { DeviceContext, DeviceStatusBar } from './device.tsx'
+import {
+  DeviceChoiceContext,
+  DeviceContext,
+  DeviceStatusBar,
+  type DeviceChoice,
+} from './device.tsx'
+import { EmulatorPage } from './EmulatorPage.tsx'
 import { LessonPlayer } from './LessonPlayer.tsx'
 import { PanelReference } from './PanelReference.tsx'
 import { PathView } from './PathView.tsx'
@@ -10,21 +19,51 @@ import { ProgressFile } from './ProgressFile.tsx'
 import { useHashRoute } from './useHashRoute.ts'
 import { useProgress } from './useProgress.ts'
 
-const defaultDevice = createWebMidiAdapter()
+const defaultDevices = {
+  circuit: createWebMidiAdapter(),
+  emulator: createEmulator({ sound: createWebAudioSound() }),
+}
+
+const CHOICE_KEY = 'circuit-tracks-coach.device'
+
+function useChoice(): [DeviceChoice, (choice: DeviceChoice) => void] {
+  const [choice, setChoice] = useState<DeviceChoice>(() =>
+    localStorage.getItem(CHOICE_KEY) === 'emulator' ? 'emulator' : 'circuit',
+  )
+  const choose = (next: DeviceChoice) => {
+    localStorage.setItem(CHOICE_KEY, next)
+    setChoice(next)
+  }
+  return [choice, choose]
+}
+
+type Props = {
+  catalog?: Catalog
+  /** Use this one Device, with no switching (for tests). */
+  device?: DeviceAdapter
+  /** The Circuit Tracks and the Emulator, to switch between. */
+  devices?: { circuit: DeviceAdapter; emulator: Emulator }
+}
 
 export function App({
   catalog = bundledCatalog,
-  device = defaultDevice,
-}: {
-  catalog?: Catalog
-  device?: DeviceAdapter
-}) {
+  device: fixedDevice,
+  devices = defaultDevices,
+}: Props) {
+  const [choice, choose] = useChoice()
+  const device = fixedDevice ?? (choice === 'emulator' ? devices.emulator : devices.circuit)
+  useEffect(() => {
+    if (!fixedDevice && choice === 'emulator') void devices.emulator.connect()
+  }, [fixedDevice, choice, devices.emulator])
+  const switcher = fixedDevice ? null : { choice, choose, emulator: devices.emulator }
   const route = useHashRoute()
   const [progress, update] = useProgress()
   const path = catalog.paths['getting-started']
 
   let page
-  if (route.page === 'panel') {
+  if (route.page === 'emulator') {
+    page = <EmulatorPage />
+  } else if (route.page === 'panel') {
     page = <PanelReference />
   } else if (route.page === 'lesson') {
     const lesson = catalog.lessons[route.lessonId]
@@ -44,22 +83,25 @@ export function App({
   }
 
   return (
-    <DeviceContext.Provider value={device}>
-      <div className="app">
-        <header className="site-header">
-          <h1>
-            <a href="#/">Circuit Tracks Coach</a>
-          </h1>
-          <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
-          <nav className="site-nav">
-            <a href="#/">Lessons</a>
-            <a href="#/panel">Panel reference</a>
-          </nav>
-          <DeviceStatusBar />
-        </header>
-        <main>{page}</main>
-        <ProgressFile progress={progress} update={update} />
-      </div>
-    </DeviceContext.Provider>
+    <DeviceChoiceContext.Provider value={switcher}>
+      <DeviceContext.Provider value={device}>
+        <div className="app">
+          <header className="site-header">
+            <h1>
+              <a href="#/">Circuit Tracks Coach</a>
+            </h1>
+            <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
+            <nav className="site-nav">
+              <a href="#/">Lessons</a>
+              <a href="#/panel">Panel reference</a>
+              {switcher && <a href="#/emulator">Emulator</a>}
+            </nav>
+            <DeviceStatusBar />
+          </header>
+          <main>{page}</main>
+          <ProgressFile progress={progress} update={update} />
+        </div>
+      </DeviceContext.Provider>
+    </DeviceChoiceContext.Provider>
   )
 }
