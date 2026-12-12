@@ -35,15 +35,15 @@ fixtures/
 
 ## Slices, in order
 
-1. **Scaffold.** Vite + React + TypeScript, Vitest, lint and format, and a GitHub Pages deploy. *Done when:* an empty app is deployed and CI runs the tests.
-2. **Lesson format: Paths, Lessons, Steps.** YAML schemas for Lesson Pack manifests, Paths, Lessons (with Firmware Target, Sound Pack, Skills, Genre) and Steps. Each Step has a kind (Detected, Self-Tick or Applied), an optional flag, instructions in our own words, and optional guide links and embedded YouTube clips (with a start time). Loader for `packs/`. *Done when:* invalid content fails the tests with a clear message.
-3. **Lesson player, Self-Tick only.** A Path view showing "your next Lesson", a Step-by-step player, optional Steps you can skip, a link and video panel, and Progress in localStorage with JSON export and import. *Done when:* you can work through a test Path in the browser with no Device.
-4. **Panel view.** The product photo plus a **Panel Map** from Control names to positions. Lessons highlight Controls by name. *Done when:* a Step can say "highlight `shift`" and the photo shows it.
-5. **Getting started content, lessons 1–4.** Research the official user guide, Easy Start and the Components guide. Write the lessons in our own words and check them on your Device as you unbox it. *Done when:* you have unboxed, registered and updated the firmware by following the app.
-6. **MIDI codec.** Pure functions that turn raw bytes into typed messages and back: note, CC, NRPN, Program Change, clock and transport, SysEx. *Done when:* round-trip tests pass for every message type in the PRD.
-7. **Device Adapter + Web MIDI backend + Detected Steps.** Find the Circuit Tracks port, request SysEx permission, show connection state, filter out clock, and match incoming messages against a Detected Step's expected MIDI. *Done when:* lesson 5 ticks itself off when you plug in.
-8. **MIDI Capture inside the panel tour.** Record each tour action as a labelled MIDI Capture and export fixtures. *Done when:* captures are committed and we know which button presses send MIDI. Update the PRD's "Unknown" list.
-9. **Getting started content, lessons 6–10.** Use Detected Steps wherever the captures show MIDI is sent, and Self-Tick otherwise. *Done when:* you've completed the whole Path on the Device.
+1. **Scaffold.** Vite + React + TypeScript, Vitest, lint and format, and a GitHub Pages deploy. _Done when:_ an empty app is deployed and CI runs the tests.
+2. **Lesson format: Paths, Lessons, Steps.** YAML schemas for Lesson Pack manifests, Paths, Lessons (with Firmware Target, Sound Pack, Skills, Genre) and Steps. Each Step has a kind (Detected, Self-Tick or Applied), an optional flag, instructions in our own words, and optional guide links and embedded YouTube clips (with a start time). Loader for `packs/`. _Done when:_ invalid content fails the tests with a clear message.
+3. **Lesson player, Self-Tick only.** A Path view showing "your next Lesson", a Step-by-step player, optional Steps you can skip, a link and video panel, and Progress in localStorage with JSON export and import. _Done when:_ you can work through a test Path in the browser with no Device.
+4. **Panel view.** The product photo plus a **Panel Map** from Control names to positions. Lessons highlight Controls by name. _Done when:_ a Step can say "highlight `shift`" and the photo shows it.
+5. **Getting started content, lessons 1–4.** Research the official user guide, Easy Start and the Components guide. Write the lessons in our own words and check them on your Device as you unbox it. _Done when:_ you have unboxed, registered and updated the firmware by following the app.
+6. **MIDI codec.** Pure functions that turn raw bytes into typed messages and back: note, CC, NRPN, Program Change, clock and transport, SysEx. _Done when:_ round-trip tests pass for every message type in the PRD.
+7. **Device Adapter + Web MIDI backend + Detected Steps.** Find the Circuit Tracks port, request SysEx permission, show connection state, filter out clock, and match incoming messages against a Detected Step's expected MIDI. _Done when:_ lesson 5 ticks itself off when you plug in.
+8. **MIDI Capture inside the panel tour.** Record each tour action as a labelled MIDI Capture and export fixtures. _Done when:_ captures are committed and we know which button presses send MIDI. Update the PRD's "Unknown" list.
+9. **Getting started content, lessons 6–10.** Use Detected Steps wherever the captures show MIDI is sent, and Self-Tick otherwise. _Done when:_ you've completed the whole Path on the Device.
 
 ## After this slice
 

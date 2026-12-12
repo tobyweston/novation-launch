@@ -9,13 +9,26 @@ Work in progress. Start with:
 - [Decisions](docs/adr/)
 - [First slice plan](docs/plans/0001-first-slice.md)
 
+## Development
+
+Needs Node 22 (see `.nvmrc`). The app runs in Chrome or Edge, which have Web MIDI.
+
+```bash
+npm install
+npm run dev       # start the app at http://localhost:5173
+npm test          # run the tests once (npm run test:watch to keep watching)
+npm run check     # lint, format check, tests and build: what CI runs
+```
+
+Pushes to `main` run CI and deploy to GitHub Pages.
+
 ## Licence
 
 This repository uses two licences, one for code and one for lesson content:
 
-| What | Licence | What it means |
-|---|---|---|
-| Code: app source, build and test setup, and the Lesson schemas | [Apache License 2.0](LICENSE) | A permissive software licence. Use, change and redistribute it freely, commercially too. Keep the copyright and licence notices. Includes an explicit patent grant. |
+| What                                                                            | Licence                            | What it means                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code: app source, build and test setup, and the Lesson schemas                  | [Apache License 2.0](LICENSE)      | A permissive software licence. Use, change and redistribute it freely, commercially too. Keep the copyright and licence notices. Includes an explicit patent grant.                                               |
 | Lesson content in `packs/open/`: Lessons, Genre Cards and Lesson Pack manifests | [CC BY-SA 4.0](LICENSE-CONTENT.md) | Creative Commons Attribution-ShareAlike, the usual choice for teaching material. Share and adapt it for any purpose, as long as you credit this project and release your adapted versions under the same licence. |
 
 `packs/private/` holds recreations of copyrighted songs for personal use. It is not licensed for distribution and will be removed before any public release.

@@ -20,6 +20,7 @@ A browser app that sits on a laptop next to the Device. It walks the learner thr
 ## Features
 
 ### Paths and Lessons
+
 - A **Path** is an ordered sequence of Lessons. The app follows the Path to suggest "your next Lesson". The first Path is **Getting started**, then one Path per genre.
 - **Skill Lessons** each teach one technique. **Track Builds** create a whole piece of music section by section, name the Skills they rely on, and link to the Skill Lesson the first time you meet one.
 - Every **Step** is one of three kinds:
@@ -33,7 +34,9 @@ A browser app that sits on a laptop next to the Device. It walks the learner thr
 - Lessons are written for the latest firmware. Updating the firmware is part of Getting started.
 
 ### Getting started
+
 The first Path takes a new Device from unboxing to basic navigation:
+
 1. unboxing
 2. connecting and powering on
 3. registering with Novation's Easy Start
@@ -48,6 +51,7 @@ The first Path takes a new Device from unboxing to basic navigation:
 Where Novation's own tools already do the job (Easy Start, Components), the app sends you there and doesn't repeat them. See [the first-slice plan](plans/0001-first-slice.md).
 
 ### Genres
+
 - Every genre has a **Genre Card**: history, signature gear, tempo and swing, signature patterns, and reference tracks with links.
 - Lessons are themed by genre ("Build a classic 909 beat", not "Build a beat").
 - Genre order, each genre adding a Skill:
@@ -58,11 +62,13 @@ Where Novation's own tools already do the job (Easy Start, Components), the app 
   5. Then Track Builds of real 80s songs (Private Packs)
 
 ### Content packs
+
 - **Open Packs** hold original material and "in the style of" pieces. They ship under CC BY-SA 4.0. The code, including the Lesson schemas, is Apache-2.0 (ADR 0006).
 - **Private Packs** recreate real songs for personal use. They are committed in a separate folder and removed before any public release (ADR 0005).
 - Content is YAML checked against a schema. It is written offline with LLM help, researched from existing guides, YouTube and music theory, and checked on the real Device (ADR 0003).
 
 ### Device control
+
 - All Device traffic goes through the **Device Adapter**, which can be backed by the real Device or the **Emulator**.
 - Core capabilities use only documented MIDI (ADR 0002):
   - CC/NRPN control of synth, drum, mixer and FX parameters
@@ -74,15 +80,18 @@ Where Novation's own tools already do the job (Easy Start, Components), the app 
 - **Later:** a patch editor and librarian like the one in Components.
 
 ### Emulator
+
 - Required for offline development and automated tests, but not a replacement for the Device.
 - It speaks the Device's MIDI and models a looping step sequencer, clock and tempo, and the selected sounds. It makes basic Web Audio sounds. It doesn't copy the Device's sound engine or its screens (ADR 0004).
 - It is kept faithful to the hardware by **MIDI Captures** recorded from the real Device.
 
 ### MIDI Capture tool
+
 - A developer screen that records the Device's MIDI output during labelled actions and saves it as a fixture file.
 - Its first job is to answer the biggest open question: which button presses, if any, send MIDI. The answer decides which Steps can be Detected.
 
 ### Progress
+
 - Progress is saved in the browser, with JSON export and import. There are no accounts.
 
 ## Platform
