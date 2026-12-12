@@ -261,6 +261,14 @@ describe('Lesson player', () => {
     expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
   })
 
+  it('shows the tick on the same line as "Lesson complete"', () => {
+    saveProgress({ first: { a: 'done', b: 'done' } })
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    const heading = screen.getByRole('heading', { name: 'Lesson complete' })
+    expect(heading.querySelector('svg')).not.toBeNull()
+  })
+
   it('can look back at the steps after finishing the lesson', async () => {
     const user = userEvent.setup()
     saveProgress({ first: { a: 'done', b: 'done' } })

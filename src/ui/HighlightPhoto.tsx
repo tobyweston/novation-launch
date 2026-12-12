@@ -7,10 +7,10 @@ import { findControl, type PanelMap } from '../panel/panelMap.ts'
 const MARGIN = 4
 
 /**
- * The top-down photo of the Device for a lesson Step: the Controls named in `highlight` are ringed
+ * The top-down photo of the Device with the Controls named in `highlight` ringed
  * in amber and everything else is dimmed. Placed from `circuitTracksPhoto.ts`.
  */
-export function LessonPhoto({
+export function HighlightPhoto({
   highlight,
   map = circuitTracksPanel,
 }: {
@@ -31,7 +31,7 @@ export function LessonPhoto({
 
   return (
     <svg
-      className="lesson-photo"
+      className="highlight-photo"
       viewBox={`${PHOTO_CROP.x} ${PHOTO_CROP.y} ${PHOTO_CROP.w} ${PHOTO_CROP.h}`}
       role="img"
       aria-label={name}

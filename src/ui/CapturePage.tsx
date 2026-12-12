@@ -4,7 +4,7 @@ import { describeMessages } from '../capture/describe.ts'
 import type { DeviceMessage } from '../device/adapter.ts'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
-import { PanelView } from './PanelView.tsx'
+import { HighlightPhoto } from './HighlightPhoto.tsx'
 
 const STORAGE_KEY = 'novation-launch.captures'
 const LEGACY_STORAGE_KEY = 'circuit-tracks-coach.captures'
@@ -112,7 +112,7 @@ export function CapturePage() {
           <strong>Recording: {current.label}</strong>
           {current.instructions && <p>{current.instructions}</p>}
           <p className="muted">{live} messages so far</p>
-          {current.control && <PanelView highlight={[current.control]} />}
+          {current.control && <HighlightPhoto highlight={[current.control]} />}
         </div>
       )}
 

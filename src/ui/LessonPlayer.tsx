@@ -17,7 +17,7 @@ import {
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { HearTarget } from './HearTarget.tsx'
 import { pathOf } from './learning.ts'
-import { LessonPhoto } from './LessonPhoto.tsx'
+import { HighlightPhoto } from './HighlightPhoto.tsx'
 import { genreHref, learnHref, lessonHref } from './useHashRoute.ts'
 
 type Props = {
@@ -132,11 +132,13 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
       <nav className="step-nav" aria-label="Steps">
         <button
           type="button"
-          className="button quiet"
+          className="step-chevron"
+          aria-label="Previous step"
+          title="Previous step"
           disabled={view === 0}
           onClick={() => goTo(view - 1)}
         >
-          Previous step
+          <Chevron direction="left" />
         </button>
         <ol className="step-strip">
           {lesson.steps.map((s, i) => {
@@ -159,11 +161,17 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           })}
         </ol>
         {view < total - 1 || (view === total - 1 && finished) ? (
-          <button type="button" className="button quiet" onClick={() => goTo(view + 1)}>
-            {view === total - 1 ? 'Finish' : 'Next step'}
+          <button
+            type="button"
+            className="step-chevron"
+            aria-label={view === total - 1 ? 'Finish' : 'Next step'}
+            title={view === total - 1 ? 'Finish' : 'Next step'}
+            onClick={() => goTo(view + 1)}
+          >
+            <Chevron direction="right" />
           </button>
         ) : (
-          <span className="step-nav-spacer" aria-hidden="true" />
+          <span className="step-chevron" aria-hidden="true" />
         )}
       </nav>
 
@@ -385,7 +393,7 @@ function StepCard({
 
       {step.highlight && (
         <figure className="step-panel">
-          <LessonPhoto highlight={step.highlight} />
+          <HighlightPhoto highlight={step.highlight} />
           <figcaption>
             Lit: the controls for this step. <a href="#/panel">Open the panel reference</a>. Photo:
             Novation.
@@ -393,6 +401,21 @@ function StepCard({
         </figure>
       )}
     </div>
+  )
+}
+
+/** An oversize chevron for moving between Steps. */
+function Chevron({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg width="28" height="56" viewBox="0 0 28 56" fill="none" aria-hidden="true">
+      <path
+        d={direction === 'left' ? 'M22 4 6 28l16 24' : 'M6 4l16 24L6 52'}
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 
@@ -416,8 +439,9 @@ function LessonComplete({
 }) {
   return (
     <section className="step-card complete" aria-labelledby="complete-title">
-      <CheckIcon />
-      <h2 id="complete-title">Lesson complete</h2>
+      <h2 id="complete-title" className="complete-title">
+        <CheckIcon /> Lesson complete
+      </h2>
       {lesson.target && (
         <p className="lead">
           Play your pattern on the Circuit Tracks, then hear the finished part above to compare.
