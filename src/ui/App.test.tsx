@@ -248,3 +248,31 @@ describe('Device connection', () => {
     expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
   })
 })
+
+describe('Paths and genres', () => {
+  it('lists every Path on the home page, Getting started first', () => {
+    renderApp()
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings).toEqual(['Getting started', 'House'])
+    const house = screen.getByRole('region', { name: 'House' })
+    expect(within(house).getByRole('link', { name: 'Start: House beat' })).toBeInTheDocument()
+  })
+
+  it('links a genre lesson to its Genre Card', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/house-beat'
+    renderApp()
+    await user.click(screen.getByRole('link', { name: 'About House' }))
+    expect(await screen.findByRole('heading', { level: 2, name: 'House' })).toBeInTheDocument()
+    expect(screen.getByText('Chicago', { selector: 'strong' })).toBeInTheDocument()
+    expect(screen.getByText('120–128 BPM')).toBeInTheDocument()
+    expect(screen.getByText(/Some Artist/)).toHaveTextContent('Some Artist – Some Track (1988)')
+    expect(screen.getByRole('link', { name: 'Start: House beat' })).toBeInTheDocument()
+  })
+
+  it('says so when a genre does not exist', () => {
+    window.location.hash = '#/genre/missing'
+    renderApp()
+    expect(screen.getByText(/couldn't find that genre/i)).toBeInTheDocument()
+  })
+})

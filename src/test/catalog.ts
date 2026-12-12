@@ -66,6 +66,38 @@ steps:
   - { id: kick, kind: detected, title: Hit the kick, instructions: Press pad 1., expect: { type: note-on, channel: 10, note: 60 } }
 `,
     },
+    {
+      path: 'packs/open/test/paths/house.yaml',
+      text: 'id: house\ntitle: House\nsummary: A genre Path.\nlessons: [house-beat]',
+    },
+    {
+      path: 'packs/open/test/lessons/house-beat.yaml',
+      text: `
+id: house-beat
+title: House beat
+kind: skill
+genre: house
+summary: A genre lesson.
+firmwareTarget: latest
+soundPack: { id: factory }
+steps:
+  - { id: a, kind: self-tick, instructions: Tap the pads. }
+`,
+    },
+    {
+      path: 'packs/open/test/genres/house.yaml',
+      text: `
+id: house
+title: House
+summary: Four on the floor.
+history: From **Chicago**.
+tempo: { min: 120, max: 128 }
+swing: A little.
+gear: [Drum machine]
+signaturePatterns: [{ name: Four on the floor, description: Kick on every beat. }]
+referenceTracks: [{ artist: Some Artist, title: Some Track, year: 1988 }]
+`,
+    },
   ])
   if (errors.length) throw new Error(errors.map(formatLoadError).join('\n'))
   return catalog

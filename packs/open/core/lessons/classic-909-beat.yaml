@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: classic-909-beat
+title: Build a classic 909 house beat
+kind: skill
+status: draft
+genre: house-909
+summary: Program the four-on-the-floor house groove on the drum tracks, set the tempo and add swing.
+estimatedMinutes: 20
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: How to program a classic house drum groove (MusicRadar Tech)
+    url: https://www.youtube.com/watch?v=vbGxUqOcQCw
+  - label: Roland TR-909 (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Roland_TR-909
+soundPack: { id: factory }
+skills:
+  teaches: [drum-steps, drum-sounds]
+  requires: [tempo, swing, saving]
+steps:
+  - id: new-project
+    title: Start a new Project
+    kind: self-tick
+    highlight: [projects]
+    instructions: |
+      Press **Projects** and choose an empty (dim blue) slot. You'll build the beat from nothing.
+  - id: the-grid
+    title: How the steps map to the beat
+    kind: self-tick
+    highlight: [pad-1, pad-5, pad-9, pad-13]
+    instructions: |
+      A pattern is 16 steps: one bar, four beats, each beat split into four sixteenth notes. On a drum
+      track the top two rows are those steps, numbered left to right:
+
+      - **beats** fall on steps **1, 5, 9 and 13** (pads 1, 5, 9, 13)
+      - the **off-beats**, halfway between, are steps **3, 7, 11 and 15**
+      - the **even steps** (2, 4, 6…) are the sixteenth notes in between
+  - id: sounds
+    title: Choose your sounds
+    kind: applied
+    highlight: [drum-1, drum-2, drum-3, drum-4]
+    apply:
+      - { type: cc, channel: 10, controller: 8, value: 0 }
+      - { type: cc, channel: 10, controller: 18, value: 2 }
+      - { type: cc, channel: 10, controller: 44, value: 4 }
+      - { type: cc, channel: 10, controller: 50, value: 6 }
+    instructions: |
+      Give each drum track a sound. Press a track button, then pick a sound from the bottom two rows
+      of pads (each row of 16 is a kit):
+
+      - **Drum 1**: a kick (the first two pads of a kit)
+      - **Drum 2**: a snare (pads 3–4) or a clap (look in the percussion, pads 9–12)
+      - **Drum 3**: a closed hi-hat (pads 5–6)
+      - **Drum 4**: an open hi-hat (pads 7–8)
+
+      Go for punchy, crisp sounds. Or ask the app to pick the first kit's kick, snare and hats for you.
+  - id: kick
+    title: Four on the floor
+    kind: self-tick
+    highlight: [drum-1, pad-1, pad-5, pad-9, pad-13]
+    instructions: |
+      Press **Drum 1**, then tap **pads 1, 5, 9 and 13** in the top two rows. Press **Play**: that
+      steady kick on every beat is the heart of house.
+  - id: clap
+    title: Clap on two and four
+    kind: self-tick
+    highlight: [drum-2, pad-5, pad-13]
+    instructions: |
+      Press **Drum 2** and tap **pads 5 and 13**: the second and fourth beats. The clap lands with the
+      kick on those beats.
+  - id: open-hat
+    title: The off-beat open hat
+    kind: self-tick
+    highlight: [drum-4, pad-3, pad-7, pad-11, pad-15]
+    instructions: |
+      Press **Drum 4** and tap **pads 3, 7, 11 and 15**, halfway between each kick. This "ts" between
+      the kicks is what makes a house beat push forward.
+  - id: closed-hats
+    title: Closed hats in between
+    kind: self-tick
+    highlight: [drum-3, pad-2, pad-4, pad-6, pad-8, pad-10, pad-12, pad-14, pad-16]
+    instructions: |
+      Press **Drum 3** and tap the **even pads: 2, 4, 6, 8, 10, 12, 14 and 16**. These fill the gaps
+      and give the beat drive. If it's too busy, take a few out: tap a lit pad again to remove it.
+  - id: tempo
+    title: Set a house tempo
+    kind: self-tick
+    highlight: [tempo-swing, macro-1]
+    instructions: |
+      Press **Tempo/Swing** and turn **Macro 1** to around **124 BPM**. Classic house sits between 120
+      and 128.
+  - id: swing
+    title: Add a little swing
+    kind: self-tick
+    highlight: [macro-2]
+    instructions: |
+      Still in Tempo View, turn **Macro 2** up from 50 to about **55–58**. The closed hats on the even
+      steps now land slightly late, and the beat starts to bounce. Too much sounds lazy; find the
+      point where it grooves.
+  - id: levels
+    title: Balance the drums
+    kind: self-tick
+    optional: true
+    highlight: [mixer]
+    instructions: |
+      Press **Mixer** to set each drum's level. Hi-hats usually sit well below the kick and clap.
+  - id: filter
+    title: Sweep the Master Filter
+    kind: detected
+    expect: { type: cc, channel: 16, controller: 74 }
+    highlight: [master-filter]
+    instructions: |
+      A house move: turn the **Master Filter** left so the beat goes dark and muffled, then bring it
+      slowly back to the middle so everything opens up again.
+  - id: save
+    title: Save your beat
+    kind: self-tick
+    highlight: [save]
+    instructions: |
+      Press **Save** twice. You've built the beat that has driven house music since the 1980s.

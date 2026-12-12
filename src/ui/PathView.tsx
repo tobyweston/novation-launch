@@ -22,8 +22,8 @@ export function PathView({
   const nextStatus = next && lessonStatus(next, progress)
 
   return (
-    <section aria-labelledby="path-title" className="path">
-      <h2 id="path-title">{path.title}</h2>
+    <section aria-labelledby={`path-title-${path.id}`} className="path">
+      <h2 id={`path-title-${path.id}`}>{path.title}</h2>
       <p>{path.summary}</p>
 
       {next ? (

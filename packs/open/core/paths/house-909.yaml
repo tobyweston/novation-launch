@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../../../schemas/path.schema.json
+id: house-909
+title: 909 house
+summary: Learn the drum tracks by building the classic Chicago house groove.
+lessons:
+  - classic-909-beat

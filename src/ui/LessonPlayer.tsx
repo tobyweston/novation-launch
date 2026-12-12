@@ -15,7 +15,7 @@ import {
 } from '../progress/progress.ts'
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { PanelView } from './PanelView.tsx'
-import { lessonHref } from './useHashRoute.ts'
+import { genreHref, lessonHref } from './useHashRoute.ts'
 
 type Props = {
   lesson: Lesson
@@ -28,6 +28,7 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const step = currentStep(lesson, progress)
   const status = lessonStatus(lesson, progress)
   const path = Object.values(catalog.paths).find((p) => p.lessons.includes(lesson.id))
+  const genre = lesson.genre ? catalog.genres[lesson.genre] : undefined
 
   return (
     <article className="lesson-player">
@@ -37,6 +38,11 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
       <header>
         <h2>{lesson.title}</h2>
         <p>{lesson.summary}</p>
+        {genre && (
+          <p>
+            <a href={genreHref(genre.id)}>About {genre.title}</a>
+          </p>
+        )}
         {status !== 'not-started' && (
           <button
             type="button"

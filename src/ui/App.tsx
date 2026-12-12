@@ -13,6 +13,7 @@ import {
 } from './device.tsx'
 import { CapturePage } from './CapturePage.tsx'
 import { EmulatorPage } from './EmulatorPage.tsx'
+import { GenrePage } from './GenrePage.tsx'
 import { LessonPlayer } from './LessonPlayer.tsx'
 import { PanelReference } from './PanelReference.tsx'
 import { PathView } from './PathView.tsx'
@@ -59,10 +60,19 @@ export function App({
   const switcher = fixedDevice ? null : { choice, choose, emulator: devices.emulator }
   const route = useHashRoute()
   const [progress, update] = useProgress()
-  const path = catalog.paths['getting-started']
+  const paths = orderedPaths(catalog)
 
   let page
-  if (route.page === 'capture') {
+  if (route.page === 'genre') {
+    const genre = catalog.genres[route.genreId]
+    page = genre ? (
+      <GenrePage genre={genre} catalog={catalog} />
+    ) : (
+      <p>
+        Sorry, we couldn't find that genre. <a href="#/">Back to the start</a>
+      </p>
+    )
+  } else if (route.page === 'capture') {
     page = <CapturePage />
   } else if (route.page === 'emulator') {
     page = <EmulatorPage />
@@ -78,8 +88,10 @@ export function App({
       </p>
     )
   } else {
-    page = path ? (
-      <PathView path={path} catalog={catalog} progress={progress} />
+    page = paths.length ? (
+      paths.map((path) => (
+        <PathView key={path.id} path={path} catalog={catalog} progress={progress} />
+      ))
     ) : (
       <p>No lessons yet.</p>
     )
@@ -107,5 +119,16 @@ export function App({
         </div>
       </DeviceContext.Provider>
     </DeviceChoiceContext.Provider>
+  )
+}
+
+/** Getting started first, then the rest by title. */
+function orderedPaths(catalog: Catalog) {
+  return Object.values(catalog.paths).sort((a, b) =>
+    a.id === 'getting-started'
+      ? -1
+      : b.id === 'getting-started'
+        ? 1
+        : a.title.localeCompare(b.title),
   )
 }
