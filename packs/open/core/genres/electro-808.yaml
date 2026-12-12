@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schemas/genre.schema.json
+id: electro-808
+title: 808 electro
+summary: Robotic, syncopated drum-machine funk from the early 1980s, built on Roland's TR-808.
+history: |
+  Roland made the **TR-808** from 1980 to 1983. Unlike its rival the Linn LM-1, which played
+  recordings of real drums, the 808 made every sound with analogue circuits: clicky, spacey and
+  nothing like a real kit. Musicians wanted realism, so it flopped, and Roland built fewer than
+  12,000.
+
+  Within a few years second-hand 808s sold for under $100, and a new generation picked them up.
+  Its deep, booming kick (you can stretch it out with the decay control), snappy clap and
+  famously odd cowbell drove early **electro**, most famously Afrika Bambaataa and the Soulsonic
+  Force's "Planet Rock" in 1982, the same year Marvin Gaye's "Sexual Healing" took it into the charts.
+  From there it became the foundation of **hip-hop**, Miami bass and much of electronic music since.
+tempo: { min: 120, max: 135 }
+swing: Usually none. Electro is played straight, so the drums sound machine-tight.
+gear:
+  - Roland TR-808 drum machine
+signaturePatterns:
+  - name: Syncopated kick
+    description: Kicks that land between the beats as well as on them, so the groove pulls and pushes.
+  - name: Clap and snare together
+    description: A clap and a snare on beats two and four at the same moment, for one big hit.
+  - name: Busy closed hats with gaps
+    description: Sixteenth-note hi-hats with a few left out, and some softer than others, for funk.
+  - name: The long 808 boom
+    description: A kick with its decay turned up so it rings out like a bass note.
+referenceTracks:
+  - { artist: Afrika Bambaataa and the Soulsonic Force, title: Planet Rock, year: 1982 }
+  - { artist: Marvin Gaye, title: Sexual Healing, year: 1982 }

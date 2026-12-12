@@ -22,6 +22,12 @@
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "description": "Lesson ids, in order."
+    },
+    "order": {
+      "description": "Where the Path appears on the home page; lower comes first.",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
     }
   },
   "required": ["id", "title", "summary", "lessons"],

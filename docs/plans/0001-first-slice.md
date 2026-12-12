@@ -48,6 +48,8 @@ fixtures/
 - ✅ **Emulator core** (moved earlier, built while the Device was still boxed): four drum tracks with a 16-step sequencer, tempo, transport, sample select and master filter, behind the Device Adapter, with basic Web Audio sounds and an Emulator page. Still to do: test it against the captures from slice 8 (ADR 0004).
 - ✍️ **"Build a classic 909 house beat"** and the 909 Genre Card, the first lesson in the 909 house Path. _(Drafted from the user guide, a MusicRadar tutorial and Wikipedia. The factory kit sounds aren't documented, so the lesson has you choose by ear from the kit layout, or pick the first kit's slots for you. Check on the Device.)_
 
+- ✍️ **"Build an 808 electro beat"** and the 808 electro Genre Card, the 808 electro Path. Teaches syncopation, Velocity View and the drum Macros (2 pitch, 4 decay, 6 distortion, 8 EQ). _(Drafted from the user guide, a Studio Brootle tutorial and Wikipedia. Check on the Device.)_
+
 ## Open questions
 
 - Can the app read the Device's firmware version over MIDI, to check step 4 automatically?

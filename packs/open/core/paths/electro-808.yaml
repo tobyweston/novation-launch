@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../../schemas/path.schema.json
+id: electro-808
+title: 808 electro
+summary: Learn syncopation, velocity and the drum Macros with an early-80s electro groove.
+order: 20
+lessons:
+  - electro-808-beat

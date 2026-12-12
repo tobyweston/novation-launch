@@ -122,13 +122,11 @@ export function App({
   )
 }
 
-/** Getting started first, then the rest by title. */
+/** Getting started first, then by `order` (Paths without one last), then by title. */
 function orderedPaths(catalog: Catalog) {
-  return Object.values(catalog.paths).sort((a, b) =>
-    a.id === 'getting-started'
-      ? -1
-      : b.id === 'getting-started'
-        ? 1
-        : a.title.localeCompare(b.title),
+  const rank = (p: { id: string; order?: number }) =>
+    p.id === 'getting-started' ? -Infinity : (p.order ?? Infinity)
+  return Object.values(catalog.paths).sort(
+    (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
   )
 }

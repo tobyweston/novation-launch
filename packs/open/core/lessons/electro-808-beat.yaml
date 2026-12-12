@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: electro-808-beat
+title: Build an 808 electro beat
+kind: skill
+status: draft
+genre: electro-808
+summary: Program a syncopated electro groove, accent it with velocity, and shape the drums with the Macros.
+estimatedMinutes: 25
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: How To Make An 808 Electro Drum Pattern (Studio Brootle)
+    url: https://www.youtube.com/watch?v=QMZArwV3d3w
+  - label: Roland TR-808 (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Roland_TR-808
+soundPack: { id: factory }
+skills:
+  teaches: [syncopation, velocity, drum-macros]
+  requires: [drum-steps, tempo]
+steps:
+  - id: new-project
+    title: Start a new Project
+    kind: self-tick
+    highlight: [projects]
+    instructions: |
+      Press **Projects** and choose an empty (dim blue) slot.
+  - id: sounds
+    title: Choose your sounds
+    kind: applied
+    highlight: [drum-1, drum-2, drum-3, drum-4]
+    apply:
+      - { type: cc, channel: 10, controller: 8, value: 0 }
+      - { type: cc, channel: 10, controller: 18, value: 2 }
+      - { type: cc, channel: 10, controller: 44, value: 8 }
+      - { type: cc, channel: 10, controller: 50, value: 4 }
+    instructions: |
+      This beat stacks a snare and a clap, so it uses a different line-up from the house beat:
+
+      - **Drum 1**: a kick (first two pads of a kit)
+      - **Drum 2**: a snare (pads 3–4)
+      - **Drum 3**: a clap (look in the percussion, pads 9–12)
+      - **Drum 4**: a closed hi-hat (pads 5–6)
+
+      Look for synthetic, clicky sounds rather than realistic ones. Or let the app pick from the
+      first kit for you.
+  - id: tempo
+    title: Set an electro tempo, with no swing
+    kind: self-tick
+    highlight: [tempo-swing, macro-1, macro-2]
+    instructions: |
+      Press **Tempo/Swing**. Set **Macro 1** to about **128 BPM**, and make sure swing (**Macro 2**)
+      is at **50**: electro is played dead straight.
+  - id: snare-and-clap
+    title: Snare and clap on two and four
+    kind: self-tick
+    highlight: [drum-2, drum-3, pad-5, pad-13]
+    instructions: |
+      Press **Drum 2** and tap **pads 5 and 13**. Then press **Drum 3** and tap the same two pads.
+      The snare and clap now hit at exactly the same moment, giving one big, wide crack: a classic
+      electro trick.
+  - id: syncopated-kick
+    title: A syncopated kick
+    kind: self-tick
+    highlight: [drum-1, pad-1, pad-4, pad-7, pad-11]
+    instructions: |
+      Press **Drum 1** and tap **pads 1, 4, 7 and 11**. Press **Play**.
+
+      Only the first kick is on a beat. The others land **between** the beats: that's
+      **syncopation**, and it's what gives electro its pull. Compare it with the house beat's steady
+      1, 5, 9, 13.
+  - id: hats
+    title: Busy hats, with gaps
+    kind: self-tick
+    highlight:
+      [
+        drum-4,
+        pad-1,
+        pad-2,
+        pad-3,
+        pad-5,
+        pad-6,
+        pad-7,
+        pad-9,
+        pad-10,
+        pad-11,
+        pad-13,
+        pad-14,
+        pad-15,
+      ]
+    instructions: |
+      Press **Drum 4** and tap every pad in the top two rows **except 4, 8, 12 and 16**. A hat on
+      every sixteenth sounds robotic; the little gaps make it funky.
+  - id: velocity
+    title: Accent the hats with velocity
+    kind: self-tick
+    highlight: [velocity]
+    instructions: |
+      Drum steps you tap in all play at the same loudness (velocity 96). Press **Velocity** with
+      Drum 4 selected. The top two rows are the steps; the bottom two rows are a 16-pad fader showing
+      the loudness of the selected step.
+
+      Select an in-between step (say **pad 2**), then press **pad 6** of the fader to make it quieter
+      (velocity 48). Do the same for **pads 6, 10 and 14**. Now the hats on the beat are louder than
+      the ones between, and the groove comes alive.
+  - id: boom
+    title: Make the kick boom
+    kind: self-tick
+    highlight: [drum-1, macro-4]
+    instructions: |
+      On a drum track only the even Macros work: **2** is pitch, **4** is decay, **6** is
+      distortion and **8** is EQ. Press **Drum 1** and turn **Macro 4** up to lengthen the kick until
+      it rings out like a bass note: the famous 808 boom. Try **Macro 2** to tune it lower.
+  - id: drive
+    title: Add some grit
+    kind: self-tick
+    highlight: [drum-2, macro-6]
+    instructions: |
+      Press **Drum 2** and turn **Macro 6** (distortion) up a little to give the snare some bite. Do
+      the same on **Drum 3** for the clap if you like.
+  - id: reverb
+    title: Reverb on the clap
+    kind: self-tick
+    highlight: [fx]
+    instructions: |
+      Press **FX**. Pick a reverb from the pads, then turn up the reverb send for **Drum 3** (the
+      knob above it) so the clap rings out. A big, roomy clap over dry drums is pure early electro.
+  - id: save
+    title: Save your beat
+    kind: self-tick
+    highlight: [save]
+    instructions: |
+      Press **Save** twice. You've built a syncopated, accented electro beat, and learned three new
+      tools: syncopation, velocity and the drum Macros.

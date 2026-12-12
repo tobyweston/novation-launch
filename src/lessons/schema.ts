@@ -176,6 +176,7 @@ export const Path = z.strictObject({
   title: z.string().min(1),
   summary: z.string().min(1),
   lessons: z.array(Id).min(1).describe('Lesson ids, in order.'),
+  order: z.int().optional().describe('Where the Path appears on the home page; lower comes first.'),
 })
 export type Path = z.infer<typeof Path>
 

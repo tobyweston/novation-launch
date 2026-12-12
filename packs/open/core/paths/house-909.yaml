@@ -2,5 +2,6 @@
 id: house-909
 title: 909 house
 summary: Learn the drum tracks by building the classic Chicago house groove.
+order: 10
 lessons:
   - classic-909-beat

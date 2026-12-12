@@ -2,6 +2,7 @@
 id: getting-started
 title: Getting started
 summary: Take a brand-new Circuit Tracks from the box to finding your way around it.
+order: 0
 lessons:
   - unboxing
   - connect-and-power

@@ -250,6 +250,14 @@ describe('Device connection', () => {
 })
 
 describe('Paths and genres', () => {
+  it('orders Paths by their order, then title', () => {
+    const custom = testCatalog()
+    custom.paths.zebra = { ...custom.paths.house!, id: 'zebra', title: 'Zebra', order: 1 }
+    render(<App catalog={custom} device={device} />)
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings).toEqual(['Getting started', 'Zebra', 'House'])
+  })
+
   it('lists every Path on the home page, Getting started first', () => {
     renderApp()
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
