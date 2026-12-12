@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+# Private Pack: recreates a copyrighted song for personal learning. Remove before any public release (ADR 0005).
+id: cars
+title: Cars (Gary Numan, 1979)
+kind: track-build
+status: draft
+genre: synth-pop-80s
+summary: The bass riff the whole song grew from, over sustained strings, across three chained patterns.
+estimatedMinutes: 35
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Cars (Hooktheory TheoryTab)
+    url: https://www.hooktheory.com/theorytab/view/gary-numan/cars
+  - label: Cars (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cars_(song)
+soundPack:
+  id: factory
+skills:
+  teaches:
+    - riff-patterns
+  requires:
+    - pattern-chaining
+    - chords
+    - gate
+steps:
+  - id: about
+    title: About the track
+    kind: self-tick
+    instructions: |-
+      Gary Numan wrote "Cars" in half an hour, starting from a **bass riff** on a newly bought bass guitar. On the record a **Minimoog** doubles that riff and a **Polymoog** plays cold string chords over it; it reached number one in 1979.
+
+      The riff sits on **A** for four bars, then moves to **G** for two. We follow the intro transcription in **A Mixolydian** at about 126 BPM. (A transcription of the instrumental hook uses a different key, so we leave that part out.)
+  - id: new-project
+    title: Start a new Project
+    kind: self-tick
+    highlight:
+      - projects
+    instructions: Press **Projects** and choose an empty (dim blue) slot.
+  - id: tempo-and-key
+    title: Tempo, scale and key
+    kind: self-tick
+    highlight:
+      - tempo-swing
+      - macro-1
+      - scales
+      - pad-21
+      - pad-14
+    instructions: |-
+      Press **Tempo/Swing** and set **Macro 1** to **126 BPM** (swing at 50).
+
+      Then press **Synth 1**, **Scales**, and choose **Mixolydian** (**pad 21**) in the key of **A** (**pad 14**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
+  - id: drums
+    title: A straight rock beat
+    kind: self-tick
+    highlight:
+      - drum-1
+      - drum-2
+      - drum-3
+    instructions: |-
+      - **Drum 1** (kick): pads 1 and 9
+      - **Drum 2** (snare): pads 5 and 13
+      - **Drum 3** (closed hat): pads 1, 3, 5, 7, 9, 11, 13 and 15
+
+      > **Not from the record:** the drummer's part (it was a live rhythm section). Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.
+  - id: riff
+    title: The riff (pattern 1)
+    kind: self-tick
+    highlight:
+      - synth-1
+      - down
+      - step-page
+      - pad-20
+      - pad-19
+      - pad-31
+      - pad-32
+    instructions: |-
+      Press **Synth 1**, choose a fat bass Patch, go to **Note**, and press **down** once so **A is on pad 32**. Press **Step Page** for 32 steps. The riff is one bar, played twice:
+
+      **Steps 1–16** (Step Page blue):
+
+      - hold **step pad 1**, press **pad 20** (D)
+      - hold **step pad 3**, press **pad 19** (C♯)
+      - hold **step pad 5**, press **pad 31** (G)
+      - hold **step pad 7**, press **pad 32** (A)
+      - hold **step pad 11**, press **pad 32** (A)
+      - hold **step pad 13**, press **pad 32** (A)
+
+      **Steps 17–32**: press **Step Page** so it lights orange, then:
+
+      - hold **step pad 1**, press **pad 20** (D)
+      - hold **step pad 3**, press **pad 19** (C♯)
+      - hold **step pad 5**, press **pad 31** (G)
+      - hold **step pad 7**, press **pad 32** (A)
+      - hold **step pad 11**, press **pad 32** (A)
+      - hold **step pad 13**, press **pad 32** (A)
+
+      Press **Step Page** again to go back to steps 1–16.
+  - id: riff-2
+    title: 'Pattern 2: the pickup'
+    kind: self-tick
+    highlight:
+      - patterns
+      - duplicate
+      - pad-1
+      - pad-9
+      - pad-15
+      - pad-30
+    instructions: 'In **Patterns**, hold **Duplicate**, press **pad 1** then **pad 9** to copy the riff to pattern 2. Select **pad 9**, go to **Note**, press **Step Page** (orange), and add one note: hold **step pad 15**, press **pad 30** (F♯). It leads into the change.'
+  - id: riff-3
+    title: 'Pattern 3: over G'
+    kind: self-tick
+    highlight:
+      - patterns
+      - pad-17
+      - pad-1
+      - pad-5
+      - pad-7
+      - pad-15
+    instructions: |-
+      In **Patterns**, press **pad 17** (Synth 1, pattern 3), go to **Note**, press **Step Page** for 32 steps:
+
+      **Steps 1–16** (Step Page blue):
+
+      - hold **step pad 1**, press **pad 31** (G)
+      - hold **step pad 5**, press **pad 18** (B)
+      - hold **step pad 7**, press **pad 31** (G)
+      - hold **step pad 15**, press **pad 30** (F♯)
+
+      **Steps 17–32**: press **Step Page** so it lights orange, then:
+
+      - hold **step pad 1**, press **pad 31** (G)
+      - hold **step pad 5**, press **pad 18** (B)
+      - hold **step pad 7**, press **pad 31** (G)
+
+      Press **Step Page** again to go back to steps 1–16.
+  - id: strings
+    title: Polymoog-style strings on Synth 2
+    kind: self-tick
+    highlight:
+      - synth-2
+      - gate
+      - duplicate
+      - step-page
+    instructions: |-
+      Press **Synth 2** and choose a cold string or pad Patch. Make three patterns in the **Synth 2 column** (pads 2, 10 and 18):
+
+      1. **A major** (pads 25, 27, 29): hold step 1 and press them, set **Gate** to 16 (**pad 32**), then **Duplicate** + **Step Page**
+      2. copy pattern 1 to pattern 2 (**Duplicate**, pad 2, pad 10)
+      3. **G major** (pads 31, 18, 20) the same way as pattern 1
+  - id: chain
+    title: Chain the six bars
+    kind: self-tick
+    highlight:
+      - patterns
+      - pad-1
+      - pad-17
+      - pad-2
+      - pad-18
+    instructions: "In **Patterns**, hold **pad 1** and press **pad 17** to chain Synth 1's patterns 1–3, then hold **pad 2** and press **pad 18** for Synth 2. Press **Play**: four bars on A, two on G, round and round."
+  - id: save
+    title: Save it
+    kind: self-tick
+    highlight:
+      - save
+    instructions: Press **Save** twice. You have the Cars riff and its chord change.

@@ -1,0 +1,767 @@
+// Generates the private 80s classics track builds (packs/private/80s-classics/lessons).
+// Run: node scripts/generate-80s-classics.mjs "$PWD", then npx prettier --write packs/private
+// Private Pack content: remove this script with the pack before any public release (ADR 0005).
+import { createRequire } from 'node:module'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const repo = process.argv[2]
+const require = createRequire(join(repo, 'package.json'))
+const { stringify } = require('yaml')
+
+// ---- helpers -------------------------------------------------------------
+
+/** "pads 1, 5, 9 and 13" */
+const list = (xs) =>
+  xs.length === 1 ? `pad ${xs[0]}` : `pads ${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`
+
+/** Note entries [step, pad, name] -> markdown lines, split into Step Page 1 and 2. */
+function entries(notes) {
+  const page1 = notes.filter(([s]) => s <= 16)
+  const page2 = notes.filter(([s]) => s > 16)
+  const line = ([s, p, n]) =>
+    `- hold **step pad ${s > 16 ? s - 16 : s}**, press **pad ${p}** (${n})`
+  const out = []
+  if (page1.length) {
+    if (page2.length) out.push('**Steps 1–16** (Step Page blue):', '')
+    out.push(...page1.map(line))
+  }
+  if (page2.length) {
+    out.push('', '**Steps 17–32**: press **Step Page** so it lights orange, then:', '')
+    out.push(...page2.map(line))
+    out.push('', 'Press **Step Page** again to go back to steps 1–16.')
+  }
+  return out.join('\n')
+}
+
+/** Eighth notes on odd steps from `from` to `to`, all the same pad. */
+const eighths = (from, to, pad, name) => {
+  const out = []
+  for (let s = from; s <= to; s += 2) out.push([s, pad, name])
+  return out
+}
+
+const highlightSteps = (notes) => [...new Set(notes.map(([s]) => `pad-${s > 16 ? s - 16 : s}`))]
+
+const step = (id, title, instructions, extra = {}) => ({
+  id,
+  title,
+  kind: 'self-tick',
+  ...extra,
+  instructions,
+})
+
+const GUIDE = {
+  label: 'Circuit Tracks user guide (Novation)',
+  url: 'https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks',
+}
+
+const common = {
+  newProject: step(
+    'new-project',
+    'Start a new Project',
+    'Press **Projects** and choose an empty (dim blue) slot.',
+    {
+      highlight: ['projects'],
+    },
+  ),
+  save: (what) => step('save', 'Save it', `Press **Save** twice. ${what}`, { highlight: ['save'] }),
+}
+
+function setup({ bpm, scalePad, scaleName, keyPad, keyName }) {
+  return step(
+    'tempo-and-key',
+    'Tempo, scale and key',
+    `Press **Tempo/Swing** and set **Macro 1** to **${bpm} BPM** (swing at 50).
+
+Then press **Synth 1**, **Scales**, and choose **${scaleName}** (**pad ${scalePad}**) in the key of **${keyName}** (**pad ${keyPad}**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.`,
+    { highlight: ['tempo-swing', 'macro-1', 'scales', `pad-${scalePad}`, `pad-${keyPad}`] },
+  )
+}
+
+function lesson({ id, title, summary, minutes, sources, teaches, requires, steps }) {
+  return {
+    id,
+    title,
+    kind: 'track-build',
+    status: 'draft',
+    genre: 'synth-pop-80s',
+    summary,
+    estimatedMinutes: minutes,
+    firmwareTarget: 'latest',
+    sources: [GUIDE, ...sources],
+    soundPack: { id: 'factory' },
+    skills: { teaches, requires },
+    steps,
+  }
+}
+
+const header = (file) =>
+  `# yaml-language-server: $schema=../../../../schemas/lesson.schema.json\n# Private Pack: recreates a copyrighted song for personal learning. Remove before any public release (ADR 0005).\n`
+
+function write(l) {
+  const file = join(repo, 'packs/private/80s-classics/lessons', `${l.id}.yaml`)
+  writeFileSync(file, header(file) + stringify(l, { lineWidth: 0 }))
+  console.log('wrote', file)
+}
+
+const approx = (what) =>
+  `> **Not from the record:** ${what} Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.`
+
+// ---- Blue Monday -----------------------------------------------------------
+{
+  // D Dorian keyboard: bottom row 25 D, 26 E, 27 F, 28 G, 29 A, 30 B, 31 C, 32 D'; upper row 17 D' … 19 F', 20 G'.
+  const F = 19,
+    G = 20,
+    C = 31,
+    D = 32
+  const bass1 = [...eighths(1, 7, F, 'F'), ...eighths(9, 15, C, 'C'), ...eighths(17, 31, D, 'D')]
+  const hook = [
+    [1, F, 'F'],
+    [3, F, 'F'],
+    [5, F, 'F'],
+    [7, G, 'G'],
+    [9, C, 'C'],
+    [15, D, 'D'],
+    [17, D, 'D'],
+    [21, D, 'D'],
+    [23, D, 'D'],
+    [27, D, 'D'],
+    [29, D, 'D'],
+  ]
+  write(
+    lesson({
+      id: 'blue-monday',
+      title: 'Blue Monday (New Order, 1983)',
+      summary:
+        'The stuttering kick, the sequenced bassline and the four-note synth hook, built into a four-bar loop with chained patterns.',
+      minutes: 45,
+      sources: [
+        {
+          label: 'Blue Monday (Hooktheory TheoryTab)',
+          url: 'https://www.hooktheory.com/theorytab/view/new-order/blue-monday',
+        },
+        {
+          label: 'Blue Monday lesson (The Beat Brick)',
+          url: 'https://www.makebeatsanywhere.com/learn/blue-monday',
+        },
+        {
+          label: 'Blue Monday (Wikipedia)',
+          url: 'https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song)',
+        },
+      ],
+      teaches: ['step-page', 'duplicate-patterns', 'pattern-chaining'],
+      requires: ['drum-steps', 'synth-notes', 'scales'],
+      steps: [
+        step(
+          'about',
+          'About the track',
+          `"Blue Monday" was programmed, not played: an **Oberheim DMX** drum machine, and a **Moog Source** bassline run by a sequencer Bernard Sumner built himself. It loops a four-bar cycle over **F – C – D** and **G – C – D**.
+
+This track build uses **32-step patterns** (two bars each) and **chains** two of them, which is how you make sections longer than a bar on the Circuit Tracks. Sources differ slightly on the tempo (125–132 BPM); we use 130.`,
+        ),
+        common.newProject,
+        setup({ bpm: 130, scalePad: 19, scaleName: 'Dorian', keyPad: 10, keyName: 'D' }),
+        step(
+          'sounds',
+          'Choose your sounds',
+          `- **Drum 1**: a punchy kick · **Drum 2**: a snare · **Drum 3**: a closed hi-hat
+- **Synth 1** (Preset): a fat, buzzy bass
+- **Synth 2** (Preset): a bright, simple lead
+
+The record also has sampled choir and orchestral stabs; skip those for now.`,
+          { highlight: ['drum-1', 'drum-2', 'drum-3', 'synth-1', 'synth-2', 'preset'] },
+        ),
+        step(
+          'snare-hats',
+          'Snare and hats',
+          `- **Drum 2** (snare): ${list([5, 13])}
+- **Drum 3** (closed hat): ${list([3, 4, 7, 8, 11, 12, 15, 16])}, pairs of sixteenths on each off-beat
+
+These are one-bar (16-step) patterns, so they simply repeat under the longer parts.`,
+          { highlight: ['drum-2', 'drum-3'] },
+        ),
+        step(
+          'stutter-kick',
+          'The stuttering kick',
+          `The famous kick is a steady beat with a burst of sixteenth notes. Press **Drum 1**, then press **Step Page** once: the pattern is now **32 steps** (two bars) and the button lights blue for steps 1–16.
+
+- **Steps 1–16**: ${list([1, 5, 9, 10, 11, 12, 13, 14, 15, 16])}
+- Press **Step Page** (orange, steps 17–32): ${list([1, 5, 9, 13])}
+
+Press **Play**: four-on-the-floor, then the machine-gun roll at the end of every other bar.`,
+          { highlight: ['drum-1', 'step-page', 'pad-9', 'pad-16'] },
+        ),
+        step(
+          'bass-1',
+          'Bassline, part one',
+          `Press **Synth 1**, then **Note**, and press **down** once so the keyboard sounds low. Press **Step Page** to make this pattern 32 steps too.
+
+The bass plays eighth notes: F then C in the first bar, D for the whole second bar.
+
+${entries(bass1)}`,
+          { highlight: ['synth-1', 'down', 'step-page', `pad-${F}`, `pad-${C}`, `pad-${D}`] },
+        ),
+        step(
+          'bass-2',
+          'Bassline, part two: duplicate a pattern',
+          `The second half of the cycle is the same except the first bar starts on **G** instead of F. Rather than enter it again, copy it.
+
+Press **Patterns**. Each column is a track (Synth 1 is the first column) and each row is a pattern. Hold **Duplicate**, press **pad 1** (Synth 1, pattern 1), then press **pad 9** (pattern 2). Press **pad 9** to select the copy and go back to **Note**.
+
+Now change the four F notes to G. For each of **step pads 1, 3, 5 and 7**: hold the step, press **pad ${F}** to remove the F, then press **pad ${G}** to add a G.`,
+          { highlight: ['patterns', 'duplicate', 'pad-1', 'pad-9', `pad-${F}`, `pad-${G}`] },
+        ),
+        step(
+          'chain',
+          'Chain the two patterns',
+          `In **Patterns**, hold **pad 1** and press **pad 9**. Both pads light: Synth 1 now plays pattern 1 then pattern 2, over and over, a four-bar bassline: F C | D | G C | D.
+
+Every other track keeps looping its own pattern underneath.`,
+          { highlight: ['patterns', 'pad-1', 'pad-9'] },
+        ),
+        step(
+          'hook',
+          'The synth hook',
+          `Press **Synth 2**, then **Note**, and **Step Page** for 32 steps. Leave the keyboard at its normal octave. The hook is just four notes, **F, G, C and D**, repeated hypnotically:
+
+${entries(hook)}`,
+          {
+            highlight: [
+              'synth-2',
+              ...highlightSteps(hook),
+              `pad-${F}`,
+              `pad-${G}`,
+              `pad-${C}`,
+              `pad-${D}`,
+            ],
+          },
+        ),
+        step(
+          'gate',
+          'Lengthen the hook notes',
+          `Each hook note should last two steps. Press **Gate**, then for each hook step select it and press **pad 18** (the second pad of the fader).`,
+          { optional: true, highlight: ['gate', 'pad-18'] },
+        ),
+        step(
+          'build',
+          'Build it up like the record',
+          `The record builds by adding parts one at a time. Press **Mixer**, mute everything except **Drum 1**, press **Play**, and unmute the parts one by one: kick, then hats and snare, then bass, then the hook.`,
+          { optional: true, highlight: ['mixer'] },
+        ),
+        common.save(
+          'You have a four-bar Blue Monday loop, and know how to make 32-step patterns, duplicate them and chain them.',
+        ),
+      ],
+    }),
+  )
+}
+
+// ---- Sweet Dreams ----------------------------------------------------------
+{
+  // C natural minor: 25 C, 26 D, 27 Eb, 28 F, 29 G, 30 Ab, 31 Bb, 32 C'.
+  const C = 25,
+    Eb = 27,
+    G = 29,
+    Ab = 30,
+    Chi = 32
+  const riff = [
+    [1, C, 'C'],
+    [3, C, 'C'],
+    [5, C, 'C'],
+    [7, C, 'C'],
+    [9, Eb, 'E♭'],
+    [11, Eb, 'E♭'],
+    [13, C, 'C'],
+    [15, C, 'C'],
+    [17, Ab, 'A♭'],
+    [19, Ab, 'A♭'],
+    [21, Ab, 'A♭'],
+    [23, Chi, 'high C'],
+    [25, G, 'G'],
+    [27, G, 'G'],
+    [29, G, 'G'],
+    [31, Chi, 'high C'],
+  ]
+  const bass = [...eighths(1, 15, C, 'C'), ...eighths(17, 23, Ab, 'A♭'), ...eighths(25, 31, G, 'G')]
+  write(
+    lesson({
+      id: 'sweet-dreams',
+      title: 'Sweet Dreams (Are Made of This) (Eurythmics, 1983)',
+      summary:
+        'The two-bar C minor loop: a sequenced bass under the famous eighth-note synth riff.',
+      minutes: 35,
+      sources: [
+        {
+          label: 'Sweet Dreams (Hooktheory TheoryTab)',
+          url: 'https://www.hooktheory.com/theorytab/view/eurythmics/sweet-dreams---are-made-of-this',
+        },
+        {
+          label: "Get the sound of Eurythmics' Sweet Dreams (MusicRadar)",
+          url: 'https://www.musicradar.com/tuition/tech/get-the-sound-of-eurythmics-sweet-dreams-565782',
+        },
+        {
+          label: 'Sweet Dreams (Wikipedia)',
+          url: 'https://en.wikipedia.org/wiki/Sweet_Dreams_(Are_Made_of_This)',
+        },
+      ],
+      teaches: ['riff-programming'],
+      requires: ['pattern-chaining', 'gate'],
+      steps: [
+        step(
+          'about',
+          'About the track',
+          `Dave Stewart programmed the beat and riff on new synths in a tiny studio, and Annie Lennox answered on another synth: the "duelling synths" became the song. The whole track sits on a **two-bar loop**: **C minor** for a bar, then **A♭** and **G** for half a bar each, at about 126 BPM.
+
+On the record two riffs are panned hard left and right. Here **Synth 1** plays the bass and **Synth 2** the main riff.`,
+        ),
+        common.newProject,
+        setup({ bpm: 126, scalePad: 17, scaleName: 'Natural Minor', keyPad: 9, keyName: 'C' }),
+        step(
+          'drums',
+          'A drum machine beat',
+          `Pick a kick, a snare or clap and a closed hat, then:
+
+- **Drum 1** (kick): ${list([1, 9])}
+- **Drum 2** (snare/clap): ${list([5, 13])}
+- **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
+
+${approx('the exact drum part.')}`,
+          { highlight: ['drum-1', 'drum-2', 'drum-3'] },
+        ),
+        step(
+          'bass',
+          'The bass',
+          `Press **Synth 1**, choose a bass Patch (**Preset**), go back to **Note**, press **down** once, and press **Step Page** for 32 steps. Program the roots of the loop in eighth notes:
+
+${entries(bass)}
+
+> **Simplified:** this bass just follows the chord roots. MusicRadar's tutorial lists the real left-hand riff's notes (C, A♭, G and B♭) but not their rhythm, so work it out by ear if you want the exact part.`,
+          { highlight: ['synth-1', 'down', 'step-page', `pad-${C}`, `pad-${Ab}`, `pad-${G}`] },
+        ),
+        step(
+          'riff',
+          'The riff',
+          `Press **Synth 2**, choose a bright, buzzy Patch (pulse or saw), go back to **Note** and press **Step Page** for 32 steps. The riff is sixteen eighth notes over the two bars: **C C C C, E♭ E♭, C C** over C minor, then **A♭ A♭ A♭, C** and **G G G, C**.
+
+${entries(riff)}
+
+The source names the notes but not their octaves. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.`,
+          { highlight: ['synth-2', 'step-page', ...highlightSteps(riff)] },
+        ),
+        step(
+          'movement',
+          'Make the riff evolve',
+          `On the record the riff's tone keeps thickening and thinning (its pulse width is swept slowly). While it plays, slowly turn a few **Macros** on Synth 2 to find a similar movement.`,
+          {
+            optional: true,
+            highlight: [
+              'macro-1',
+              'macro-2',
+              'macro-3',
+              'macro-4',
+              'macro-5',
+              'macro-6',
+              'macro-7',
+              'macro-8',
+            ],
+          },
+        ),
+        step(
+          'build',
+          'Build the intro',
+          `Press **Mixer**, mute **Synth 2**, and play: drums and bass alone. Unmute Synth 2 after a few loops and the riff arrives, just like the record.`,
+          { optional: true, highlight: ['mixer'] },
+        ),
+        common.save('You have the Sweet Dreams loop.'),
+      ],
+    }),
+  )
+}
+
+// ---- Tainted Love ------------------------------------------------------------
+{
+  // G natural minor: 25 G, 26 A, 27 Bb, 28 C, 29 D, 30 Eb, 31 F, 32 G'; upper 17 G', 18 A', 19 Bb', 20 C'.
+  const chords = [
+    { name: 'G (power chord)', pads: [25, 29, 32], notes: 'G, D, G', bass: [25, 'G'] },
+    { name: 'B♭ major', pads: [27, 29, 31], notes: 'B♭, D, F', bass: [27, 'B♭'] },
+    { name: 'E♭ major', pads: [30, 32, 19], notes: 'E♭, G, B♭', bass: [30, 'E♭'] },
+    { name: 'C minor', pads: [28, 30, 32], notes: 'C, E♭, G', bass: [28, 'C'] },
+    { name: 'Csus2', pads: [28, 29, 32], notes: 'C, D, G', bass: [28, 'C'] },
+  ]
+  const patternPad = (track, n) =>
+    n <= 4 ? `pad ${(n - 1) * 8 + track}` : `pad ${(n - 5) * 8 + track} on page 2`
+  const chordList = chords
+    .map(
+      (c, i) =>
+        `${i + 1}. **${c.name}**: hold **step pad 1**, press **${list(c.pads).replace('pads', 'pads')}** (${c.notes})`,
+    )
+    .join('\n')
+  const bassList = chords
+    .map((c, i) => `${i + 1}. **${c.bass[1]}**: **pad ${c.bass[0]}** on step pads 1, 3, 5 … 15`)
+    .join('\n')
+  write(
+    lesson({
+      id: 'tainted-love',
+      title: 'Tainted Love (Soft Cell, 1981)',
+      summary:
+        'The chorus chord sequence across five chained patterns, with a driving bass and the famous "bink bink".',
+      minutes: 45,
+      sources: [
+        {
+          label: 'Tainted Love (Hooktheory TheoryTab)',
+          url: 'https://www.hooktheory.com/theorytab/view/soft-cell/tainted-love',
+        },
+        {
+          label: 'The 40 greatest synth sounds: Tainted Love (MusicRadar)',
+          url: 'https://www.musicradar.com/news/the-40-greatest-synth-sounds-of-all-time-no-26-soft-cell-tainted-love',
+        },
+        { label: 'Tainted Love (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Tainted_Love' },
+      ],
+      teaches: ['long-chains', 'power-chords'],
+      requires: ['pattern-chaining', 'chords', 'gate'],
+      steps: [
+        step(
+          'about',
+          'About the track',
+          `Soft Cell turned Gloria Jones's 1964 soul song into a stark synth-pop hit: a **Roland CR-78** drum machine, a battered **Korg Synthe-Bass**, a **Synclavier** for the lead, and the "bink bink" from a **Synare** electronic drum through a short delay. Their version is in **G minor** at about **145 BPM**.
+
+This build covers the **chorus**: five chords, two bars each, so you'll chain **five patterns**.`,
+        ),
+        common.newProject,
+        setup({ bpm: 145, scalePad: 17, scaleName: 'Natural Minor', keyPad: 13, keyName: 'G' }),
+        step(
+          'drums',
+          'A drum machine beat',
+          `- **Drum 1** (kick): ${list([1, 9])}
+- **Drum 2** (snare): ${list([5, 13])}
+- **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
+
+${approx('the CR-78 part.')}`,
+          { highlight: ['drum-1', 'drum-2', 'drum-3'] },
+        ),
+        step(
+          'power-chord',
+          'Why the first chord is a power chord',
+          `The chorus starts on **G major**, but G major's middle note (B) isn't in G minor, so it isn't on the keyboard. Instead play **G and D** with the G above: a **power chord**, which works over major or minor.`,
+        ),
+        step(
+          'chords',
+          'Five chord patterns on Synth 2',
+          `Press **Synth 2** and choose a pad or string Patch. For each chord below:
+
+- in **Patterns**, press the pattern's pad in the **Synth 2 column** (patterns 1–4 are ${patternPad(2, 1)}, ${patternPad(2, 2)}, ${patternPad(2, 3)} and ${patternPad(2, 4)}; pattern 5 is ${patternPad(2, 5)}, reached with the arrow buttons)
+- go to **Note** and enter the chord on step 1
+- in **Gate**, select step 1 and press **pad 32** so it lasts all 16 steps
+- hold **Duplicate** and press **Step Page**: the pattern becomes 32 steps with the chord again on step 17
+
+${chordList}`,
+          { highlight: ['synth-2', 'patterns', 'gate', 'duplicate', 'step-page', 'pad-32'] },
+        ),
+        step(
+          'bass',
+          'Five bass patterns on Synth 1',
+          `Press **Synth 1**, choose a bass Patch and press **down** once. Make five patterns the same way, in the **Synth 1 column**: eighth notes on the chord root, then **Duplicate** + **Step Page** to fill the second bar.
+
+${bassList}`,
+          { highlight: ['synth-1', 'down', 'patterns', 'duplicate', 'step-page'] },
+        ),
+        step(
+          'chain',
+          'Chain all five',
+          `In **Patterns**, chain patterns 1 to 5 on both synths: hold pattern 1's pad, use the arrow button to move to page 2, and press pattern 5's pad. Do it for the **Synth 1** column and the **Synth 2** column. Press **Play**: a ten-bar chorus.`,
+          { highlight: ['patterns', 'up', 'down', 'pad-1', 'pad-2'] },
+        ),
+        step(
+          'bink',
+          'The "bink bink"',
+          `The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 13–16) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
+
+${approx('the exact rhythm and sound of the bleep.')}`,
+          { optional: true, highlight: ['drum-4', 'fx'] },
+        ),
+        common.save('You have the Tainted Love chorus, and can chain patterns across both pages.'),
+      ],
+    }),
+  )
+}
+
+// ---- Cars --------------------------------------------------------------------
+{
+  // A Mixolydian, keyboard dropped an octave so A sits on pad 32:
+  // 30 F#, 31 G, 32 A, upper row 17 A, 18 B, 19 C#, 20 D.
+  const D = 20,
+    Cs = 19,
+    G = 31,
+    A = 32,
+    Fs = 30,
+    B = 18
+  const riffBar = (offset) => [
+    [1 + offset, D, 'D'],
+    [3 + offset, Cs, 'C♯'],
+    [5 + offset, G, 'G'],
+    [7 + offset, A, 'A'],
+    [11 + offset, A, 'A'],
+    [13 + offset, A, 'A'],
+  ]
+  const p1 = [...riffBar(0), ...riffBar(16)]
+  const p3 = [
+    [1, G, 'G'],
+    [5, B, 'B'],
+    [7, G, 'G'],
+    [15, Fs, 'F♯'],
+    [17, G, 'G'],
+    [21, B, 'B'],
+    [23, G, 'G'],
+  ]
+  write(
+    lesson({
+      id: 'cars',
+      title: 'Cars (Gary Numan, 1979)',
+      summary:
+        'The bass riff the whole song grew from, over sustained strings, across three chained patterns.',
+      minutes: 35,
+      sources: [
+        {
+          label: 'Cars (Hooktheory TheoryTab)',
+          url: 'https://www.hooktheory.com/theorytab/view/gary-numan/cars',
+        },
+        { label: 'Cars (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Cars_(song)' },
+      ],
+      teaches: ['riff-patterns'],
+      requires: ['pattern-chaining', 'chords', 'gate'],
+      steps: [
+        step(
+          'about',
+          'About the track',
+          `Gary Numan wrote "Cars" in half an hour, starting from a **bass riff** on a newly bought bass guitar. On the record a **Minimoog** doubles that riff and a **Polymoog** plays cold string chords over it; it reached number one in 1979.
+
+The riff sits on **A** for four bars, then moves to **G** for two. We follow the intro transcription in **A Mixolydian** at about 126 BPM. (A transcription of the instrumental hook uses a different key, so we leave that part out.)`,
+        ),
+        common.newProject,
+        setup({ bpm: 126, scalePad: 21, scaleName: 'Mixolydian', keyPad: 14, keyName: 'A' }),
+        step(
+          'drums',
+          'A straight rock beat',
+          `- **Drum 1** (kick): ${list([1, 9])}
+- **Drum 2** (snare): ${list([5, 13])}
+- **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
+
+${approx("the drummer's part (it was a live rhythm section).")}`,
+          { highlight: ['drum-1', 'drum-2', 'drum-3'] },
+        ),
+        step(
+          'riff',
+          'The riff (pattern 1)',
+          `Press **Synth 1**, choose a fat bass Patch, go to **Note**, and press **down** once so **A is on pad 32**. Press **Step Page** for 32 steps. The riff is one bar, played twice:
+
+${entries(p1)}`,
+          {
+            highlight: [
+              'synth-1',
+              'down',
+              'step-page',
+              `pad-${D}`,
+              `pad-${Cs}`,
+              `pad-${G}`,
+              `pad-${A}`,
+            ],
+          },
+        ),
+        step(
+          'riff-2',
+          'Pattern 2: the pickup',
+          `In **Patterns**, hold **Duplicate**, press **pad 1** then **pad 9** to copy the riff to pattern 2. Select **pad 9**, go to **Note**, press **Step Page** (orange), and add one note: hold **step pad 15**, press **pad ${Fs}** (F♯). It leads into the change.`,
+          { highlight: ['patterns', 'duplicate', 'pad-1', 'pad-9', 'pad-15', `pad-${Fs}`] },
+        ),
+        step(
+          'riff-3',
+          'Pattern 3: over G',
+          `In **Patterns**, press **pad 17** (Synth 1, pattern 3), go to **Note**, press **Step Page** for 32 steps:
+
+${entries(p3)}`,
+          { highlight: ['patterns', 'pad-17', ...highlightSteps(p3)] },
+        ),
+        step(
+          'strings',
+          'Polymoog-style strings on Synth 2',
+          `Press **Synth 2** and choose a cold string or pad Patch. Make three patterns in the **Synth 2 column** (pads 2, 10 and 18):
+
+1. **A major** (pads 25, 27, 29): hold step 1 and press them, set **Gate** to 16 (**pad 32**), then **Duplicate** + **Step Page**
+2. copy pattern 1 to pattern 2 (**Duplicate**, pad 2, pad 10)
+3. **G major** (pads 31, 18, 20) the same way as pattern 1`,
+          { highlight: ['synth-2', 'gate', 'duplicate', 'step-page'] },
+        ),
+        step(
+          'chain',
+          'Chain the six bars',
+          `In **Patterns**, hold **pad 1** and press **pad 17** to chain Synth 1's patterns 1–3, then hold **pad 2** and press **pad 18** for Synth 2. Press **Play**: four bars on A, two on G, round and round.`,
+          { highlight: ['patterns', 'pad-1', 'pad-17', 'pad-2', 'pad-18'] },
+        ),
+        common.save('You have the Cars riff and its chord change.'),
+      ],
+    }),
+  )
+}
+
+// ---- Only You ----------------------------------------------------------------
+{
+  // A major: 25 A, 26 B, 27 C#, 28 D, 29 E, 30 F#, 31 G#, 32 A'; upper 18 B'.
+  const arps = {
+    D: [
+      [28, 'D'],
+      [30, 'F♯'],
+      [32, 'A'],
+      [30, 'F♯'],
+    ],
+    E: [
+      [29, 'E'],
+      [31, 'G♯'],
+      [18, 'B'],
+      [31, 'G♯'],
+    ],
+    A: [
+      [25, 'A'],
+      [27, 'C♯'],
+      [29, 'E'],
+      [27, 'C♯'],
+    ],
+  }
+  const arpBar = (chord, offset) => {
+    const notes = []
+    for (let i = 0; i < 8; i++) {
+      const [pad, name] = arps[chord][i % 4]
+      notes.push([offset + 1 + i * 2, pad, name])
+    }
+    return notes
+  }
+  const bars = [
+    ['D', 'E'],
+    ['A', 'D'],
+    ['D', 'E'],
+    ['A', 'A'],
+  ]
+  const A = 25,
+    B = 26,
+    Cs = 27,
+    D = 28
+  const melody = [
+    [
+      [5, D, 'D'],
+      [7, D, 'D'],
+      [9, D, 'D'],
+      [11, Cs, 'C♯'],
+      [13, Cs, 'C♯'],
+      [15, Cs, 'C♯'],
+      [17, Cs, 'C♯'],
+      [19, B, 'B'],
+      [23, B, 'B'],
+      [27, Cs, 'C♯'],
+    ],
+    [
+      [5, Cs, 'C♯'],
+      [7, Cs, 'C♯'],
+      [9, Cs, 'C♯'],
+      [11, B, 'B'],
+      [13, B, 'B'],
+      [15, B, 'B'],
+      [17, B, 'B'],
+      [19, A, 'A'],
+      [23, A, 'A'],
+      [31, A, 'A'],
+    ],
+    [
+      [1, D, 'D'],
+      [5, Cs, 'C♯'],
+      [9, B, 'B'],
+      [11, A, 'A'],
+      [15, B, 'B'],
+      [27, Cs, 'C♯'],
+      [29, A, 'A'],
+      [31, A, 'A'],
+    ],
+  ]
+  const arpSteps = bars.map(([a, b], i) =>
+    step(
+      `arp-${i + 1}`,
+      `Arpeggio pattern ${i + 1}: ${a} then ${b}`,
+      `${i === 0 ? 'Press **Synth 1** and choose a soft, bell-like Patch. ' : ''}In **Patterns**, select **pad ${i * 8 + 1}** (Synth 1, pattern ${i + 1}), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+
+${entries([...arpBar(a, 0), ...arpBar(b, 16)])}`,
+      { highlight: ['synth-1', 'patterns', `pad-${i * 8 + 1}`, 'step-page'] },
+    ),
+  )
+  const melodySteps = melody.map((notes, i) =>
+    step(
+      `melody-${i + 1}`,
+      `Melody pattern ${i + 1}`,
+      `${i === 0 ? 'Press **Synth 2** and choose a warm lead Patch. This is the chorus melody, played on the synth. ' : ''}In **Patterns**, select **pad ${i * 8 + 2}** (Synth 2, pattern ${i + 1}), go to **Note**, press **Step Page** for 32 steps:
+
+${entries(notes)}`,
+      { highlight: ['synth-2', 'patterns', `pad-${i * 8 + 2}`] },
+    ),
+  )
+  write(
+    lesson({
+      id: 'only-you',
+      title: 'Only You (Yazoo, 1982)',
+      summary:
+        'The chorus: an arpeggiated chord sequence on one synth and the melody on the other, over eight chained bars.',
+      minutes: 50,
+      sources: [
+        {
+          label: 'Only You (Hooktheory TheoryTab)',
+          url: 'https://www.hooktheory.com/theorytab/view/yazoo/only-you',
+        },
+        {
+          label: 'Only You (Wikipedia)',
+          url: 'https://en.wikipedia.org/wiki/Only_You_(Yazoo_song)',
+        },
+      ],
+      teaches: ['arpeggios'],
+      requires: ['pattern-chaining', 'chords'],
+      steps: [
+        step(
+          'about',
+          'About the track',
+          `Vince Clarke wrote "Only You" just after leaving Depeche Mode, first on guitar, then turned the part into a sequenced **synth arpeggio**. Yazoo's first single, it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
+
+This build covers the **chorus**: eight bars, so four chained 32-step patterns per synth. The chords and melody follow a Hooktheory transcription; the exact arpeggio on the record isn't in our sources, so we build a simple one from the chords.`,
+        ),
+        common.newProject,
+        setup({ bpm: 108, scalePad: 18, scaleName: 'Major', keyPad: 14, keyName: 'A' }),
+        step(
+          'drums',
+          'A gentle beat',
+          `- **Drum 1** (kick): ${list([1, 9])}
+- **Drum 2** (snare): ${list([5, 13])}
+- **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
+
+${approx('the drum part.')}`,
+          { highlight: ['drum-1', 'drum-2', 'drum-3'] },
+        ),
+        ...arpSteps,
+        step(
+          'chain-arp',
+          'Chain the arpeggio',
+          `In **Patterns**, hold **pad 1** and press **pad 25** to chain Synth 1's patterns 1–4: **D E | A D | D E | A A**. Press **Play** and let it cycle.`,
+          { highlight: ['patterns', 'pad-1', 'pad-25'] },
+        ),
+        ...melodySteps,
+        step(
+          'chain-melody',
+          'Chain the melody',
+          `Pattern 4 of the melody stays empty (the last note rings over it). In **Patterns**, hold **pad 2** and press **pad 26** to chain Synth 2's patterns 1–4. Press **Play**: the full chorus.`,
+          { highlight: ['patterns', 'pad-2', 'pad-26'] },
+        ),
+        step(
+          'gate',
+          'Shape the melody',
+          `Some melody notes should be longer. In **Gate**, try lengthening the last note of each phrase (for example the A on step 23 of pattern 2) to four steps or more.`,
+          { optional: true, highlight: ['gate'] },
+        ),
+        common.save('You have the Only You chorus: arpeggio and melody over eight bars.'),
+      ],
+    }),
+  )
+}

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schemas/pack.schema.json
+id: 80s-classics
+title: 80s classics
+visibility: private
+description: |
+  Track builds recreating real 80s songs, for personal learning only. Not licensed for
+  distribution: remove this pack before any public release (ADR 0005).
