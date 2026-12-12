@@ -90,12 +90,18 @@ export function App({
   } else if (route.page === 'lesson') {
     const lesson = catalog.lessons[route.lessonId]
     page = lesson ? (
-      <LessonPlayer lesson={lesson} catalog={catalog} progress={progress} update={update} />
+      <LessonPlayer
+        key={lesson.id}
+        lesson={lesson}
+        catalog={catalog}
+        progress={progress}
+        update={update}
+      />
     ) : (
       notFound('lesson')
     )
   } else {
-    page = <LearnPage catalog={catalog} progress={progress} />
+    page = <LearnPage catalog={catalog} progress={progress} pathId={route.pathId} />
   }
 
   return (
@@ -114,7 +120,10 @@ export function App({
                   Launch
                 </a>
                 <nav className="app-nav" aria-label="Main">
-                  <a href="#/learn" aria-current={route.page === 'learn' ? 'page' : undefined}>
+                  <a
+                    href="#/learn"
+                    aria-current={route.page === 'learn' && !route.pathId ? 'page' : undefined}
+                  >
                     Lessons
                   </a>
                   <a href="#/panel" aria-current={route.page === 'panel' ? 'page' : undefined}>

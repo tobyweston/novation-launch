@@ -62,3 +62,16 @@ describe('Landing hero video', () => {
     vi.unstubAllGlobals()
   })
 })
+
+describe('Landing lesson sets', () => {
+  it('links each set of lessons to a view of just that set', () => {
+    render(
+      <Landing catalog={catalog} progress={{ version: 1, lessons: { first: { a: 'done' } } }} />,
+    )
+    expect(screen.getByRole('link', { name: /House/ })).toHaveAttribute('href', '#/learn/house')
+    expect(screen.getByRole('link', { name: /See your lessons/ })).toHaveAttribute(
+      'href',
+      '#/learn/getting-started',
+    )
+  })
+})

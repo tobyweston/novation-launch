@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 export type Route =
   | { page: 'landing' }
-  | { page: 'learn' }
+  | { page: 'learn'; pathId?: string }
   | { page: 'start' }
   | { page: 'panel' }
   | { page: 'emulator' }
@@ -21,6 +21,8 @@ const fixed: Record<string, Route> = {
 export function parseHash(hash: string): Route {
   const known = fixed[hash]
   if (known) return known
+  const learn = /^#\/learn\/([^/]+)$/.exec(hash)
+  if (learn) return { page: 'learn', pathId: decodeURIComponent(learn[1]!) }
   const genre = /^#\/genre\/([^/]+)$/.exec(hash)
   if (genre) return { page: 'genre', genreId: decodeURIComponent(genre[1]!) }
   const match = /^#\/lesson\/([^/]+)$/.exec(hash)
@@ -28,6 +30,8 @@ export function parseHash(hash: string): Route {
 }
 
 export const lessonHref = (lessonId: string) => `#/lesson/${encodeURIComponent(lessonId)}`
+export const learnHref = (pathId?: string) =>
+  pathId ? `#/learn/${encodeURIComponent(pathId)}` : '#/learn'
 export const genreHref = (genreId: string) => `#/genre/${encodeURIComponent(genreId)}`
 
 /** Hash-based routing, so pages survive a reload and work on GitHub Pages without server config. */

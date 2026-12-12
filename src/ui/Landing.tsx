@@ -3,7 +3,7 @@ import type { Catalog } from '../lessons/load.ts'
 import type { Progress } from '../progress/progress.ts'
 import { heroVideo, type HeroVideo } from './heroMedia.ts'
 import { hasStarted, orderedPaths, resumePoint } from './learning.ts'
-import { lessonHref } from './useHashRoute.ts'
+import { learnHref, lessonHref } from './useHashRoute.ts'
 
 /** Which pads light in the hero: a four-on-the-floor kick, off-beat hats and a few synth notes. */
 const LIT: Record<number, 'kick' | 'hat' | 'synth' | 'bass'> = {
@@ -200,7 +200,7 @@ export function Landing({
           </h2>
           <div className="landing-paths">
             {first && (
-              <a className="path-feature" href={returning ? '#/learn' : '#/start'}>
+              <a className="path-feature" href={returning ? learnHref(first.id) : '#/start'}>
                 <span>Begin here, {first.lessons.length} short lessons</span>
                 <h3>{first.title}</h3>
                 <p>{first.summary}</p>
@@ -210,7 +210,7 @@ export function Landing({
               </a>
             )}
             {genres.map((path, i) => (
-              <a key={path.id} className="path-card" href="#/learn">
+              <a key={path.id} className="path-card" href={learnHref(path.id)}>
                 <span className={`tone ${PATH_TONES[i % PATH_TONES.length]}`} aria-hidden="true" />
                 <h3>{path.title}</h3>
                 <p>{path.summary}</p>

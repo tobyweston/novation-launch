@@ -124,58 +124,79 @@ p {
   text-decoration: none;
 }
 
-/* Buttons */
+/* Buttons: hardware keys, like the Circuit Tracks' own buttons. They press down when clicked. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.6rem 1.25rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(#232226, #18171a);
+  box-shadow:
+    inset 0 1px 0 #34333a,
+    inset 0 -2px 0 rgb(0 0 0 / 0.5),
+    0 1px 0 #000;
   color: var(--text);
   font: inherit;
-  font-weight: 550;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
   transition:
     background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+    box-shadow 0.15s,
+    transform 0.1s;
 }
 
 .button:hover {
-  border-color: var(--text-3);
-  background: var(--surface);
+  background: linear-gradient(#2b2a2f, #1d1c20);
 }
 
+.button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 #34333a,
+    inset 0 -1px 0 rgb(0 0 0 / 0.5);
+}
+
+/* The main action: a light key. */
 .button.primary {
-  border-color: var(--text);
-  background: var(--text);
+  background: linear-gradient(#f4f1ea, #dcd8cf);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgb(0 0 0 / 0.18),
+    0 1px 0 #000;
   color: var(--black);
   font-weight: 650;
 }
 
 .button.primary:hover {
-  background: #fff;
-  border-color: #fff;
+  background: linear-gradient(#fff, #e7e3da);
 }
 
+.button.primary:active {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.18);
+}
+
+/* Quiet keys are for minor actions: outline only. */
 .button.quiet {
-  border-color: transparent;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .button.quiet:hover {
-  border-color: var(--line-strong);
-  background: transparent;
+  background: var(--surface);
 }
 
 .button.large {
-  min-height: 56px;
-  padding: 0.9rem 1.75rem;
+  min-height: 54px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 11px;
   font-size: 1.05rem;
 }
 
@@ -188,6 +209,7 @@ p {
 .button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 
 .link {
@@ -804,6 +826,40 @@ p {
 }
 
 /* Learn page and Paths */
+.learn-summary {
+  margin: 0;
+}
+
+.path-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+}
+
+.path-filter a {
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  color: var(--text-2);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.path-filter a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.path-filter a[aria-current='page'] {
+  background: var(--text);
+  color: var(--black);
+  box-shadow: none;
+  font-weight: 600;
+}
+
 .resume {
   margin: 1.5rem 0 4rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -1139,13 +1195,23 @@ p {
   color: var(--live);
 }
 
-.lesson-progress {
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
 
+.step-nav > .button,
+.step-nav-spacer {
+  flex: none;
+  min-width: 9.5rem;
+}
+
 .step-strip {
+  flex: 1;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1155,21 +1221,63 @@ p {
 
 .step-strip li {
   flex: 1;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line);
+  display: flex;
 }
 
-.step-strip li.done {
+/* Each segment is a button: a tall hit area around a thin bar. */
+.step-strip button {
+  flex: 1;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.step-strip button::after {
+  content: '';
+  position: absolute;
+  inset: 11px 0;
+  border-radius: 3px;
+  background: var(--line-strong);
+  transition:
+    background-color 0.15s,
+    inset 0.15s;
+}
+
+.step-strip button:hover::after {
+  inset: 9px 0;
+}
+
+.step-strip button.done::after {
   background: var(--text);
 }
 
-.step-strip li.skipped {
+.step-strip button.skipped::after {
   background: var(--text-3);
 }
 
-.step-strip li.current {
+.step-strip button.viewing::after {
+  inset: 8px 0;
   background: var(--amber);
+  box-shadow: 0 0 10px rgb(255 178 63 / 0.5);
+}
+
+.step-finished {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-2);
+}
+
+.step-finished svg {
+  color: var(--live);
+  flex: none;
+}
+
+.lesson-progress {
+  margin-top: 1rem;
 }
 
 .all-steps,
@@ -1182,6 +1290,12 @@ p {
   margin: 0.25rem 0 0;
   padding-left: 1.5rem;
   color: var(--text-2);
+}
+
+.all-steps .link {
+  padding: 0.15rem 0;
+  color: inherit;
+  text-align: left;
 }
 
 .all-steps li.current {

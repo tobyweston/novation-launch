@@ -93,6 +93,28 @@ describe('Connect page', () => {
 })
 
 describe('Your lessons', () => {
+  it('shows just one set of lessons when filtered, with its own next lesson', () => {
+    saveProgress({ first: { a: 'done' } })
+    window.location.hash = '#/learn/house'
+    renderApp()
+    expect(screen.getByRole('heading', { level: 1, name: 'House' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Getting started' })).toBeNull()
+    const resume = screen.getByRole('region', { name: 'House beat' })
+    expect(within(resume).getByRole('link', { name: 'Start: House beat' })).toBeInTheDocument()
+    const filter = screen.getByRole('navigation', { name: 'Lesson sets' })
+    expect(within(filter).getByRole('link', { name: 'House' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    expect(within(filter).getByRole('link', { name: 'All' })).toHaveAttribute('href', '#/learn')
+  })
+
+  it('says so for an unknown set of lessons', () => {
+    window.location.hash = '#/learn/missing'
+    renderApp()
+    expect(screen.getByText(/no set of lessons at this address/)).toBeInTheDocument()
+  })
+
   it('shows the Getting started Path from the bundled packs', () => {
     window.location.hash = '#/learn'
     render(<App device={device} />)
@@ -186,10 +208,72 @@ describe('Lesson player', () => {
     const user = userEvent.setup()
     window.location.hash = '#/lesson/first'
     renderApp()
-    const steps = screen.getByRole('list', { name: 'Steps' })
-    expect(within(steps).getAllByRole('listitem')[0]).toHaveTextContent('Step A: current')
+    const stepA = screen.getByRole('button', { name: 'Step 1: Step A, not done' })
+    expect(stepA).toHaveAttribute('aria-current', 'step')
     await user.click(screen.getByRole('button', { name: 'Done' }))
-    expect(within(steps).getAllByRole('listitem')[0]).toHaveTextContent('Step A: done')
+    expect(screen.getByRole('button', { name: 'Step 1: Step A, done' })).not.toHaveAttribute(
+      'aria-current',
+    )
+    expect(screen.getByRole('button', { name: 'Step 2: Step B, not done' })).toHaveAttribute(
+      'aria-current',
+      'step',
+    )
+  })
+
+  it('moves back and forward between steps without changing progress', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    expect(screen.getByRole('button', { name: 'Previous step' })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'Next step' }))
+    expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Step 1: Step A, not done' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Previous step' }))
+    expect(screen.getByText('Step 1 of 2')).toBeInTheDocument()
+  })
+
+  it('jumps to a step from the step strip', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Step 2: Step B, not done' }))
+    expect(screen.getByRole('heading', { level: 2, name: 'Step B' })).toBeInTheDocument()
+  })
+
+  it('revisits a finished step and carries on from the next unfinished one', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    await user.click(screen.getByRole('button', { name: 'Previous step' }))
+
+    expect(screen.getByText('You’ve done this step.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Done' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
+  })
+
+  it('can look back at the steps after finishing the lesson', async () => {
+    const user = userEvent.setup()
+    saveProgress({ first: { a: 'done', b: 'done' } })
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Previous step' }))
+    expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Finish' }))
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
+  })
+
+  it('links back to its own set of lessons', () => {
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    expect(screen.getByRole('link', { name: /Getting started, lesson 1 of 3/ })).toHaveAttribute(
+      'href',
+      '#/learn/getting-started',
+    )
   })
 
   it('shows guide links, and loads the video only when asked', async () => {

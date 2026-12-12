@@ -13,10 +13,13 @@ export function PathView({
   path,
   catalog,
   progress,
+  titled = true,
 }: {
   path: Path
   catalog: Catalog
   progress: Progress
+  /** Show the Path's title and summary; off when the page is already about this one Path. */
+  titled?: boolean
 }) {
   const next = nextLesson(path, catalog, progress)
   const nextStatus = next && lessonStatus(next, progress)
@@ -27,8 +30,10 @@ export function PathView({
     <section aria-labelledby={`path-title-${path.id}`} className="path">
       <header className="path-header">
         <div>
-          <h2 id={`path-title-${path.id}`}>{path.title}</h2>
-          <p className="muted">{path.summary}</p>
+          <h2 id={`path-title-${path.id}`} className={titled ? undefined : 'visually-hidden'}>
+            {path.title}
+          </h2>
+          {titled ? <p className="muted">{path.summary}</p> : <p className="muted">Lessons</p>}
         </div>
         <div className="path-meta">
           <span className="muted">
