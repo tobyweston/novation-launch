@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: views-and-shift
+title: Views and Shift
+kind: skill
+status: draft
+summary: How buttons switch the pads between views, and how to reach second functions.
+estimatedMinutes: 10
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Novation Circuit Tracks Tutorial (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=hzhTca87xqU
+  - label: First Day with the Novation Circuit Tracks (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=TeScxayYroE
+soundPack: { id: factory }
+skills:
+  teaches: [views, shift]
+  requires: [projects-view]
+steps:
+  - id: what-a-view-is
+    title: What a view is
+    kind: self-tick
+    instructions: |
+      Most buttons switch the pads to a **view**: a different job for the same 32 pads. Mixer shows
+      levels and mutes, FX shows effect sends, Patterns shows stored patterns, and so on. Try pressing
+      **Mixer**, then **FX**, then **Synth 1** to get back.
+    highlight: [mixer, fx, synth-1]
+  - id: short-and-long
+    title: Short press or long press
+    kind: self-tick
+    highlight: [mixer]
+    instructions: |
+      A **short press** switches to a view and stays there. A **long press** shows the view only
+      while you hold the button, then goes back to where you were. Hold **Mixer** down, look, and let
+      go.
+  - id: second-functions
+    title: Second functions
+    kind: self-tick
+    highlight: [shift]
+    instructions: |
+      Some buttons have a second function printed in small text above them. To use it, **hold
+      Shift and press the button**. For buttons with a second view, you can also **press the button
+      twice** to flip between its two views.
+  - id: try-sidechain
+    title: Try one
+    kind: self-tick
+    highlight: [fx]
+    instructions: |
+      Press **FX**, then press it again: you're now in its second view, **Sidechain**, which lets
+      the drums duck the synths. Press **FX** again to go back. (Holding **Shift** and pressing
+      **FX** does the same.)
+  - id: probability
+    title: Another one
+    kind: self-tick
+    highlight: [pattern-settings]
+    instructions: |
+      **Pattern Settings** has **Probability** as its second function: how likely each step is to
+      play. Open it with **Shift** + **Pattern Settings**, have a look, and press a track button to
+      leave.
+  - id: setup
+    title: Leave this one for now
+    kind: self-tick
+    highlight: [save]
+    instructions: |
+      **Shift** + **Save** opens the Setup page, for MIDI and clock settings. Normal playing stops
+      while it's open, and you leave it by pressing **Play**. You won't need it yet.

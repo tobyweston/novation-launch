@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: save-and-load
+title: Save and load
+kind: skill
+status: draft
+summary: Start a Project of your own, save it to its own slot and load it again.
+estimatedMinutes: 10
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Getting Started with Circuit Tracks (NovationHelp)
+    url: https://www.youtube.com/watch?v=O5N_DEY9hv8
+  - label: First Day with the Novation Circuit Tracks (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=TeScxayYroE
+soundPack: { id: factory }
+skills:
+  teaches: [saving]
+  requires: [projects-view]
+steps:
+  - id: blank
+    title: Start from an empty slot
+    kind: self-tick
+    highlight: [projects]
+    instructions: |
+      Press **Projects** and press a **dim blue** pad: an empty slot (the bottom two rows are empty on
+      a new Circuit Tracks). You now have a blank Project.
+  - id: make-something
+    title: Make a change
+    kind: self-tick
+    highlight: [drum-1, pad-1, pad-5, pad-9, pad-13]
+    instructions: |
+      Press **Drum 1** and tap a few pads in the top two rows to add kick drum steps (try pads 1, 5,
+      9 and 13). Press **Play** to hear it and **Play** again to stop. It doesn't need to be good.
+  - id: save-here
+    title: Save it
+    kind: self-tick
+    highlight: [save]
+    instructions: |
+      Press **Save**: it flashes white. Press it again: it flashes green to confirm. Your Project is
+      saved in the slot you chose.
+
+      Pressing Save twice always saves to the current slot, replacing what was there.
+  - id: save-elsewhere
+    title: Save a copy somewhere else
+    kind: self-tick
+    highlight: [projects, save]
+    instructions: |
+      To keep the original and save a copy, press **Projects**, then **Save**: Save and the current
+      Project's pad flash white. Press a different, empty pad, which flashes green to confirm.
+  - id: load
+    title: Load it back
+    kind: self-tick
+    highlight: [projects]
+    instructions: |
+      In **Projects**, press a demo pad to load it, then press your Project's pad to load your work
+      again.
+  - id: demos-are-safe
+    title: The demos are safe
+    kind: self-tick
+    instructions: |
+      You can save over the demo slots if you want the space: you backed them up in Components, and
+      Components can put them back.

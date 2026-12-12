@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: demo-projects
+title: Play the demo Projects
+kind: skill
+status: draft
+summary: Listen to the 16 demos, switch between them, and see how each track looks on the pads.
+estimatedMinutes: 10
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Getting Started with Circuit Tracks (NovationHelp)
+    url: https://www.youtube.com/watch?v=O5N_DEY9hv8
+soundPack: { id: factory }
+skills:
+  teaches: [projects-view]
+  requires: [panel-layout]
+steps:
+  - id: play
+    title: Play the current demo
+    kind: self-tick
+    highlight: [play]
+    instructions: |
+      Press **Play**. The Circuit Tracks plays whichever Project you used last, which on a new one is
+      the first demo. Press **Play** again to stop, then start it again.
+  - id: projects-view
+    title: Open Projects
+    kind: self-tick
+    highlight: [projects]
+    instructions: |
+      Press **Projects**. Each pad is a Project memory: the **white** pad is the current one, **bright
+      blue** pads hold a Project (the 16 demos fill the top two rows), and **dim blue** pads are empty.
+      There are 64 memories in all, on two pages: the **up** and **down** arrows switch pages.
+  - id: switch
+    title: Switch demos while playing
+    kind: self-tick
+    highlight: [pad-2, pad-3, pad-4]
+    instructions: |
+      With a demo playing, press another bright blue pad in the top two rows. The new Project starts
+      when the current pattern finishes, so it stays in time. Try a few.
+
+      To switch straight away instead, hold **Shift** while you press the pad.
+  - id: synth-view
+    title: Look at a synth track
+    kind: self-tick
+    highlight: [synth-1]
+    instructions: |
+      Press **Synth 1**. The top two rows show the pattern's steps, with a white pad moving across
+      as it plays. The bottom two rows are notes you can play. Steps that hold a note light up the
+      note they play. Press **Synth 2** to compare.
+  - id: drum-view
+    title: Look at a drum track
+    kind: self-tick
+    highlight: [drum-1]
+    instructions: |
+      Press **Drum 1**. Again the top two rows are the steps; the bottom two rows are drum sounds
+      you can play. In each kit of 16, the first pads are kicks, then snares, closed and open
+      hi-hats, other percussion, and pitched sounds.
+  - id: colours
+    title: Notice the track colours
+    kind: self-tick
+    instructions: |
+      Each track has its own colour on the pads: Synth 1 violet, Synth 2 pale green, MIDI 1 blue,
+      MIDI 2 pink, Drum 1 orange, Drum 2 yellow, Drum 3 purple and Drum 4 aqua. It makes it easy to
+      see where you are.
+  - id: stop
+    title: Stop
+    kind: self-tick
+    highlight: [play]
+    instructions: Press **Play** to stop.

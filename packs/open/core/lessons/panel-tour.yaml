@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: panel-tour
+title: Panel tour
+kind: skill
+status: draft
+summary: Find your way around the knobs, pads and buttons, and what each group is for.
+estimatedMinutes: 10
+firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Novation Circuit Tracks Tutorial (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=hzhTca87xqU
+soundPack: { id: factory }
+skills:
+  teaches: [panel-layout]
+  requires: [connect-app]
+steps:
+  - id: knobs
+    title: The knobs along the top
+    kind: self-tick
+    highlight:
+      [
+        master-volume,
+        macro-1,
+        macro-2,
+        macro-3,
+        macro-4,
+        macro-5,
+        macro-6,
+        macro-7,
+        macro-8,
+        master-filter,
+      ]
+    instructions: |
+      Along the top: **Master Volume** on the left, the eight **Macro** knobs in the middle, and the
+      big **Master Filter** on the right.
+
+      The Macros change what they do depending on the track and view you're in. The labels printed
+      under them describe what they do to the synth sounds.
+  - id: master-filter
+    title: Sweep the Master Filter
+    kind: detected
+    expect: { type: cc, channel: 16, controller: 74 }
+    highlight: [master-filter]
+    instructions: |
+      The Master Filter works on the whole mix and is always active. It clicks into place in the
+      middle, where it does nothing. Turn it **left** to cut the high frequencies (a low-pass filter)
+      or **right** to cut the lows (a high-pass filter). Give it a turn.
+
+      Try it while a demo is playing (press **Play**) to hear it, then set it back to the middle.
+  - id: grid
+    title: The 32 pads
+    kind: self-tick
+    highlight: [pad-1, pad-8, pad-25, pad-32]
+    instructions: |
+      The four rows of eight pads are where you play and program. What they show changes with the
+      view you've chosen: often the top two rows are the steps of the pattern and the bottom two
+      rows are the notes or sounds you can play.
+  - id: tracks
+    title: The eight track buttons
+    kind: self-tick
+    highlight: [synth-1, synth-2, midi-1, midi-2, drum-1, drum-2, drum-3, drum-4]
+    instructions: |
+      Above the pads are the track buttons: **Synth 1** and **2** (the two built-in synths), **MIDI 1**
+      and **2** (for controlling other gear), and **Drum 1** to **4**. Pressing one shows that track on
+      the pads. Each track has its own colour, which the pads use too.
+  - id: step-buttons
+    title: Editing steps
+    kind: self-tick
+    highlight: [note, velocity, gate, pattern-settings]
+    instructions: |
+      Down the left: **Note**, **Velocity** and **Gate** switch the pads to editing what each step
+      plays, how hard, and for how long. **Pattern Settings** sets a pattern's length, speed and
+      direction.
+  - id: views
+    title: The views down the right
+    kind: self-tick
+    highlight: [patterns, mixer, fx, preset, scales]
+    instructions: |
+      **Patterns** stores and chains patterns, **Mixer** sets each track's level and mute, and **FX**
+      adds reverb and delay. On the left, **Preset** picks the current track's sound and **Scales**
+      picks the musical scale for the synth pads.
+  - id: transport
+    title: Play and Record
+    kind: self-tick
+    highlight: [play, record]
+    instructions: |
+      **Play** starts and stops the sequencer. **Record** records what you play on the pads (and
+      knob movements) into the pattern.
+  - id: top-row
+    title: The row of buttons under the knobs
+    kind: self-tick
+    highlight: [scales, up, down, step-page, tempo-swing, clear, duplicate, save, projects, shift]
+    instructions: |
+      Under the knobs: the **up** and **down** arrows page through things like octaves and pattern
+      pages; **Step Page** flips between steps 1–16 and 17–32; **Tempo/Swing** sets the speed and feel;
+      **Clear** and **Duplicate** delete and copy; **Save** and **Projects** save and load your work;
+      and **Shift** gets to the second functions printed in small text above some buttons.
+  - id: reference
+    title: Keep the panel reference handy
+    kind: self-tick
+    optional: true
+    instructions: |
+      The **Panel reference** link at the top of this app shows every control with its Shift
+      function. Click any control there to see its name.

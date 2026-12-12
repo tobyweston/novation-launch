@@ -2,10 +2,14 @@
 id: getting-started
 title: Getting started
 summary: Take a brand-new Circuit Tracks from the box to finding your way around it.
-# The remaining lessons are added as they are written (see docs/plans/0001-first-slice.md).
 lessons:
   - unboxing
   - connect-and-power
   - register-easy-start
   - components-and-firmware
   - connect-to-app
+  - panel-tour
+  - demo-projects
+  - views-and-shift
+  - tempo-and-swing
+  - save-and-load
