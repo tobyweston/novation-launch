@@ -1,0 +1,3 @@
+# Private Packs are committed to the repo, in separate folders, and removed before any public release
+
+Track Builds that recreate copyrighted songs live in Private Packs, kept in a separate folder from the Open Packs that will ship. They are committed, not git-ignored, because for now the repo is the author's personal workspace and keeping everything in version control matters more. This is a deliberate, temporary choice. Before the repo is made public or released, the Private Pack folder must be deleted and purged from history. The pack loader must treat both kinds of pack the same way, so that removing Private Packs breaks nothing.

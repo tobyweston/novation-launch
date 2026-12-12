@@ -1,0 +1,25 @@
+# Circuit Tracks Coach
+
+A browser app that teaches you the Novation Circuit Tracks through genre-themed lessons you follow along with. It listens to the device over USB MIDI to check each step, and can control it.
+
+Work in progress. Start with:
+
+- [Product spec](docs/prd.md)
+- [Glossary](CONTEXT.md)
+- [Decisions](docs/adr/)
+- [First slice plan](docs/plans/0001-first-slice.md)
+
+## Licence
+
+This repository uses two licences, one for code and one for lesson content:
+
+| What | Licence | What it means |
+|---|---|---|
+| Code: app source, build and test setup, and the Lesson schemas | [Apache License 2.0](LICENSE) | A permissive software licence. Use, change and redistribute it freely, commercially too. Keep the copyright and licence notices. Includes an explicit patent grant. |
+| Lesson content in `packs/open/`: Lessons, Genre Cards and Lesson Pack manifests | [CC BY-SA 4.0](LICENSE-CONTENT.md) | Creative Commons Attribution-ShareAlike, the usual choice for teaching material. Share and adapt it for any purpose, as long as you credit this project and release your adapted versions under the same licence. |
+
+`packs/private/` holds recreations of copyrighted songs for personal use. It is not licensed for distribution and will be removed before any public release.
+
+See [ADR 0006](docs/adr/0006-apache-2-for-code-cc-by-sa-for-content.md) for why the licences are split.
+
+Not affiliated with or endorsed by Novation or Focusrite.
