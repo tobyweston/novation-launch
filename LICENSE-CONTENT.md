@@ -13,4 +13,6 @@ You may share and adapt this content for any purpose, including commercially, as
 
 Content in `packs/private/` is not licensed for distribution and must be removed before any public release.
 
+Third-party images listed in [docs/image-credits.md](docs/image-credits.md), such as the Circuit Tracks photo and the hero video in `public/media/`, are not covered by either licence.
+
 Everything else in this repository, including the Lesson schemas, is licensed under the Apache License 2.0; see [LICENSE](LICENSE).

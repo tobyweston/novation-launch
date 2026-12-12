@@ -144,7 +144,7 @@ describe('Your lessons', () => {
 })
 
 describe('Panel reference page', () => {
-  it('shows the whole panel with every Control labelled', async () => {
+  it('shows the photo of the panel with every Control as a button', async () => {
     const user = userEvent.setup()
     window.location.hash = '#/learn'
     renderApp()
@@ -152,7 +152,9 @@ describe('Panel reference page', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Panel reference' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Master Filter', { selector: 'text' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Circuit Tracks seen from above/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Master Filter' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pad 32' })).toBeInTheDocument()
   })
 
   it('names a control and its Shift function when you click it', async () => {
@@ -165,6 +167,10 @@ describe('Panel reference page', () => {
     )
     expect(document.querySelector('[data-control="pattern-settings"]')).toHaveAttribute(
       'data-highlighted',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: 'Pattern Settings' })).toHaveAttribute(
+      'aria-pressed',
       'true',
     )
   })

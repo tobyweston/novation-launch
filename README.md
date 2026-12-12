@@ -36,6 +36,8 @@ This repository uses two licences, one for code and one for lesson content:
 
 `packs/private/` holds recreations of copyrighted songs for personal use. It is not licensed for distribution and will be removed before any public release.
 
+The Circuit Tracks photo and the hero video in `public/media/` belong to their owners and are not covered by either licence; see [docs/image-credits.md](docs/image-credits.md).
+
 See [ADR 0006](docs/adr/0006-apache-2-for-code-cc-by-sa-for-content.md) for why the licences are split.
 
 Not affiliated with or endorsed by Novation or Focusrite.

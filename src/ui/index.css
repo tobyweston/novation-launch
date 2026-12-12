@@ -1409,6 +1409,62 @@ p {
   stroke-width: 4;
 }
 
+/* Photo panel reference */
+.panel-photo {
+  margin: 1rem 0 0;
+  max-width: 64rem;
+}
+
+.panel-photo-frame {
+  position: relative;
+  width: 100%;
+}
+
+.panel-photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.photo-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+
+.photo-spot.round {
+  border-radius: 50%;
+}
+
+.photo-spot:hover {
+  box-shadow: inset 0 0 0 2px rgb(233 230 223 / 0.55);
+}
+
+.photo-spot:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--amber);
+}
+
+.photo-spot[aria-pressed='true'] {
+  background: rgb(255 178 63 / 0.18);
+  box-shadow:
+    inset 0 0 0 3px var(--amber),
+    0 0 24px rgb(255 178 63 / 0.6);
+}
+
+.panel-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
 .selected-control {
   min-height: 1.6em;
   font-size: 1.1rem;
