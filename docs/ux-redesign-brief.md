@@ -1,0 +1,105 @@
+# Novation Launch: UX redesign brief
+
+## Status
+
+Draft for review. Research, a visual direction and key screen concepts must be reviewed and
+approved before implementation begins.
+
+## Product and audience
+
+Novation Launch is an independent learning companion for the Novation Circuit Tracks. Its primary
+audience is a broad range of Circuit Tracks beginners, including people starting from unboxing.
+The central promise is: **go from unboxing to making music, one guided step at a time**.
+
+The experience should put the physical device at the centre while making it clear that the app is
+an independent companion, not an official Novation product.
+
+## Goals
+
+- Create a product-led landing page that explains the app and makes visitors excited to start.
+- Redesign the entire learning experience to help beginners make progress and build confidence.
+- Ground learning-flow and content decisions in research, and implement the agreed improvements
+  as part of the overhaul.
+- Keep the learning interface calm and usable alongside the physical device.
+
+## Landing page
+
+- Take inspiration from cinematic product storytelling, including Apple product pages and
+  [Novation's Circuit Tracks page](https://novationmusic.com/products/circuit-tracks), without
+  copying their designs.
+- Lead with prominent Novation Launch branding and a cinematic hero video featuring Circuit Tracks.
+  Explain what the app does and its independent relationship to Novation.
+- Use a clear primary action to start the beginner learning path. Returning learners should still
+  see the landing page, with a prominent **Continue learning** action.
+- Use restrained motion: video, subtle transitions and selective scroll effects. Hero video
+  should be muted by default, with an explicit sound control if audio is available. Provide a
+  useful static fallback and respect reduced-motion preferences.
+- Make the landing page polished and responsive on mobile as well as desktop.
+
+## Learning experience
+
+- Prioritise desktop and laptop use for lessons. Use the same visual identity as the landing
+  page, but keep lesson screens quieter and focused on the task at hand.
+- Show contextual device-panel guidance that highlights the controls relevant to each step.
+- Encourage learners to connect the physical Circuit Tracks, but allow manual completion when it
+  is not connected. Keep the emulator available as an alternative, without giving it equal
+  prominence with the device.
+- Review the lesson flow, feedback, progression and existing content against learning research.
+  Propose changes to the content and progression as well as the interface, and implement the
+  changes agreed after review.
+- Inventory the existing app's features and capabilities before proposing changes. Retain ideas
+  that fit the research and new experience; explicitly identify anything to be dropped or changed
+  and obtain approval. This is a fresh start: backwards compatibility and migration of existing
+  progress are not required.
+
+## Visual direction
+
+Aim for a premium, cinematic dark aesthetic: near-black surfaces, dramatic product lighting,
+restrained colour and large, confident branding. Draw on the visual language of the Circuit Tracks
+and Novation without presenting the app as official. Lessons should favour clear hierarchy,
+readability and orientation over decorative effects.
+
+## Research and validation
+
+- Investigate evidence relevant to beginner learning, including clear goals, manageable cognitive
+  load, hands-on practice and feedback. Cite primary or authoritative sources and explain how
+  each recommendation applies to this app; distinguish established evidence from design
+  hypotheses.
+- Review the existing lessons and device capabilities before promising automatic feedback. MIDI
+  can only confirm actions the device actually reports; manual completion remains available.
+- Propose a usability-testing plan with beginners, including first entry, connecting the device,
+  completing a lesson, recovering from mistakes and resuming later. Identify success criteria
+  and unresolved questions; do not present untested hypotheses as proven outcomes.
+- Check keyboard access, focus states, contrast, responsive behaviour, reduced motion and media
+  controls. Keep the core journey usable when video or other media fails to load.
+
+## Imagery and rights
+
+Novation's product page and video are visual references. Proprietary product media may be
+considered for a private prototype, but private use alone does not establish permission: use
+third-party images or video only with appropriate permission or a valid licence. Otherwise use
+original or appropriately licensed placeholders. Record asset sources, permissions and
+attribution requirements, and resolve outstanding rights before any public release. The same
+applies to logos and other brand assets.
+
+## Review and delivery
+
+1. Research the learning experience, audit the current app and produce a cited findings summary
+   with an inventory of proposed feature changes or removals.
+2. Present a visual direction and key screen concepts, including the landing page and lesson
+   experience, for approval before implementation.
+3. Implement the approved full experience, including agreed learning and content changes.
+4. Validate the experience against the agreed criteria and report remaining gaps, untested
+   assumptions and any changes to existing capabilities.
+
+## Recommended skills
+
+- [Anthropic frontend-design](https://skills.sh/anthropics/skills/frontend-design): lead the
+  distinctive visual direction and frontend implementation.
+- [Formative Assessment Loop Designer](https://skills.sh/garethmanning/education-agent-skills/formative-assessment-loop-designer):
+  inform the design of practice and feedback loops. It focuses on AI-enabled education, so adapt
+  its recommendations to this device-led experience and independently verify its research claims.
+- [Vercel Web Design Guidelines](https://skills.sh/vercel-labs/agent-skills/web-design-guidelines):
+  review the implementation for interface and accessibility issues.
+
+Skills are aids to the work, not substitutes for cited research or testing with learners.
