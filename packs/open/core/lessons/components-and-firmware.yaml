@@ -106,6 +106,34 @@ steps:
     title: Back up the factory Projects
     kind: self-tick
     instructions: |
-      Before you change anything on the Circuit Tracks, use Components to back up its Projects to
-      your computer. That keeps a copy of the 16 factory demos, so you can always get them back.
-    success: Components has saved a copy of your Projects to your computer.
+      Do this before you change anything on the Circuit Tracks. A backup is a copy of its whole
+      **Pack**: the 16 demo Projects, the drum samples and the synth Patches.
+
+      With the Circuit Tracks connected and switched on:
+
+      1. In Components, open **Packs**. If you're already looking at a Pack, click **New Pack** at
+         the top left to get back to the start screen.
+      2. Click **Get Pack from Circuit Tracks**.
+      3. If it asks which Pack, choose the first one: that's the Circuit Tracks' own memory.
+      4. Wait for it to finish copying. It can take a while, so leave the cable in.
+      5. Give it a name you'll recognise, such as *Factory backup*, in the box at the top left.
+      6. Click **Save**, then **Download Pack**. This puts a `.circuittrackspack` file in your
+         downloads folder. Move it somewhere you'll keep it.
+
+      If you're signed in, you can also click **Save**, then **Save** again, to keep a copy in your
+      Novation account.
+
+      **To put it back later:** click **New Pack**, then **Upload Pack**, choose your file, click
+      **Send** and pick the first Pack slot. This replaces everything on the Circuit Tracks, so back
+      up anything of your own first.
+    success: a .circuittrackspack file is saved on your computer.
+    troubleshoot:
+      - Get Pack from Circuit Tracks is greyed out? Components can't see the device. Check the badge
+        at the top right says connected, then check the cable and reload the page.
+      - Lost the file? Novation's Circuit Factory Pack, listed under Novation Packs on the left, can
+        restore the factory content.
+    links:
+      - label: Open Novation Components
+        url: https://components.novationmusic.com/
+      - label: Circuit Tracks Components guide
+        url: https://support.novationmusic.com/hc/en-gb/articles/360020976619-Circuit-Tracks-Components-guide
