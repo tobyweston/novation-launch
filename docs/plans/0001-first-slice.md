@@ -50,6 +50,8 @@ fixtures/
 
 - ✍️ **"Build an 808 electro beat"** and the 808 electro Genre Card, the 808 electro Path. Teaches syncopation, Velocity View and the drum Macros (2 pitch, 4 decay, 6 distortion, 8 EQ). _(Drafted from the user guide, a Studio Brootle tutorial and Wikipedia. Check on the Device.)_
 
+- ✍️ **"Build a drum and bass two-step"** and the Drum and bass Genre Card and Path. Teaches ghost notes (quiet snares on their own track), Probability View and Micro Step View. _(Drafted from the user guide, a STRANJAH tutorial and Wikipedia. Check on the Device.)_
+
 ## Open questions
 
 - Can the app read the Device's firmware version over MIDI, to check step 4 automatically?
