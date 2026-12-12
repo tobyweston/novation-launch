@@ -20,9 +20,28 @@ steps:
       - a USB-A to USB-C cable
       - a USB power adapter
       - a safety information sheet
+    links:
+      - label: Introduction to the Circuit Tracks (user guide)
+        url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - id: plug-head
+    title: Fit the right plug to the adapter
+    kind: self-tick
+    instructions: |
+      The power adapter comes with interchangeable plug heads for different countries. If the one
+      fitted isn't right for your sockets, press the round button in the middle of the adapter, slide
+      the plug head off, and slide the right one on until it clicks.
   - id: own-audio
     title: Get headphones or a cable ready
     kind: self-tick
     instructions: |
-      There are no headphones or audio cables in the box. To hear the Circuit Tracks you need
-      headphones, or a cable from its main outputs to powered speakers or a mixer.
+      There are no headphones or audio cables in the box. To hear the Circuit Tracks you need either:
+
+      - **headphones**, or
+      - **cables** from its main outputs (two ¼" jack sockets, L/Mono and R) to powered speakers, an
+        amplifier, a mixer or an audio interface.
+  - id: find-a-spot
+    title: Find it a spot
+    kind: self-tick
+    instructions: |
+      Put the Circuit Tracks somewhere flat with room to reach the back panel, near a power socket and,
+      for the next few lessons, near your computer. Keep the box: it's handy if you ever take it out.

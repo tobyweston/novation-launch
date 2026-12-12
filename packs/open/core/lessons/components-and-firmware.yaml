@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: components-and-firmware
+title: Update the firmware in Components
+kind: skill
+status: draft
+summary: Update to the latest firmware, see what Components can do, and back up the factory Projects.
+estimatedMinutes: 15
+firmwareTarget: latest
+soundPack: { id: factory }
+skills:
+  teaches: [firmware-update, components]
+  requires: [registering]
+steps:
+  - id: why
+    title: Why update first
+    kind: self-tick
+    instructions: |
+      Novation says updating the firmware is the most important thing to do when you first plug in:
+      without it, many features may not work. These lessons are also written for the latest firmware,
+      so the buttons and views will match.
+
+      You update it with **Components**, Novation's companion app, which runs in your browser.
+  - id: open-components
+    title: Open Components
+    kind: self-tick
+    instructions: |
+      With the Circuit Tracks still connected to your computer by USB, open Components in **Chrome**,
+      **Edge** or **Opera** (Safari and Firefox won't work). If the browser asks to let the site use
+      your MIDI devices, allow it: that's how Components talks to the Circuit Tracks.
+
+      You should see your Circuit Tracks listed as connected. If the web version gives you trouble,
+      registered owners can download a standalone Components app instead, and on Windows Novation
+      recommends installing their driver.
+    links:
+      - label: Open Novation Components
+        url: https://components.novationmusic.com/
+      - label: Circuit Tracks Components guide
+        url: https://support.novationmusic.com/hc/en-gb/articles/360020976619-Circuit-Tracks-Components-guide
+  - id: sign-in
+    title: Sign in
+    kind: self-tick
+    optional: true
+    instructions: |
+      You don't have to sign in to use Components, but if you sign in with your Novation account it
+      can back up your Projects, Packs and templates to your account.
+  - id: update
+    title: Update the firmware
+    kind: self-tick
+    instructions: |
+      Components shows whether your Circuit Tracks' firmware is up to date. If it isn't, click
+      **Update firmware**.
+
+      **Don't unplug the cable or switch the Circuit Tracks off until the update has finished.** If it
+      was already up to date, mark this step and the next one done.
+  - id: confirm-update
+    title: Confirm on the Circuit Tracks
+    kind: self-tick
+    highlight: [play]
+    instructions: |
+      Components asks you to confirm by pressing **Play** on the Circuit Tracks itself. Press it, wait a
+      moment while the update runs, and the Circuit Tracks restarts on its own.
+
+      If the update fails, Novation's support article explains how to try again from Bootloader mode
+      (switch off, then hold **Scales**, **Preset** and **Note** while switching on).
+    links:
+      - label: Updating Circuit Tracks firmware (Novation support)
+        url: https://support.novationmusic.com/hc/en-gb/articles/360019538120-Updating-Circuit-Tracks-Firmware
+  - id: look-around
+    title: See what Components does
+    kind: self-tick
+    instructions: |
+      Have a look around. As well as firmware updates, Components lets you:
+
+      - create and edit **synth Patches**
+      - load your own **samples** onto the drum tracks
+      - back up **Projects**, and load new **Packs** and content
+      - edit the templates for the **MIDI tracks**
+  - id: backup
+    title: Back up the factory Projects
+    kind: self-tick
+    instructions: |
+      Before you change anything on the Circuit Tracks, use Components to back up its Projects to
+      your computer. That keeps a copy of the 16 factory demos, so you can always get them back.

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: connect-and-power
+title: Connect and power on
+kind: skill
+status: draft
+summary: Charge it, connect your headphones or speakers, switch on and hear the first demo.
+estimatedMinutes: 10
+firmwareTarget: latest
+soundPack: { id: factory }
+skills:
+  teaches: [connecting]
+  requires: [unboxing]
+steps:
+  - id: power
+    title: Plug in the power
+    kind: self-tick
+    instructions: |
+      Connect the USB cable from the power adapter to the **USB-C port on the back** of the Circuit
+      Tracks, and plug the adapter into the wall.
+
+      This port is both the power input and the computer connection. The Circuit Tracks also has a
+      built-in battery that lasts up to about 4 hours and takes up to about 4 hours to charge. While it
+      charges, the power button on the back lights green.
+  - id: volume-down
+    title: Turn the volume down
+    kind: self-tick
+    highlight: [master-volume]
+    instructions: |
+      Before you connect anything you'll listen through, turn **Master Volume** (the knob at the top
+      left) most of the way down. You can turn it up once you know how loud it is.
+  - id: audio
+    title: Connect your headphones or speakers
+    kind: self-tick
+    instructions: |
+      On the back panel, either:
+
+      - plug your **headphones** into the headphone socket, or
+      - connect the **main outputs** (L/Mono and R) to your speakers, amplifier, mixer or audio
+        interface. If you only connect L/Mono, you get a mono mix of both sides.
+
+      The main outputs keep working when headphones are plugged in.
+  - id: switch-on
+    title: Switch on
+    kind: self-tick
+    instructions: |
+      Press and hold the **power button** on the back for about a second. (It needs a long press so you
+      can't switch it on or off by accident.)
+
+      The pads show a start-up pattern for about five seconds, then fill from red to green as the
+      device loads, then settle on the main display.
+  - id: first-sound
+    title: Hear the first demo
+    kind: self-tick
+    highlight: [play]
+    instructions: |
+      The Circuit Tracks comes with 16 demo Projects already loaded. Press **Play** to hear the first
+      one, and turn **Master Volume** up to a comfortable level.
+
+      Press **Play** again to stop. You'll explore the demos properly in a later lesson.
+  - id: midi
+    title: Connect other MIDI gear
+    kind: self-tick
+    optional: true
+    instructions: |
+      If you have other synths or controllers, the back panel has **MIDI In**, **Out** and **Thru** on
+      standard 5-pin DIN sockets. Use them to play other gear from the Circuit Tracks' MIDI tracks, or
+      to play the Circuit Tracks' synths from a keyboard.
+  - id: sync
+    title: Sync with analogue gear
+    kind: self-tick
+    optional: true
+    instructions: |
+      The **Sync** socket on the back (3.5 mm) sends a clock pulse that follows the tempo, for keeping
+      analogue gear such as a modular system or drum machine in time. By default it sends two pulses
+      per beat; you can change this in Setup View later.
+  - id: record
+    title: Record into a computer
+    kind: self-tick
+    optional: true
+    instructions: |
+      The USB connection carries MIDI, not audio. To record the Circuit Tracks into your computer,
+      connect its **main outputs** to an audio interface.
+  - id: inputs
+    title: Bring in other sounds
+    kind: self-tick
+    optional: true
+    instructions: |
+      **Inputs 1 and 2** on the back take line-level audio from other gear. That sound is mixed with the
+      Circuit Tracks' own sounds and can go through its effects.

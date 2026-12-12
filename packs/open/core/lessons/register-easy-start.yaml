@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: register-easy-start
+title: Register with Easy Start
+kind: skill
+status: draft
+summary: Register your Circuit Tracks with Novation to get the software bundle, sounds and the Components app.
+estimatedMinutes: 10
+firmwareTarget: latest
+soundPack: { id: factory }
+skills:
+  teaches: [registering]
+  requires: [connecting]
+steps:
+  - id: why
+    title: Why register
+    kind: self-tick
+    instructions: |
+      Registering links the Circuit Tracks to a Novation account. It gives you the software bundle,
+      free sounds and plug-ins from Novation's Sound Collective, and the downloadable version of
+      Components, the app you'll use in the next lesson.
+
+      Novation's **Easy Start** tool walks you through it. This lesson gets you there; Easy Start does
+      the rest.
+  - id: connect-computer
+    title: Connect to your computer
+    kind: self-tick
+    instructions: |
+      Unplug the USB cable from the power adapter and plug it into a USB port on your computer instead.
+      The Circuit Tracks is powered (and charges) from the computer, and the computer can now talk to
+      it. If your computer only has USB-C ports, you'll need an adapter.
+  - id: open-drive
+    title: Open the Tracks drive
+    kind: self-tick
+    instructions: |
+      The Circuit Tracks appears on your computer like a USB stick. Open it in Finder (Mac) or File
+      Explorer (Windows) and look inside the **Tracks** folder.
+
+      Open **Click Here to Get Started** to go to Easy Start. (The **Circuit Tracks - Getting
+      Started** file tells you more about it.)
+  - id: follow-easy-start
+    title: Follow Easy Start
+    kind: self-tick
+    instructions: |
+      In Easy Start, sign in to your Novation account (or create one) and register your Circuit
+      Tracks. Come back here when it's done.
+
+      If the drive doesn't appear, or you'd rather skip Easy Start, you can register directly on
+      Novation's website instead.
+    links:
+      - label: Register on Novation's website
+        url: https://id.focusritegroup.com/register
+  - id: bundle
+    title: Get your software and sounds
+    kind: self-tick
+    optional: true
+    instructions: |
+      Once you're registered, your account shows the software and sound packs that come with the
+      Circuit Tracks. Download whatever you'd like now, or come back for it later.

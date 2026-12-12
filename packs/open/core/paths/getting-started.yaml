@@ -5,3 +5,6 @@ summary: Take a brand-new Circuit Tracks from the box to finding your way around
 # The remaining lessons are added as they are written (see docs/plans/0001-first-slice.md).
 lessons:
   - unboxing
+  - connect-and-power
+  - register-easy-start
+  - components-and-firmware
