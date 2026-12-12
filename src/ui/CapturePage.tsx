@@ -6,12 +6,15 @@ import { circuitTracksPanel } from '../panel/circuitTracks.ts'
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { PanelView } from './PanelView.tsx'
 
-const STORAGE_KEY = 'circuit-tracks-coach.captures'
+const STORAGE_KEY = 'novation-launch.captures'
+const LEGACY_STORAGE_KEY = 'circuit-tracks-coach.captures'
 const IGNORED = new Set(['clock', 'active-sensing'])
 
 function loadCaptures(): Record<string, Capture> {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Record<string, Capture>
+    const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY)
+    if (saved && !localStorage.getItem(STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, saved)
+    return JSON.parse(saved ?? '{}') as Record<string, Capture>
   } catch {
     return {}
   }

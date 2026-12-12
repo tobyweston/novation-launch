@@ -19,9 +19,7 @@ beforeEach(() => {
 describe('App with the bundled packs', () => {
   it('shows the Getting started Path', () => {
     render(<App device={device} />)
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Circuit Tracks Coach' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Novation Launch' })).toBeInTheDocument()
     const path = screen.getByRole('region', { name: 'Getting started' })
     expect(within(path).getByRole('listitem', { name: /Unboxing/ })).toBeInTheDocument()
   })
@@ -168,7 +166,7 @@ describe('Progress export and import', () => {
     const file = new File(['{"hello": 1}'], 'progress.json', { type: 'application/json' })
     await user.upload(screen.getByLabelText('Import progress'), file)
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      /not a Circuit Tracks Coach progress file/,
+      /not a Novation Launch progress file/,
     )
   })
 
@@ -187,6 +185,13 @@ describe('Progress export and import', () => {
 })
 
 describe('Device connection', () => {
+  it('keeps the previous saved device choice', () => {
+    localStorage.setItem('circuit-tracks-coach.device', 'emulator')
+    render(<App catalog={catalog} />)
+    expect(screen.getByRole('button', { name: 'Use your Circuit Tracks' })).toBeInTheDocument()
+    expect(localStorage.getItem('novation-launch.device')).toBe('emulator')
+  })
+
   it('offers to connect, and asks the device to connect when clicked', async () => {
     const user = userEvent.setup()
     renderApp()

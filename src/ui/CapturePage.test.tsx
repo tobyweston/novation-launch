@@ -52,6 +52,20 @@ describe('MIDI Capture page', () => {
     expect(screen.getByRole('button', { name: 'Download captures' })).toBeEnabled()
   })
 
+  it('keeps captures saved under the previous app name', () => {
+    localStorage.setItem(
+      'circuit-tracks-coach.captures',
+      JSON.stringify({
+        'press-shift': { actionId: 'press-shift', label: 'Press Shift', messages: [] },
+      }),
+    )
+    renderApp()
+    expect(screen.getByText(/1 of \d+ recorded/)).toBeInTheDocument()
+    expect(localStorage.getItem('novation-launch.captures')).toBe(
+      localStorage.getItem('circuit-tracks-coach.captures'),
+    )
+  })
+
   it('asks you to connect first', () => {
     device = createFakeDevice('idle')
     renderApp()

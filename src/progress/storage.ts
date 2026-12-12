@@ -2,7 +2,8 @@
 import { z } from 'zod'
 import { emptyProgress, type Progress } from './progress.ts'
 
-export const STORAGE_KEY = 'circuit-tracks-coach.progress'
+export const STORAGE_KEY = 'novation-launch.progress'
+const LEGACY_STORAGE_KEY = 'circuit-tracks-coach.progress'
 
 const ProgressSchema = z.strictObject({
   version: z.literal(1),
@@ -10,14 +11,15 @@ const ProgressSchema = z.strictObject({
 })
 
 const ExportFile = z.object({
-  app: z.literal('circuit-tracks-coach'),
+  app: z.union([z.literal('novation-launch'), z.literal('circuit-tracks-coach')]),
   exportedAt: z.string(),
   progress: ProgressSchema,
 })
 
 export function loadProgress(): Progress {
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY)
   if (!saved) return emptyProgress()
+  if (!localStorage.getItem(STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, saved)
   try {
     return ProgressSchema.parse(JSON.parse(saved))
   } catch (e) {
@@ -32,7 +34,7 @@ export function saveProgress(progress: Progress): void {
 
 export function exportProgress(progress: Progress): string {
   const file: z.infer<typeof ExportFile> = {
-    app: 'circuit-tracks-coach',
+    app: 'novation-launch',
     exportedAt: new Date().toISOString(),
     progress,
   }
@@ -49,7 +51,6 @@ export function importProgress(
     return { ok: false, error: 'That file is not valid JSON.' }
   }
   const result = ExportFile.safeParse(data)
-  if (!result.success)
-    return { ok: false, error: 'That is not a Circuit Tracks Coach progress file.' }
+  if (!result.success) return { ok: false, error: 'That is not a Novation Launch progress file.' }
   return { ok: true, progress: result.data.progress }
 }

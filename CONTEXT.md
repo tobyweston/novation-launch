@@ -1,4 +1,4 @@
-# Circuit Tracks Coach
+# Novation Launch
 
 A browser app that teaches you to use a Novation Circuit Tracks through lessons you follow along with. When the device is plugged in, the app listens to it and can control it.
 

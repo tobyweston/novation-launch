@@ -1,4 +1,4 @@
-# Circuit Tracks Coach
+# Novation Launch
 
 A browser app that teaches you the Novation Circuit Tracks through genre-themed lessons you follow along with. It listens to the device over USB MIDI to check each step, and can control it.
 

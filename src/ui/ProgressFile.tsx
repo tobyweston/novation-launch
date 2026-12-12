@@ -17,7 +17,7 @@ export function ProgressFile({
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'circuit-tracks-coach-progress.json'
+    a.download = 'novation-launch-progress.json'
     a.click()
     URL.revokeObjectURL(url)
   }

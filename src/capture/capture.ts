@@ -98,7 +98,7 @@ export function toFixture(
 ): string {
   return JSON.stringify(
     {
-      kind: 'circuit-tracks-coach/midi-captures',
+      kind: 'novation-launch/midi-captures',
       version: 1,
       device,
       ...(firmware ? { firmware } : {}),

@@ -57,7 +57,7 @@ describe('toFixture', () => {
       }),
     )
     expect(fixture).toEqual({
-      kind: 'circuit-tracks-coach/midi-captures',
+      kind: 'novation-launch/midi-captures',
       version: 1,
       device: 'Circuit Tracks',
       firmware: '1.2.1',

@@ -32,8 +32,14 @@ describe('progress storage', () => {
 
   it('exports progress as JSON that imports back', () => {
     const json = exportProgress(some)
-    expect(JSON.parse(json)).toMatchObject({ app: 'circuit-tracks-coach', progress: some })
+    expect(JSON.parse(json)).toMatchObject({ app: 'novation-launch', progress: some })
     expect(importProgress(json)).toEqual({ ok: true, progress: some })
+  })
+
+  it('loads progress saved under the previous storage key', () => {
+    localStorage.setItem('circuit-tracks-coach.progress', JSON.stringify(some))
+    expect(loadProgress()).toEqual(some)
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(JSON.stringify(some))
   })
 
   it('rejects an import that is not JSON', () => {
@@ -46,7 +52,16 @@ describe('progress storage', () => {
   it('rejects an import that is not a progress file', () => {
     expect(importProgress('{"hello": 1}')).toEqual({
       ok: false,
-      error: expect.stringMatching(/not a Circuit Tracks Coach progress file/),
+      error: expect.stringMatching(/not a Novation Launch progress file/),
     })
+  })
+
+  it('imports progress files exported by the previous app name', () => {
+    const json = JSON.stringify({
+      app: 'circuit-tracks-coach',
+      exportedAt: new Date().toISOString(),
+      progress: some,
+    })
+    expect(importProgress(json)).toEqual({ ok: true, progress: some })
   })
 })

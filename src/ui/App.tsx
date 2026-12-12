@@ -26,12 +26,15 @@ const defaultDevices = {
   emulator: createEmulator({ sound: createWebAudioSound() }),
 }
 
-const CHOICE_KEY = 'circuit-tracks-coach.device'
+const CHOICE_KEY = 'novation-launch.device'
+const LEGACY_CHOICE_KEY = 'circuit-tracks-coach.device'
 
 function useChoice(): [DeviceChoice, (choice: DeviceChoice) => void] {
-  const [choice, setChoice] = useState<DeviceChoice>(() =>
-    localStorage.getItem(CHOICE_KEY) === 'emulator' ? 'emulator' : 'circuit',
-  )
+  const [choice, setChoice] = useState<DeviceChoice>(() => {
+    const saved = localStorage.getItem(CHOICE_KEY) ?? localStorage.getItem(LEGACY_CHOICE_KEY)
+    if (saved) localStorage.setItem(CHOICE_KEY, saved)
+    return saved === 'emulator' ? 'emulator' : 'circuit'
+  })
   const choose = (next: DeviceChoice) => {
     localStorage.setItem(CHOICE_KEY, next)
     setChoice(next)
@@ -103,7 +106,7 @@ export function App({
         <div className="app">
           <header className="site-header">
             <h1>
-              <a href="#/">Circuit Tracks Coach</a>
+              <a href="#/">Novation Launch</a>
             </h1>
             <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
             <nav className="site-nav">

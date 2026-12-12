@@ -1,4 +1,4 @@
-# Circuit Tracks Coach: product spec
+# Novation Launch: product spec
 
 Terms in **bold** are defined in [CONTEXT.md](../CONTEXT.md). Decisions are recorded in [docs/adr](adr/).
 
