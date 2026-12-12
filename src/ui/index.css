@@ -487,3 +487,43 @@ a {
   outline: 2px solid var(--done);
   outline-offset: 1px;
 }
+
+/* MIDI capture */
+.capture-toolbar {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.capture-current {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--card);
+  margin-bottom: 1rem;
+}
+
+.capture-list {
+  list-style: none;
+  padding: 0;
+}
+
+.capture-list li {
+  display: grid;
+  grid-template-columns: 14rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.capture-list li.recording {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.capture-result {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

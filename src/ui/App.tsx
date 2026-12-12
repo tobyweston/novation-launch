@@ -11,6 +11,7 @@ import {
   DeviceStatusBar,
   type DeviceChoice,
 } from './device.tsx'
+import { CapturePage } from './CapturePage.tsx'
 import { EmulatorPage } from './EmulatorPage.tsx'
 import { LessonPlayer } from './LessonPlayer.tsx'
 import { PanelReference } from './PanelReference.tsx'
@@ -61,7 +62,9 @@ export function App({
   const path = catalog.paths['getting-started']
 
   let page
-  if (route.page === 'emulator') {
+  if (route.page === 'capture') {
+    page = <CapturePage />
+  } else if (route.page === 'emulator') {
     page = <EmulatorPage />
   } else if (route.page === 'panel') {
     page = <PanelReference />
@@ -95,6 +98,7 @@ export function App({
               <a href="#/">Lessons</a>
               <a href="#/panel">Panel reference</a>
               {switcher && <a href="#/emulator">Emulator</a>}
+              <a href="#/capture">MIDI capture</a>
             </nav>
             <DeviceStatusBar />
           </header>
