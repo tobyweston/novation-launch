@@ -138,3 +138,306 @@ steps:
     highlight:
       - save
     instructions: Press **Save** twice. You have the Tainted Love chorus, and can chain patterns across both pages.
+target:
+  bpm: 145
+  scale:
+    name: natural-minor
+    root: G
+  drums:
+    - track: 1
+      sample: 0
+      hits:
+        - 1
+        - 9
+    - track: 2
+      sample: 2
+      hits:
+        - 5
+        - 13
+    - track: 3
+      sample: 4
+      hits:
+        - 1
+        - 3
+        - 5
+        - 7
+        - 9
+        - 11
+        - 13
+        - 15
+  synths:
+    - track: 1
+      octave: -1
+      chain:
+        - length: 32
+          notes:
+            - step: 1
+              pad: 25
+            - step: 3
+              pad: 25
+            - step: 5
+              pad: 25
+            - step: 7
+              pad: 25
+            - step: 9
+              pad: 25
+            - step: 11
+              pad: 25
+            - step: 13
+              pad: 25
+            - step: 15
+              pad: 25
+            - step: 17
+              pad: 25
+            - step: 19
+              pad: 25
+            - step: 21
+              pad: 25
+            - step: 23
+              pad: 25
+            - step: 25
+              pad: 25
+            - step: 27
+              pad: 25
+            - step: 29
+              pad: 25
+            - step: 31
+              pad: 25
+        - length: 32
+          notes:
+            - step: 1
+              pad: 27
+            - step: 3
+              pad: 27
+            - step: 5
+              pad: 27
+            - step: 7
+              pad: 27
+            - step: 9
+              pad: 27
+            - step: 11
+              pad: 27
+            - step: 13
+              pad: 27
+            - step: 15
+              pad: 27
+            - step: 17
+              pad: 27
+            - step: 19
+              pad: 27
+            - step: 21
+              pad: 27
+            - step: 23
+              pad: 27
+            - step: 25
+              pad: 27
+            - step: 27
+              pad: 27
+            - step: 29
+              pad: 27
+            - step: 31
+              pad: 27
+        - length: 32
+          notes:
+            - step: 1
+              pad: 30
+            - step: 3
+              pad: 30
+            - step: 5
+              pad: 30
+            - step: 7
+              pad: 30
+            - step: 9
+              pad: 30
+            - step: 11
+              pad: 30
+            - step: 13
+              pad: 30
+            - step: 15
+              pad: 30
+            - step: 17
+              pad: 30
+            - step: 19
+              pad: 30
+            - step: 21
+              pad: 30
+            - step: 23
+              pad: 30
+            - step: 25
+              pad: 30
+            - step: 27
+              pad: 30
+            - step: 29
+              pad: 30
+            - step: 31
+              pad: 30
+        - length: 32
+          notes:
+            - step: 1
+              pad: 28
+            - step: 3
+              pad: 28
+            - step: 5
+              pad: 28
+            - step: 7
+              pad: 28
+            - step: 9
+              pad: 28
+            - step: 11
+              pad: 28
+            - step: 13
+              pad: 28
+            - step: 15
+              pad: 28
+            - step: 17
+              pad: 28
+            - step: 19
+              pad: 28
+            - step: 21
+              pad: 28
+            - step: 23
+              pad: 28
+            - step: 25
+              pad: 28
+            - step: 27
+              pad: 28
+            - step: 29
+              pad: 28
+            - step: 31
+              pad: 28
+        - length: 32
+          notes:
+            - step: 1
+              pad: 28
+            - step: 3
+              pad: 28
+            - step: 5
+              pad: 28
+            - step: 7
+              pad: 28
+            - step: 9
+              pad: 28
+            - step: 11
+              pad: 28
+            - step: 13
+              pad: 28
+            - step: 15
+              pad: 28
+            - step: 17
+              pad: 28
+            - step: 19
+              pad: 28
+            - step: 21
+              pad: 28
+            - step: 23
+              pad: 28
+            - step: 25
+              pad: 28
+            - step: 27
+              pad: 28
+            - step: 29
+              pad: 28
+            - step: 31
+              pad: 28
+    - track: 2
+      chain:
+        - length: 32
+          notes:
+            - step: 1
+              pad: 25
+              gate: 16
+            - step: 1
+              pad: 29
+              gate: 16
+            - step: 1
+              pad: 32
+              gate: 16
+            - step: 17
+              pad: 25
+              gate: 16
+            - step: 17
+              pad: 29
+              gate: 16
+            - step: 17
+              pad: 32
+              gate: 16
+        - length: 32
+          notes:
+            - step: 1
+              pad: 27
+              gate: 16
+            - step: 1
+              pad: 29
+              gate: 16
+            - step: 1
+              pad: 31
+              gate: 16
+            - step: 17
+              pad: 27
+              gate: 16
+            - step: 17
+              pad: 29
+              gate: 16
+            - step: 17
+              pad: 31
+              gate: 16
+        - length: 32
+          notes:
+            - step: 1
+              pad: 30
+              gate: 16
+            - step: 1
+              pad: 32
+              gate: 16
+            - step: 1
+              pad: 19
+              gate: 16
+            - step: 17
+              pad: 30
+              gate: 16
+            - step: 17
+              pad: 32
+              gate: 16
+            - step: 17
+              pad: 19
+              gate: 16
+        - length: 32
+          notes:
+            - step: 1
+              pad: 28
+              gate: 16
+            - step: 1
+              pad: 30
+              gate: 16
+            - step: 1
+              pad: 32
+              gate: 16
+            - step: 17
+              pad: 28
+              gate: 16
+            - step: 17
+              pad: 30
+              gate: 16
+            - step: 17
+              pad: 32
+              gate: 16
+        - length: 32
+          notes:
+            - step: 1
+              pad: 28
+              gate: 16
+            - step: 1
+              pad: 29
+              gate: 16
+            - step: 1
+              pad: 32
+              gate: 16
+            - step: 17
+              pad: 28
+              gate: 16
+            - step: 17
+              pad: 29
+              gate: 16
+            - step: 17
+              pad: 32
+              gate: 16

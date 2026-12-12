@@ -41,6 +41,17 @@ const eighths = (from, to, pad, name) => {
   return out
 }
 
+/** Target notes from [step, pad, name] entries. */
+const notes = (entries, gate) =>
+  entries.map(([step, pad]) => ({ step, pad, ...(gate ? { gate } : {}) }))
+/** A chord held for a whole 32-step pattern: on steps 1 and 17, 16 steps each. */
+const heldChord = (pads) => [1, 17].flatMap((step) => pads.map((pad) => ({ step, pad, gate: 16 })))
+const BACKBEAT = [
+  { track: 1, sample: 0, hits: [1, 9] },
+  { track: 2, sample: 2, hits: [5, 13] },
+  { track: 3, sample: 4, hits: [1, 3, 5, 7, 9, 11, 13, 15] },
+]
+
 const highlightSteps = (notes) => [...new Set(notes.map(([s]) => `pad-${s > 16 ? s - 16 : s}`))]
 
 const step = (id, title, instructions, extra = {}) => ({
@@ -79,7 +90,7 @@ Then press **Synth 1**, **Scales**, and choose **${scaleName}** (**pad ${scalePa
   )
 }
 
-function lesson({ id, title, summary, minutes, sources, teaches, requires, steps }) {
+function lesson({ id, title, summary, minutes, sources, teaches, requires, steps, target }) {
   return {
     id,
     title,
@@ -93,15 +104,16 @@ function lesson({ id, title, summary, minutes, sources, teaches, requires, steps
     soundPack: { id: 'factory' },
     skills: { teaches, requires },
     steps,
+    ...(target ? { target } : {}),
   }
 }
 
-const header = (file) =>
+const header = () =>
   `# yaml-language-server: $schema=../../../../schemas/lesson.schema.json\n# Private Pack: recreates a copyrighted song for personal learning. Remove before any public release (ADR 0005).\n`
 
 function write(l) {
   const file = join(repo, 'packs/private/80s-classics/lessons', `${l.id}.yaml`)
-  writeFileSync(file, header(file) + stringify(l, { lineWidth: 0 }))
+  writeFileSync(file, header() + stringify(l, { lineWidth: 0 }))
   console.log('wrote', file)
 }
 
@@ -151,6 +163,34 @@ const approx = (what) =>
         },
       ],
       teaches: ['step-page', 'duplicate-patterns', 'pattern-chaining'],
+      target: {
+        bpm: 130,
+        scale: { name: 'dorian', root: 'D' },
+        drums: [
+          {
+            track: 1,
+            sample: 0,
+            length: 32,
+            hits: [1, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21, 25, 29],
+          },
+          { track: 2, sample: 2, hits: [5, 13] },
+          { track: 3, sample: 4, hits: [3, 4, 7, 8, 11, 12, 15, 16] },
+        ],
+        synths: [
+          {
+            track: 1,
+            octave: -1,
+            chain: [
+              { length: 32, notes: notes(bass1) },
+              {
+                length: 32,
+                notes: notes(bass1.map(([st, p, n]) => (p === F ? [st, G, 'G'] : [st, p, n]))),
+              },
+            ],
+          },
+          { track: 2, chain: [{ length: 32, notes: notes(hook, 2) }] },
+        ],
+      },
       requires: ['drum-steps', 'synth-notes', 'scales'],
       steps: [
         step(
@@ -306,6 +346,15 @@ ${entries(hook)}`,
         },
       ],
       teaches: ['riff-programming'],
+      target: {
+        bpm: 126,
+        scale: { name: 'natural-minor', root: 'C' },
+        drums: BACKBEAT,
+        synths: [
+          { track: 1, octave: -1, chain: [{ length: 32, notes: notes(bass) }] },
+          { track: 2, chain: [{ length: 32, notes: notes(riff) }] },
+        ],
+      },
       requires: ['pattern-chaining', 'gate'],
       steps: [
         step(
@@ -419,6 +468,22 @@ The source names the notes but not their octaves. We use the higher C after the 
         { label: 'Tainted Love (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Tainted_Love' },
       ],
       teaches: ['long-chains', 'power-chords'],
+      target: {
+        bpm: 145,
+        scale: { name: 'natural-minor', root: 'G' },
+        drums: BACKBEAT,
+        synths: [
+          {
+            track: 1,
+            octave: -1,
+            chain: chords.map((c) => ({
+              length: 32,
+              notes: notes(eighths(1, 31, c.bass[0], c.bass[1])),
+            })),
+          },
+          { track: 2, chain: chords.map((c) => ({ length: 32, notes: heldChord(c.pads) })) },
+        ],
+      },
       requires: ['pattern-chaining', 'chords', 'gate'],
       steps: [
         step(
@@ -529,6 +594,30 @@ ${approx('the exact rhythm and sound of the bleep.')}`,
         { label: 'Cars (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Cars_(song)' },
       ],
       teaches: ['riff-patterns'],
+      target: {
+        bpm: 126,
+        scale: { name: 'mixolydian', root: 'A' },
+        drums: BACKBEAT,
+        synths: [
+          {
+            track: 1,
+            octave: -1,
+            chain: [
+              { length: 32, notes: notes(p1) },
+              { length: 32, notes: notes([...p1, [31, Fs, 'F♯']]) },
+              { length: 32, notes: notes(p3) },
+            ],
+          },
+          {
+            track: 2,
+            chain: [
+              { length: 32, notes: heldChord([25, 27, 29]) },
+              { length: 32, notes: heldChord([25, 27, 29]) },
+              { length: 32, notes: heldChord([31, 18, 20]) },
+            ],
+          },
+        ],
+      },
       requires: ['pattern-chaining', 'chords', 'gate'],
       steps: [
         step(
@@ -719,6 +808,21 @@ ${entries(notes)}`,
         },
       ],
       teaches: ['arpeggios'],
+      target: {
+        bpm: 108,
+        scale: { name: 'major', root: 'A' },
+        drums: BACKBEAT,
+        synths: [
+          {
+            track: 1,
+            chain: bars.map(([a, b]) => ({
+              length: 32,
+              notes: notes([...arpBar(a, 0), ...arpBar(b, 16)]),
+            })),
+          },
+          { track: 2, chain: [...melody, []].map((m) => ({ length: 32, notes: notes(m, 2) })) },
+        ],
+      },
       requires: ['pattern-chaining', 'chords'],
       steps: [
         step(

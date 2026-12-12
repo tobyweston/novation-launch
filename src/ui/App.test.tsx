@@ -2,16 +2,19 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { act } from 'react'
+import { createEmulator } from '../emulator/emulator.ts'
 import { testCatalog } from '../test/catalog.ts'
 import { createFakeDevice } from '../test/fakeDevice.ts'
 import { App } from './App.tsx'
 
 const catalog = testCatalog()
 let device = createFakeDevice()
-const renderApp = () => render(<App catalog={catalog} device={device} />)
+let preview = createEmulator({ autoClock: false })
+const renderApp = () => render(<App catalog={catalog} device={device} preview={preview} />)
 
 beforeEach(() => {
   device = createFakeDevice()
+  preview = createEmulator({ autoClock: false })
   localStorage.clear()
   window.location.hash = ''
 })
@@ -287,5 +290,34 @@ describe('Paths and genres', () => {
     window.location.hash = '#/genre/missing'
     renderApp()
     expect(screen.getByText(/couldn't find that genre/i)).toBeInTheDocument()
+  })
+})
+
+describe('Hearing the target', () => {
+  it('plays the finished parts of a lesson, and stops', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/house-beat'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Hear the finished part' }))
+    expect(preview.state().playing).toBe(true)
+    expect(preview.state().tempo).toBe(124)
+    expect(preview.state().drums[0]!.steps.filter(Boolean)).toHaveLength(4)
+    await user.click(screen.getByRole('button', { name: 'Stop' }))
+    expect(preview.state().playing).toBe(false)
+  })
+
+  it('stops when you leave the lesson', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/house-beat'
+    const { unmount } = renderApp()
+    await user.click(screen.getByRole('button', { name: 'Hear the finished part' }))
+    unmount()
+    expect(preview.state().playing).toBe(false)
+  })
+
+  it('offers nothing for lessons without a target', () => {
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    expect(screen.queryByRole('button', { name: 'Hear the finished part' })).toBeNull()
   })
 })

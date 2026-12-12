@@ -132,3 +132,24 @@ steps:
     instructions: |
       Press **Save** twice. You've built a syncopated, accented electro beat, and learned three new
       tools: syncopation, velocity and the drum Macros.
+target:
+  bpm: 128
+  drums:
+    - { track: 1, sample: 0, hits: [1, 4, 7, 11] }
+    - { track: 2, sample: 2, hits: [5, 13] }
+    - { track: 3, sample: 8, hits: [5, 13] }
+    - track: 4
+      sample: 4
+      hits:
+        - 1
+        - { step: 2, velocity: 48 }
+        - 3
+        - 5
+        - { step: 6, velocity: 48 }
+        - 7
+        - 9
+        - { step: 10, velocity: 48 }
+        - 11
+        - 13
+        - { step: 14, velocity: 48 }
+        - 15

@@ -14,6 +14,7 @@ import {
   type Progress,
 } from '../progress/progress.ts'
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
+import { HearTarget } from './HearTarget.tsx'
 import { PanelView } from './PanelView.tsx'
 import { genreHref, lessonHref } from './useHashRoute.ts'
 
@@ -38,6 +39,7 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
       <header>
         <h2>{lesson.title}</h2>
         <p>{lesson.summary}</p>
+        {lesson.target && <HearTarget target={lesson.target} />}
         {genre && (
           <p>
             <a href={genreHref(genre.id)}>About {genre.title}</a>

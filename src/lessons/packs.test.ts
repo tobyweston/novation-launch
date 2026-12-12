@@ -3,6 +3,7 @@ import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
 import { formatLoadError, loadPacks } from './load.ts'
+import { toSong } from './target.ts'
 
 function readPackFiles(root: string) {
   return readdirSync(join(root, 'packs'), { recursive: true, encoding: 'utf8' })
@@ -30,6 +31,31 @@ describe('the packs in this repo', () => {
       ),
     )
     expect(unknown).toEqual([])
+  })
+
+  it('have targets that resolve to playable notes', () => {
+    const problems = Object.values(catalog.lessons).flatMap((lesson) => {
+      if (!lesson.target) return []
+      const song = toSong(lesson.target)
+      return song.synths.flatMap((synth) =>
+        synth.chain.flatMap((p) =>
+          p.notes
+            .filter((n) => n.midi < 24 || n.midi > 96)
+            .map(
+              (n) =>
+                `${lesson.id}: synth ${synth.track} note ${n.midi} on step ${n.step} is out of range`,
+            ),
+        ),
+      )
+    })
+    expect(problems).toEqual([])
+  })
+
+  it('give every genre lesson and track build a target', () => {
+    const missing = Object.values(catalog.lessons)
+      .filter((l) => (l.genre || l.kind === 'track-build') && !l.target)
+      .map((l) => l.id)
+    expect(missing).toEqual([])
   })
 
   it('include the Getting started Path', () => {

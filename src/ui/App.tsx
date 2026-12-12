@@ -14,6 +14,7 @@ import {
 import { CapturePage } from './CapturePage.tsx'
 import { EmulatorPage } from './EmulatorPage.tsx'
 import { GenrePage } from './GenrePage.tsx'
+import { PreviewContext } from './HearTarget.tsx'
 import { LessonPlayer } from './LessonPlayer.tsx'
 import { PanelReference } from './PanelReference.tsx'
 import { PathView } from './PathView.tsx'
@@ -25,6 +26,7 @@ const defaultDevices = {
   circuit: createWebMidiAdapter(),
   emulator: createEmulator({ sound: createWebAudioSound() }),
 }
+const defaultPreview = createEmulator({ sound: createWebAudioSound() })
 
 const CHOICE_KEY = 'novation-launch.device'
 const LEGACY_CHOICE_KEY = 'circuit-tracks-coach.device'
@@ -48,12 +50,15 @@ type Props = {
   device?: DeviceAdapter
   /** The Circuit Tracks and the Emulator, to switch between. */
   devices?: { circuit: DeviceAdapter; emulator: Emulator }
+  /** Plays Lesson targets. */
+  preview?: Emulator
 }
 
 export function App({
   catalog = bundledCatalog,
   device: fixedDevice,
   devices = defaultDevices,
+  preview = defaultPreview,
 }: Props) {
   const [choice, choose] = useChoice()
   const device = fixedDevice ?? (choice === 'emulator' ? devices.emulator : devices.circuit)
@@ -101,27 +106,29 @@ export function App({
   }
 
   return (
-    <DeviceChoiceContext.Provider value={switcher}>
-      <DeviceContext.Provider value={device}>
-        <div className="app">
-          <header className="site-header">
-            <h1>
-              <a href="#/">Novation Launch</a>
-            </h1>
-            <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
-            <nav className="site-nav">
-              <a href="#/">Lessons</a>
-              <a href="#/panel">Panel reference</a>
-              {switcher && <a href="#/emulator">Emulator</a>}
-              <a href="#/capture">MIDI capture</a>
-            </nav>
-            <DeviceStatusBar />
-          </header>
-          <main>{page}</main>
-          <ProgressFile progress={progress} update={update} />
-        </div>
-      </DeviceContext.Provider>
-    </DeviceChoiceContext.Provider>
+    <PreviewContext.Provider value={preview}>
+      <DeviceChoiceContext.Provider value={switcher}>
+        <DeviceContext.Provider value={device}>
+          <div className="app">
+            <header className="site-header">
+              <h1>
+                <a href="#/">Novation Launch</a>
+              </h1>
+              <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
+              <nav className="site-nav">
+                <a href="#/">Lessons</a>
+                <a href="#/panel">Panel reference</a>
+                {switcher && <a href="#/emulator">Emulator</a>}
+                <a href="#/capture">MIDI capture</a>
+              </nav>
+              <DeviceStatusBar />
+            </header>
+            <main>{page}</main>
+            <ProgressFile progress={progress} update={update} />
+          </div>
+        </DeviceContext.Provider>
+      </DeviceChoiceContext.Provider>
+    </PreviewContext.Provider>
   )
 }
 

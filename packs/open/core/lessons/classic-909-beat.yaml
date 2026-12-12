@@ -119,3 +119,10 @@ steps:
     highlight: [save]
     instructions: |
       Press **Save** twice. You've built the beat that has driven house music since the 1980s.
+target:
+  bpm: 124
+  drums:
+    - { track: 1, sample: 0, hits: [1, 5, 9, 13] }
+    - { track: 2, sample: 2, hits: [5, 13] }
+    - { track: 3, sample: 4, hits: [2, 4, 6, 8, 10, 12, 14, 16] }
+    - { track: 4, sample: 6, hits: [3, 7, 11, 15] }

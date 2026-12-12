@@ -221,3 +221,152 @@ steps:
     highlight:
       - save
     instructions: Press **Save** twice. You have a four-bar Blue Monday loop, and know how to make 32-step patterns, duplicate them and chain them.
+target:
+  bpm: 130
+  scale:
+    name: dorian
+    root: D
+  drums:
+    - track: 1
+      sample: 0
+      length: 32
+      hits:
+        - 1
+        - 5
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 21
+        - 25
+        - 29
+    - track: 2
+      sample: 2
+      hits:
+        - 5
+        - 13
+    - track: 3
+      sample: 4
+      hits:
+        - 3
+        - 4
+        - 7
+        - 8
+        - 11
+        - 12
+        - 15
+        - 16
+  synths:
+    - track: 1
+      octave: -1
+      chain:
+        - length: 32
+          notes:
+            - step: 1
+              pad: 19
+            - step: 3
+              pad: 19
+            - step: 5
+              pad: 19
+            - step: 7
+              pad: 19
+            - step: 9
+              pad: 31
+            - step: 11
+              pad: 31
+            - step: 13
+              pad: 31
+            - step: 15
+              pad: 31
+            - step: 17
+              pad: 32
+            - step: 19
+              pad: 32
+            - step: 21
+              pad: 32
+            - step: 23
+              pad: 32
+            - step: 25
+              pad: 32
+            - step: 27
+              pad: 32
+            - step: 29
+              pad: 32
+            - step: 31
+              pad: 32
+        - length: 32
+          notes:
+            - step: 1
+              pad: 20
+            - step: 3
+              pad: 20
+            - step: 5
+              pad: 20
+            - step: 7
+              pad: 20
+            - step: 9
+              pad: 31
+            - step: 11
+              pad: 31
+            - step: 13
+              pad: 31
+            - step: 15
+              pad: 31
+            - step: 17
+              pad: 32
+            - step: 19
+              pad: 32
+            - step: 21
+              pad: 32
+            - step: 23
+              pad: 32
+            - step: 25
+              pad: 32
+            - step: 27
+              pad: 32
+            - step: 29
+              pad: 32
+            - step: 31
+              pad: 32
+    - track: 2
+      chain:
+        - length: 32
+          notes:
+            - step: 1
+              pad: 19
+              gate: 2
+            - step: 3
+              pad: 19
+              gate: 2
+            - step: 5
+              pad: 19
+              gate: 2
+            - step: 7
+              pad: 20
+              gate: 2
+            - step: 9
+              pad: 31
+              gate: 2
+            - step: 15
+              pad: 32
+              gate: 2
+            - step: 17
+              pad: 32
+              gate: 2
+            - step: 21
+              pad: 32
+              gate: 2
+            - step: 23
+              pad: 32
+              gate: 2
+            - step: 27
+              pad: 32
+              gate: 2
+            - step: 29
+              pad: 32
+              gate: 2

@@ -82,6 +82,11 @@ firmwareTarget: latest
 soundPack: { id: factory }
 steps:
   - { id: a, kind: self-tick, instructions: Tap the pads. }
+target:
+  bpm: 124
+  scale: { name: natural-minor, root: A }
+  drums: [{ track: 1, hits: [1, 5, 9, 13] }]
+  synths: [{ track: 1, chain: [{ notes: [{ step: 1, pad: 25, gate: 4 }] }] }]
 `,
     },
     {
