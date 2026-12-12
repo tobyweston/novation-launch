@@ -2,7 +2,7 @@
  * Where each Control sits on the top-down photo of the Circuit Tracks (`public/media/
  * circuit-tracks-top.jpg`, 1600 × 1418), in that image's pixels. Measured from the photo, so it
  * follows the real panel (staggered knob rows, side columns level with the pads) rather than the
- * schematic Panel Map. Every Control in the Panel Map has a spot here; a test checks that.
+ * rougher positions in the Panel Map. Every Control in the Panel Map has a spot here; a test checks that.
  *
  * Photo: Novation (Focusrite Audio Engineering Ltd.). See docs/image-credits.md.
  */

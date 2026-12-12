@@ -1192,7 +1192,7 @@ p {
   margin: 0;
 }
 
-/* Sized to match the height of the schematic it replaced, so the Step text stays put. */
+/* Capped at 600px so the photo is about as tall as the Step it sits beside. */
 .highlight-photo {
   display: block;
   width: 100%;
@@ -1383,107 +1383,6 @@ span.step-chevron {
 .sources ul {
   margin: 0.25rem 0 0;
   padding-left: 1.2rem;
-}
-
-/* Panel schematic */
-.panel {
-  display: block;
-  width: 100%;
-  max-width: 52rem;
-}
-
-.panel-body {
-  fill: var(--chassis);
-  stroke: var(--line);
-  stroke-width: 2;
-}
-
-.control rect,
-.control circle {
-  fill: #1a191d;
-  stroke: #2e2d33;
-  stroke-width: 2;
-}
-
-.control.pad rect {
-  fill: var(--pad-off);
-}
-
-.control .pointer {
-  stroke: #8d897f;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.control .label {
-  fill: var(--text-2);
-  font-family: var(--font);
-  font-variation-settings: 'wdth' 80;
-  font-size: 11px;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  pointer-events: none;
-}
-
-.control.knob .label {
-  dominant-baseline: hanging;
-}
-
-.control .shift-label {
-  fill: var(--text-3);
-  font-family: var(--font);
-  font-size: 9px;
-  text-anchor: middle;
-  pointer-events: none;
-}
-
-.step-panel .panel.has-highlight .control:not(.highlighted) {
-  opacity: 0.4;
-}
-
-.control.highlighted rect,
-.control.highlighted circle {
-  fill: var(--amber);
-  stroke: #fff3dd;
-  stroke-width: 3;
-  filter: drop-shadow(0 0 10px rgb(255 178 63 / 0.75));
-  animation: pulse 1.2s ease-in-out infinite alternate;
-}
-
-.control.highlighted .label {
-  fill: var(--black);
-  font-weight: 700;
-}
-
-.control.highlighted.knob .label {
-  fill: var(--amber);
-}
-
-.control.highlighted .pointer {
-  stroke: var(--black);
-}
-
-@keyframes pulse {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.7;
-  }
-}
-
-.control[role='button'] {
-  cursor: pointer;
-}
-
-.control[role='button']:focus-visible {
-  outline: none;
-}
-
-.control[role='button']:focus-visible rect,
-.control[role='button']:focus-visible circle {
-  stroke: var(--amber);
-  stroke-width: 4;
 }
 
 /* Photo panel reference */

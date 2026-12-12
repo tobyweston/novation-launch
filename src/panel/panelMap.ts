@@ -1,4 +1,4 @@
-/** A Panel Map: where each named Control sits on a picture of the Device (see CONTEXT.md). */
+/** A Panel Map: every named Control on the Device and its place on the panel (see CONTEXT.md). */
 export type ControlShape = 'knob' | 'button' | 'pad'
 
 export type PanelControl = {

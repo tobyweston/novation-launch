@@ -30,7 +30,7 @@ A browser app that sits on a laptop next to the Device. It walks the learner thr
 - A Step can be **optional**, for setup a learner may not have (MIDI to other gear, sync, recording into a DAW). Optional Steps can be skipped.
 - Every Step has short instructions in our own words. It can also have links to the official user guide and an embedded YouTube clip starting at a set time. These help but never replace the instructions, so a dead link doesn't break a Lesson.
 - Each Lesson records its **Firmware Target** and its **Sound Pack**. Before a Lesson starts, the app checks that the Sound Pack is in place: factory sounds at first, named downloadable packs with links later.
-- An on-screen panel view shows the Device, highlights what to press, and shows what the app heard. This is needed because the Device's own pad lights can't be controlled (see ADR 0002). Lessons name **Controls**, and a **Panel Map** places them on our own SVG schematic of the panel (ADR 0007). A panel reference page shows every Control and its Shift function.
+- An on-screen panel view shows the Device, highlights what to press, and shows what the app heard. This is needed because the Device's own pad lights can't be controlled (see ADR 0002). Lessons name **Controls**, and a **Panel Map** places them on a photo of the panel (ADR 0008). A panel reference page shows every Control and its Shift function.
 - Lessons are written for the latest firmware. Updating the firmware is part of Getting started.
 
 ### Getting started

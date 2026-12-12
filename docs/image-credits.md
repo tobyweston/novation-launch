@@ -31,3 +31,7 @@ sought.
 2. If permission isn't given, replace the photo with one we take of our own Circuit Tracks
    (top-down, even light, pads lit), and regenerate or remove the hero video. The pages that show it
    only need `PHOTO` and the spots in `src/panel/circuitTracksPhoto.ts` re-measured.
+
+The app's own drawing of the panel, which needed no licence, has been removed (see
+[ADR 0008](adr/0008-panel-view-is-a-product-photo.md)). It is `src/ui/PanelView.tsx` in commit
+`53a4ba0` if it is ever wanted back.
