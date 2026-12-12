@@ -11,6 +11,7 @@ skills:
   teaches: [unboxing]
 steps:
   - id: check-contents
+    title: Check what's in the box
     kind: self-tick
     instructions: |
       Open the box and check you have everything:
@@ -20,6 +21,7 @@ steps:
       - a USB power adapter
       - a safety information sheet
   - id: own-audio
+    title: Get headphones or a cable ready
     kind: self-tick
     instructions: |
       There are no headphones or audio cables in the box. To hear the Circuit Tracks you need

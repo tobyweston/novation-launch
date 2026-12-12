@@ -1,34 +1,44 @@
 import { bundledCatalog } from '../lessons/bundled.ts'
 import type { Catalog } from '../lessons/load.ts'
+import { LessonPlayer } from './LessonPlayer.tsx'
+import { PathView } from './PathView.tsx'
+import { ProgressFile } from './ProgressFile.tsx'
+import { useHashRoute } from './useHashRoute.ts'
+import { useProgress } from './useProgress.ts'
 
 export function App({ catalog = bundledCatalog }: { catalog?: Catalog }) {
+  const route = useHashRoute()
+  const [progress, update] = useProgress()
   const path = catalog.paths['getting-started']
 
+  let page
+  if (route.page === 'lesson') {
+    const lesson = catalog.lessons[route.lessonId]
+    page = lesson ? (
+      <LessonPlayer lesson={lesson} catalog={catalog} progress={progress} update={update} />
+    ) : (
+      <p>
+        Sorry, we couldn't find that lesson. <a href="#/">Back to the start</a>
+      </p>
+    )
+  } else {
+    page = path ? (
+      <PathView path={path} catalog={catalog} progress={progress} />
+    ) : (
+      <p>No lessons yet.</p>
+    )
+  }
+
   return (
-    <main className="app">
-      <header>
-        <h1>Circuit Tracks Coach</h1>
-        <p>Learn the Novation Circuit Tracks by following along.</p>
+    <div className="app">
+      <header className="site-header">
+        <h1>
+          <a href="#/">Circuit Tracks Coach</a>
+        </h1>
+        <p className="muted">Learn the Novation Circuit Tracks by following along.</p>
       </header>
-      {path && (
-        <section aria-labelledby="path-title">
-          <h2 id="path-title">{path.title}</h2>
-          <p>{path.summary}</p>
-          <ol className="lessons">
-            {path.lessons.map((id) => {
-              const lesson = catalog.lessons[id]
-              if (!lesson) return null
-              return (
-                <li key={id} aria-label={lesson.title}>
-                  <strong>{lesson.title}</strong>
-                  {lesson.estimatedMinutes && <span> · {lesson.estimatedMinutes} min</span>}
-                  <p>{lesson.summary}</p>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
-      )}
-    </main>
+      <main>{page}</main>
+      <ProgressFile progress={progress} update={update} />
+    </div>
   )
 }

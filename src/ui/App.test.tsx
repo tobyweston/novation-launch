@@ -1,18 +1,145 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { testCatalog } from '../test/catalog.ts'
 import { App } from './App.tsx'
 
-describe('App', () => {
-  it('names the app', () => {
+const catalog = testCatalog()
+const renderApp = () => render(<App catalog={catalog} />)
+
+beforeEach(() => {
+  localStorage.clear()
+  window.location.hash = ''
+})
+
+describe('App with the bundled packs', () => {
+  it('shows the Getting started Path', () => {
     render(<App />)
     expect(
       screen.getByRole('heading', { level: 1, name: 'Circuit Tracks Coach' }),
     ).toBeInTheDocument()
-  })
-
-  it('shows the Getting started Path and its lessons from the bundled packs', () => {
-    render(<App />)
     const path = screen.getByRole('region', { name: 'Getting started' })
     expect(within(path).getByRole('listitem', { name: /Unboxing/ })).toBeInTheDocument()
+  })
+})
+
+describe('Path view', () => {
+  it('lists the lessons with their status and offers the next one', () => {
+    renderApp()
+    expect(screen.getByRole('listitem', { name: /First lesson/ })).toHaveTextContent('Not started')
+    expect(screen.getByRole('link', { name: 'Start: First lesson' })).toHaveAttribute(
+      'href',
+      '#/lesson/first',
+    )
+  })
+})
+
+describe('Lesson player', () => {
+  it('walks through self-tick steps and completes the lesson', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await user.click(screen.getByRole('link', { name: 'Start: First lesson' }))
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'First lesson' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Step 1 of 2')).toBeInTheDocument()
+    expect(screen.getByText('A', { selector: 'strong' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Next: Second lesson' })).toHaveAttribute(
+      'href',
+      '#/lesson/second',
+    )
+  })
+
+  it('shows guide links, and loads the video only when asked', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+
+    expect(screen.getByRole('link', { name: /User guide/ })).toHaveAttribute(
+      'href',
+      'https://example.com/guide',
+    )
+    expect(document.querySelector('iframe')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Watch video' }))
+    expect(document.querySelector('iframe')?.src).toBe(
+      'https://www.youtube-nocookie.com/embed/abcdefghijk?start=30',
+    )
+  })
+
+  it('offers fallbacks for detected and applied steps while no device is connected', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/second'
+    renderApp()
+
+    expect(screen.getByText(/ticks this off when it detects/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Mark as done' }))
+
+    await user.click(screen.getByRole('button', { name: 'Skip' }))
+
+    expect(screen.getByRole('button', { name: 'Do it for me' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'I did it myself' }))
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
+  })
+
+  it('remembers progress across visits', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    const { unmount } = renderApp()
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    unmount()
+
+    window.location.hash = ''
+    renderApp()
+    expect(screen.getByRole('listitem', { name: /First lesson/ })).toHaveTextContent('In progress')
+    expect(screen.getByRole('link', { name: 'Continue: First lesson' })).toBeInTheDocument()
+  })
+
+  it('can start a lesson again', async () => {
+    const user = userEvent.setup()
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Done' }))
+    await user.click(screen.getByRole('button', { name: 'Start again' }))
+    expect(screen.getByText('Step 1 of 2')).toBeInTheDocument()
+  })
+
+  it('says so when a lesson does not exist', () => {
+    window.location.hash = '#/lesson/missing'
+    renderApp()
+    expect(screen.getByText(/couldn't find that lesson/i)).toBeInTheDocument()
+  })
+})
+
+describe('Progress export and import', () => {
+  it('rejects a file that is not a progress file', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    const file = new File(['{"hello": 1}'], 'progress.json', { type: 'application/json' })
+    await user.upload(screen.getByLabelText('Import progress'), file)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /not a Circuit Tracks Coach progress file/,
+    )
+  })
+
+  it('imports a progress file', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    const json = JSON.stringify({
+      app: 'circuit-tracks-coach',
+      exportedAt: '2026-12-12T00:00:00Z',
+      progress: { version: 1, lessons: { first: { a: 'done', b: 'done' } } },
+    })
+    await user.upload(screen.getByLabelText('Import progress'), new File([json], 'p.json'))
+    expect(await screen.findByRole('link', { name: 'Start: Second lesson' })).toBeInTheDocument()
+    expect(screen.getByRole('listitem', { name: /First lesson/ })).toHaveTextContent('Done')
   })
 })

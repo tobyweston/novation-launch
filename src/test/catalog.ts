@@ -1,0 +1,58 @@
+import { formatLoadError, loadPacks, type Catalog } from '../lessons/load.ts'
+
+/** A small catalogue for tests: a two-lesson Path, the second lesson with an optional Step. */
+export function testCatalog(): Catalog {
+  const { catalog, errors } = loadPacks([
+    { path: 'packs/open/test/pack.yaml', text: 'id: test\ntitle: Test\nvisibility: open' },
+    {
+      path: 'packs/open/test/paths/getting-started.yaml',
+      text: `
+id: getting-started
+title: Getting started
+summary: The test Path.
+lessons: [first, second]
+`,
+    },
+    {
+      path: 'packs/open/test/lessons/first.yaml',
+      text: `
+id: first
+title: First lesson
+kind: skill
+summary: The first one.
+estimatedMinutes: 5
+firmwareTarget: latest
+soundPack: { id: factory }
+steps:
+  - { id: a, kind: self-tick, title: Step A, instructions: Do **A**. }
+  - id: b
+    kind: self-tick
+    title: Step B
+    instructions: Do B.
+    links: [{ label: User guide, url: 'https://example.com/guide' }]
+    video: { youtubeId: abcdefghijk, start: 30 }
+`,
+    },
+    {
+      path: 'packs/open/test/lessons/second.yaml',
+      text: `
+id: second
+title: Second lesson
+kind: skill
+summary: The second one.
+firmwareTarget: latest
+soundPack: { id: factory }
+steps:
+  - { id: plug-in, kind: detected, title: Plug in, instructions: Plug in USB., expect: { type: device-connected } }
+  - { id: extra, kind: self-tick, title: Extra, optional: true, instructions: Optional extra. }
+  - id: kit
+    kind: applied
+    title: Load the kit
+    instructions: Load drum kit 1.
+    apply: [{ type: cc, channel: 10, controller: 8, value: 0 }]
+`,
+    },
+  ])
+  if (errors.length) throw new Error(errors.map(formatLoadError).join('\n'))
+  return catalog
+}
