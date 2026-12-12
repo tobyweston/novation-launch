@@ -9,6 +9,7 @@
  */
 import { createListeners, type DeviceAdapter, type DeviceStatus } from '../device/adapter.ts'
 import type { MidiMessage } from '../device/midi.ts'
+import type { Song, SongSynth } from '../lessons/target.ts'
 
 /** Notes the Device uses for Drum 1–4 on channel 10. */
 export const DRUM_NOTES = [60, 62, 64, 65] as const
@@ -30,12 +31,18 @@ export interface EmulatorSound {
   filter?(value: number): void
 }
 
-export type DrumTrackState = { sample: number; steps: boolean[] }
+export type DrumTrackState = {
+  sample: number
+  /** 16 or 32 steps; the track loops over its own length. */
+  steps: boolean[]
+  /** Velocity per step, where set (from a loaded Song). */
+  velocities: (number | undefined)[]
+}
 
 export type EmulatorState = {
   tempo: number
   playing: boolean
-  /** The step now playing, 0–15, or -1 when stopped. */
+  /** The step now playing within a 16-step bar, 0–15, or -1 when stopped. */
   step: number
   drums: DrumTrackState[]
   masterFilter: number
@@ -51,10 +58,19 @@ export type Emulator = DeviceAdapter & {
   stop(): void
   /** Advance the sequencer one step. Driven by the clock while playing. */
   tick(): void
+  /** Replace everything with a Song (for example a Lesson's target), ready to play. */
+  loadSong(song: Song): void
   turnMasterFilter(value: number): void
 }
 
 const silent: EmulatorSound = { drum() {}, synth() {} }
+
+const emptyDrums = (): DrumTrackState[] =>
+  [0, 2, 4, 6].map((sample) => ({
+    sample,
+    steps: Array<boolean>(STEPS).fill(false),
+    velocities: [],
+  }))
 
 export function createEmulator({
   sound = silent,
@@ -64,12 +80,21 @@ export function createEmulator({
   const stateListeners = new Set<() => void>()
   let status: DeviceStatus = 'idle'
   let timer: ReturnType<typeof setTimeout> | undefined
+  /** Steps played since Play, -1 before the first. */
+  let position = -1
+  let synths: SongSynth[] = []
+  let held: { track: 1 | 2; midi: number; remaining: number }[] = []
+
+  const releaseAll = () => {
+    for (const note of held) sound.synth(note.track, note.midi, 0)
+    held = []
+  }
 
   let state: EmulatorState = {
     tempo: 120,
     playing: false,
     step: -1,
-    drums: [0, 2, 4, 6].map((sample) => ({ sample, steps: Array<boolean>(STEPS).fill(false) })),
+    drums: emptyDrums(),
     masterFilter: 64,
   }
 
@@ -103,6 +128,7 @@ export function createEmulator({
 
   const startPlaying = () => {
     if (state.playing) return
+    position = -1
     update({ playing: true, step: -1 })
     if (autoClock) {
       emulator.tick()
@@ -112,6 +138,8 @@ export function createEmulator({
 
   const stopPlaying = () => {
     clearTimeout(timer)
+    releaseAll()
+    position = -1
     update({ playing: false, step: -1 })
   }
 
@@ -185,7 +213,8 @@ export function createEmulator({
     },
     toggleStep(track, step) {
       const index = drumIndex(track)
-      if (!Number.isInteger(step) || step < 0 || step >= STEPS)
+      const length = state.drums[index]!.steps.length
+      if (!Number.isInteger(step) || step < 0 || step >= length)
         throw new RangeError(`No step ${step}`)
       update({
         drums: state.drums.map((d, i) =>
@@ -206,11 +235,50 @@ export function createEmulator({
     },
     tick() {
       if (!state.playing) return
-      const step = (state.step + 1) % STEPS
-      update({ step })
+      position++
+      update({ step: position % STEPS })
+
       state.drums.forEach((drum, i) => {
-        if (drum.steps[step]) playDrum(i, 100)
+        const s = position % drum.steps.length
+        if (drum.steps[s]) playDrum(i, drum.velocities[s] ?? 100)
       })
+
+      // Release notes whose gate has run out, then start this step's notes.
+      held = held.filter((note) => {
+        note.remaining--
+        if (note.remaining > 0) return true
+        sound.synth(note.track, note.midi, 0)
+        return false
+      })
+      for (const synth of synths) {
+        const total = synth.chain.reduce((sum, p) => sum + p.length, 0)
+        let at = position % total
+        const pattern = synth.chain.find((p) => (at < p.length ? true : ((at -= p.length), false)))!
+        for (const note of pattern.notes) {
+          if (note.step !== at + 1) continue
+          sound.synth(synth.track, note.midi, note.velocity)
+          held.push({
+            track: synth.track,
+            midi: note.midi,
+            remaining: Math.max(1, Math.round(note.gate)),
+          })
+        }
+      }
+    },
+    loadSong(song) {
+      stopPlaying()
+      synths = song.synths
+      const drums = emptyDrums()
+      for (const d of song.drums) {
+        const steps = Array<boolean>(d.length).fill(false)
+        const velocities: (number | undefined)[] = []
+        for (const hit of d.hits) {
+          steps[hit.step - 1] = true
+          velocities[hit.step - 1] = hit.velocity
+        }
+        drums[d.track - 1] = { sample: d.sample, steps, velocities }
+      }
+      update({ drums, tempo: Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, song.bpm)) })
     },
     turnMasterFilter(value) {
       const v = Math.min(127, Math.max(0, Math.round(value)))

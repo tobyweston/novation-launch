@@ -6,6 +6,7 @@
  * by `npm run schemas`.
  */
 import { z } from 'zod'
+import { ROOTS, SCALES } from './target.ts'
 
 export const Id = z
   .string()
@@ -125,6 +126,102 @@ const SoundPack = z
       })
   })
 
+const StepNumber = z.int().min(1).max(32)
+const PatternLength = z.union([z.literal(16), z.literal(32)]).default(16)
+
+/** The finished parts of a Lesson, so the app can play them (see target.ts). */
+export const Target = z
+  .strictObject({
+    bpm: z.int().min(40).max(240),
+    scale: z
+      .strictObject({
+        name: z.enum(Object.keys(SCALES) as [keyof typeof SCALES, ...(keyof typeof SCALES)[]]),
+        root: z.enum(ROOTS),
+      })
+      .optional()
+      .describe('Needed when there are synth parts: their pads are in this scale and key.'),
+    drums: z
+      .array(
+        z.strictObject({
+          track: z.int().min(1).max(4),
+          sample: z.int().min(0).max(63).optional(),
+          length: PatternLength,
+          hits: z.array(
+            z.union([
+              StepNumber,
+              z.strictObject({ step: StepNumber, velocity: MidiData.optional() }),
+            ]),
+          ),
+        }),
+      )
+      .default([]),
+    synths: z
+      .array(
+        z.strictObject({
+          track: z.union([z.literal(1), z.literal(2)]),
+          octave: z
+            .int()
+            .min(-4)
+            .max(4)
+            .default(0)
+            .describe('Keyboard octave: -1 after pressing down once.'),
+          chain: z
+            .array(
+              z.strictObject({
+                length: PatternLength,
+                notes: z.array(
+                  z.strictObject({
+                    step: StepNumber,
+                    pad: z.int().min(17).max(32).describe('Keyboard pad, as in the instructions.'),
+                    gate: z
+                      .number()
+                      .min(1 / 6)
+                      .max(16)
+                      .default(1)
+                      .describe('Length in steps.'),
+                    velocity: MidiData.optional(),
+                  }),
+                ),
+              }),
+            )
+            .min(1)
+            .describe('Patterns played one after another, as when chained.'),
+        }),
+      )
+      .default([]),
+  })
+  .superRefine((t, ctx) => {
+    if (t.synths.length && !t.scale) {
+      ctx.addIssue({ code: 'custom', path: ['scale'], message: 'synth parts need a scale and key' })
+    }
+    t.drums.forEach((d, i) =>
+      d.hits.forEach((h, j) => {
+        const step = typeof h === 'number' ? h : h.step
+        if (step > d.length) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['drums', i, 'hits', j],
+            message: `step ${step} is beyond the pattern's ${d.length} steps`,
+          })
+        }
+      }),
+    )
+    t.synths.forEach((s, i) =>
+      s.chain.forEach((p, j) =>
+        p.notes.forEach((n, k) => {
+          if (n.step > p.length) {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['synths', i, 'chain', j, 'notes', k, 'step'],
+              message: `step ${n.step} is beyond the pattern's ${p.length} steps`,
+            })
+          }
+        }),
+      ),
+    )
+  })
+export type Target = z.infer<typeof Target>
+
 export const Lesson = z
   .strictObject({
     id: Id,
@@ -155,6 +252,7 @@ export const Lesson = z
       })
       .default({ teaches: [], requires: [] }),
     steps: z.array(Step).min(1),
+    target: Target.optional().describe('The finished parts, so the app can play them.'),
   })
   .superRefine((lesson, ctx) => {
     const seen = new Set<string>()
