@@ -1,6 +1,6 @@
-# Plan: first slice, "Build a classic 909 beat"
+# Plan: first slice, the "Getting started" Path
 
-**Goal:** one Lesson, start to finish, working against both the real Device and the Emulator, covering all three Step kinds. Built test-first, one thin vertical slice at a time. Each slice ends in something you can run.
+**Goal:** take a brand-new Circuit Tracks from unboxing to confident basic navigation, using the app as a guide. The first lessons need no Device connection (Self-Tick Steps only), so the app is useful before any MIDI work is done. Later lessons add Detected Steps, and the panel tour doubles as the MIDI Capture session. Build test-first, one thin vertical slice at a time. Each slice ends in something you can run.
 
 ## Proposed repo layout
 
@@ -8,28 +8,50 @@
 src/
   device/        Device Adapter interface, Web MIDI backend, MIDI message codec
   emulator/      Emulator state model, Web Audio sounds, Emulator backend
-  lessons/       schemas, loader, Step runner (Detected / Self-Tick / Applied); Apache-2.0 like all code
-  ui/            React screens: grid, Lesson player, MIDI Capture
+  lessons/       schemas, loader, Path and Step runner; Apache-2.0 like all code
+  ui/            React screens: Lesson player, panel view, MIDI Capture
 packs/
   open/          Open Packs (CC BY-SA 4.0)
-    core/        Skill Lessons, Genre Cards, Track Builds
+    core/        Paths, Skill Lessons, Genre Cards, Track Builds
   private/       Private Packs (not for release; see ADR 0005)
+assets/
+  private/       Product photos and other non-distributable images (see ADR 0007)
 fixtures/
   captures/      MIDI Captures from the real Device
 ```
 
+## The "Getting started" Path
+
+1. **Unboxing.** What's in the box (the Device, a USB-A to USB-C cable, a USB power adapter, a safety sheet) and what isn't: you need your own headphones or audio cable.
+2. **Connect and power on.** Power, headphones or speakers into the main out, USB to the laptop. Optional steps: MIDI to other gear, analogue sync, recording into a DAW.
+3. **Register with Easy Start.** Send the learner to Novation's own Easy Start tool (also reachable from the "Click Here to Get Started" file on the Device's USB drive) and tick off when done. Registration unlocks the software bundle and Sound Collective, and is required for firmware updates.
+4. **Connect to Components.** Update the firmware first: Novation calls this crucial on first plug-in. Then a short tour of what Components manages (Projects, Drum Samples, Patches) and a first backup of the factory Projects.
+5. **Connect to this app.** Allow MIDI access in Chrome. Detected: the step ticks itself off when the Device's MIDI port appears.
+6. **Panel tour.** Each Control in turn on the product photo. "Press this pad" and "turn this knob" are Detected where the Device sends MIDI. The same actions record the MIDI Captures.
+7. **Play the demo Projects.** Load, play, stop and switch Projects, so the first hour ends with music playing. Check what factory content exists against the user guide.
+8. **Views and Shift.** The main views and what Shift does. Check names against the user guide.
+9. **Tempo and swing.**
+10. **Save and load.** Save your own Project to a slot and load it back.
+
 ## Slices, in order
 
-1. **Scaffold.** Vite + React + TypeScript, Vitest, lint and format, and a GitHub Pages deploy. Add the licence files and the README. *Done when:* an empty app is deployed and CI runs the tests.
-2. **MIDI codec.** Pure functions that turn raw bytes into typed messages and back: note, CC, NRPN (including running-status pairs), Program Change, clock and transport, SysEx. All tested without a browser. *Done when:* round-trip tests pass for every message type in the PRD.
-3. **Device Adapter + Web MIDI backend.** Find the Circuit Tracks port, request SysEx permission, show connect and disconnect state, and filter out clock in the UI. *Done when:* plugging in the Device shows "connected", and pressing a pad shows a decoded message on screen.
-4. **MIDI Capture tool.** A list of labelled actions ("press drum 1 pad", "press Shift", "change to Pattern view", "turn filter knob", …). Record each one and export it as a fixture JSON file. *Done when:* a first set of captures is committed and we have answered **which button presses send MIDI**. Update the PRD's "Unknown" list.
-5. **Emulator core.** A Device Adapter backend with a 16-step drum sequencer for Drum 1–4, tempo and clock, drum sample selection by CC, crude Web Audio drum sounds, and on-screen pads that send what the Device sends. Tests replay the slice 4 captures. *Done when:* you can build and hear a beat in the Emulator with no Device connected.
-6. **Lesson schema + loader.** YAML schemas for Lesson Pack manifests, Lessons (with Firmware Target, Sound Pack, Skills and Genre), Steps (the three kinds, with match rules for Detected Steps) and Genre Cards. Load from `packs/`, and load Private Packs from a local folder via the File System Access API. *Done when:* invalid content fails the tests with a clear message.
-7. **Step runner + Lesson player UI.** A pure state machine that consumes Device Adapter events and learner actions (tick, apply) and drives the on-screen grid highlight. Progress is saved in localStorage, with JSON export and import. *Done when:* a test Lesson runs end to end against the Emulator in an automated test.
-8. **Content: "Build a classic 909 beat" + 909 Genre Card.** Research it: the classic 909 house pattern, tempo, history, reference tracks, and factory sounds. Map the factory Drum Sample slots to names, then write the Lesson. It covers choosing drum sounds (Applied or Detected), kick on 1/5/9/13, clap or snare on 5/13, closed hats and open hats on the offbeats, tempo (Self-Tick, or Detected if clock settles it), and a filter sweep for fun. *Done when:* you have completed it on the real Device and it passes in the Emulator.
+1. **Scaffold.** Vite + React + TypeScript, Vitest, lint and format, and a GitHub Pages deploy. *Done when:* an empty app is deployed and CI runs the tests.
+2. **Lesson format: Paths, Lessons, Steps.** YAML schemas for Lesson Pack manifests, Paths, Lessons (with Firmware Target, Sound Pack, Skills, Genre) and Steps. Each Step has a kind (Detected, Self-Tick or Applied), an optional flag, instructions in our own words, and optional guide links and embedded YouTube clips (with a start time). Loader for `packs/`. *Done when:* invalid content fails the tests with a clear message.
+3. **Lesson player, Self-Tick only.** A Path view showing "your next Lesson", a Step-by-step player, optional Steps you can skip, a link and video panel, and Progress in localStorage with JSON export and import. *Done when:* you can work through a test Path in the browser with no Device.
+4. **Panel view.** The product photo plus a **Panel Map** from Control names to positions. Lessons highlight Controls by name. *Done when:* a Step can say "highlight `shift`" and the photo shows it.
+5. **Getting started content, lessons 1–4.** Research the official user guide, Easy Start and the Components guide. Write the lessons in our own words and check them on your Device as you unbox it. *Done when:* you have unboxed, registered and updated the firmware by following the app.
+6. **MIDI codec.** Pure functions that turn raw bytes into typed messages and back: note, CC, NRPN, Program Change, clock and transport, SysEx. *Done when:* round-trip tests pass for every message type in the PRD.
+7. **Device Adapter + Web MIDI backend + Detected Steps.** Find the Circuit Tracks port, request SysEx permission, show connection state, filter out clock, and match incoming messages against a Detected Step's expected MIDI. *Done when:* lesson 5 ticks itself off when you plug in.
+8. **MIDI Capture inside the panel tour.** Record each tour action as a labelled MIDI Capture and export fixtures. *Done when:* captures are committed and we know which button presses send MIDI. Update the PRD's "Unknown" list.
+9. **Getting started content, lessons 6–10.** Use Detected Steps wherever the captures show MIDI is sent, and Self-Tick otherwise. *Done when:* you've completed the whole Path on the Device.
 
-## Open questions for later slices
+## After this slice
 
-- What goes in the Device's factory Sound Pack (Drum Sample slots and Patch names) for your firmware version. This is researched in slice 8 and checked on the Device.
-- Whether the "Steps" in a Track Build should also be checked by an Applied comparison (load the reference Project) once ADR 0002's experimental protocol is used.
+- **Emulator core**, tested against the captures from slice 8 (ADR 0004).
+- **"Build a classic 909 beat"** and the 909 Genre Card, the first lesson in the 909 house Path.
+- A drawn SVG of the panel to replace the product photo before any public release (ADR 0007).
+
+## Open questions
+
+- Can the app read the Device's firmware version over MIDI, to check step 4 automatically?
+- What factory Projects, Drum Samples and Patches ship on the current firmware? Researched in slice 5, checked on the Device.

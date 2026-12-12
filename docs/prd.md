@@ -19,14 +19,33 @@ A browser app that sits on a laptop next to the Device. It walks the learner thr
 
 ## Features
 
-### Lessons
+### Paths and Lessons
+- A **Path** is an ordered sequence of Lessons. The app follows the Path to suggest "your next Lesson". The first Path is **Getting started**, then one Path per genre.
 - **Skill Lessons** each teach one technique. **Track Builds** create a whole piece of music section by section, name the Skills they rely on, and link to the Skill Lesson the first time you meet one.
 - Every **Step** is one of three kinds:
   - **Detected**: the app hears the expected note or CC from the Device.
   - **Self-Tick**: the learner marks it done. Used for navigation the Device doesn't report over MIDI.
   - **Applied**: on request, the app sends the change to the Device.
+- A Step can be **optional**, for setup a learner may not have (MIDI to other gear, sync, recording into a DAW). Optional Steps can be skipped.
+- Every Step has short instructions in our own words. It can also have links to the official user guide and an embedded YouTube clip starting at a set time. These help but never replace the instructions, so a dead link doesn't break a Lesson.
 - Each Lesson records its **Firmware Target** and its **Sound Pack**. Before a Lesson starts, the app checks that the Sound Pack is in place: factory sounds at first, named downloadable packs with links later.
-- An on-screen grid copies the Device's pads, highlights what to press, and shows what the app heard. This is needed because the Device's own pad lights can't be controlled (see ADR 0002).
+- An on-screen panel view shows the Device, highlights what to press, and shows what the app heard. This is needed because the Device's own pad lights can't be controlled (see ADR 0002). Lessons name **Controls**, and a **Panel Map** places them on the picture: product photos for now, a drawn SVG before release (ADR 0007).
+- Lessons are written for the latest firmware. Updating the firmware is part of Getting started.
+
+### Getting started
+The first Path takes a new Device from unboxing to basic navigation:
+1. unboxing
+2. connecting and powering on
+3. registering with Novation's Easy Start
+4. updating firmware and backing up in Components
+5. connecting to this app
+6. a panel tour
+7. playing the demo Projects
+8. views and Shift
+9. tempo and swing
+10. saving and loading
+
+Where Novation's own tools already do the job (Easy Start, Components), the app sends you there and doesn't repeat them. See [the first-slice plan](plans/0001-first-slice.md).
 
 ### Genres
 - Every genre has a **Genre Card**: history, signature gear, tempo and swing, signature patterns, and reference tracks with links.
@@ -77,7 +96,7 @@ A browser app that sits on a laptop next to the Device. It walks the learner thr
 - Running AI inside the app
 - Accounts, a backend, or syncing between devices
 - Support for Safari and iOS
-- An unboxing and setup wizard. The printed quick-start guide covers it. It may come later as a Skill Lesson.
+- Repeating what Novation's Easy Start and Components already do (registration, firmware updates, librarian)
 
 ## What the Device exposes: research summary (Dec 2026)
 

@@ -37,6 +37,14 @@ _Avoid_: preset, program
 One of the Device's 64 sample slots, played by a Drum Device Track.
 _Avoid_: drum patch, kit
 
+**Control**:
+A named physical control on the Device, such as a pad, button or knob (for example `shift`, `pad-17`, `macro-1`). Lessons refer to Controls by name, never by screen position.
+_Avoid_: button (for knobs and pads), hotspot
+
+**Panel Map**:
+The link between each Control and its position on the current picture of the Device (for now a product photo, later a drawn diagram).
+_Avoid_: hotspot map, image map
+
 **Firmware Target**:
 The Device firmware version a Lesson was written and checked against.
 
@@ -54,11 +62,15 @@ _Avoid_: basics, tutorial
 A Lesson that builds a whole piece of music section by section. It names the Skills it relies on. It recreates a real song or an original "in the style of" piece.
 _Avoid_: song tutorial, recreation, track (on its own)
 
+**Path**:
+An ordered, curated sequence of Lessons that the app works through to suggest "your next Lesson", for example "Getting started" or "909 house".
+_Avoid_: course, curriculum, track (on its own)
+
 **Skill**:
 One Device technique that a Skill Lesson teaches and other Lessons can require.
 
 **Step**:
-One instruction in a Lesson, together with how the app knows it is done. Every Step is a Detected Step, a Self-Tick Step or an Applied Step.
+One instruction in a Lesson, together with how the app knows it is done. Every Step is a Detected Step, a Self-Tick Step or an Applied Step, and any Step may be optional.
 
 **Detected Step**:
 A Step the app completes itself when it hears the expected MIDI from the Device, such as a drum note or a knob turn.
