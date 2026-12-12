@@ -1,6 +1,6 @@
 import { formatLoadError, loadPacks, type Catalog } from '../lessons/load.ts'
 
-/** A small catalogue for tests: a two-lesson Path, the second lesson with an optional Step. */
+/** A small catalogue for tests: a three-lesson Path covering every Step kind and an optional Step. */
 export function testCatalog(): Catalog {
   const { catalog, errors } = loadPacks([
     { path: 'packs/open/test/pack.yaml', text: 'id: test\ntitle: Test\nvisibility: open' },
@@ -10,7 +10,7 @@ export function testCatalog(): Catalog {
 id: getting-started
 title: Getting started
 summary: The test Path.
-lessons: [first, second]
+lessons: [first, second, third]
 `,
     },
     {
@@ -51,6 +51,19 @@ steps:
     title: Load the kit
     instructions: Load drum kit 1.
     apply: [{ type: cc, channel: 10, controller: 8, value: 0 }]
+`,
+    },
+    {
+      path: 'packs/open/test/lessons/third.yaml',
+      text: `
+id: third
+title: Third lesson
+kind: skill
+summary: Play a drum pad.
+firmwareTarget: latest
+soundPack: { id: factory }
+steps:
+  - { id: kick, kind: detected, title: Hit the kick, instructions: Press pad 1., expect: { type: note-on, channel: 10, note: 60 } }
 `,
     },
   ])

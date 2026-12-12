@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: connect-to-app
+title: Connect to this app
+kind: skill
+status: draft
+summary: Let this app listen to your Circuit Tracks, so it can tick steps off as you do them.
+estimatedMinutes: 5
+firmwareTarget: latest
+soundPack: { id: factory }
+skills:
+  teaches: [connect-app]
+  requires: [connecting]
+steps:
+  - id: browser
+    title: Use Chrome or Edge
+    kind: self-tick
+    instructions: |
+      This app talks to the Circuit Tracks over MIDI from your browser, which works in **Chrome** and
+      **Edge** but not in Safari. If you're reading this in Safari, open the app in Chrome or Edge
+      instead.
+  - id: plug-in
+    title: Plug in and switch on
+    kind: self-tick
+    instructions: |
+      Connect the Circuit Tracks to your computer with its USB cable (as you did for Easy Start and
+      Components) and switch it on.
+  - id: connect
+    title: Connect
+    kind: detected
+    expect: { type: device-connected }
+    instructions: |
+      Click **Connect your Circuit Tracks** at the top of the page. Your browser asks whether this
+      site may use your MIDI devices: allow it.
+
+      This step ticks itself off as soon as the app finds your Circuit Tracks. From now on, steps
+      that say the app is listening tick themselves off when you do them on the device.
+  - id: try-it
+    title: Unplug and plug back in
+    kind: self-tick
+    optional: true
+    instructions: |
+      Unplug the USB cable and watch the status at the top of the page change, then plug it back in.
+      The app reconnects on its own.

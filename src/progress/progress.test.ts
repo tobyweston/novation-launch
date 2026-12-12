@@ -14,6 +14,7 @@ import {
 const catalog = testCatalog()
 const first = catalog.lessons.first!
 const second = catalog.lessons.second!
+const third = catalog.lessons.third!
 const path = catalog.paths['getting-started']!
 
 describe('progress', () => {
@@ -59,6 +60,7 @@ describe('progress', () => {
     let p = emptyProgress()
     for (const step of first.steps) p = completeStep(p, first, step.id)
     for (const step of second.steps) p = completeStep(p, second, step.id)
+    for (const step of third.steps) p = completeStep(p, third, step.id)
     expect(nextLesson(path, catalog, p)).toBeUndefined()
   })
 

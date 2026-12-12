@@ -1,20 +1,24 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { act } from 'react'
 import { testCatalog } from '../test/catalog.ts'
+import { createFakeDevice } from '../test/fakeDevice.ts'
 import { App } from './App.tsx'
 
 const catalog = testCatalog()
-const renderApp = () => render(<App catalog={catalog} />)
+let device = createFakeDevice()
+const renderApp = () => render(<App catalog={catalog} device={device} />)
 
 beforeEach(() => {
+  device = createFakeDevice()
   localStorage.clear()
   window.location.hash = ''
 })
 
 describe('App with the bundled packs', () => {
   it('shows the Getting started Path', () => {
-    render(<App />)
+    render(<App device={device} />)
     expect(
       screen.getByRole('heading', { level: 1, name: 'Circuit Tracks Coach' }),
     ).toBeInTheDocument()
@@ -39,7 +43,7 @@ describe('Panel reference page', () => {
     window.location.hash = '#/panel'
     renderApp()
     await user.click(screen.getByRole('button', { name: 'Pattern Settings' }))
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByRole('status', { name: 'Selected control' })).toHaveTextContent(
       'Pattern Settings. With Shift: Probability',
     )
     expect(document.querySelector('[data-control="pattern-settings"]')).toHaveAttribute(
@@ -179,5 +183,68 @@ describe('Progress export and import', () => {
     await user.upload(screen.getByLabelText('Import progress'), new File([json], 'p.json'))
     expect(await screen.findByRole('link', { name: 'Start: Second lesson' })).toBeInTheDocument()
     expect(screen.getByRole('listitem', { name: /First lesson/ })).toHaveTextContent('Done')
+  })
+})
+
+describe('Device connection', () => {
+  it('offers to connect, and asks the device to connect when clicked', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Connect your Circuit Tracks' }))
+    expect(device.connectCalls()).toBe(1)
+  })
+
+  it('shows the connection status', () => {
+    renderApp()
+    act(() => device.setStatus('disconnected'))
+    expect(screen.getByRole('status', { name: 'Device' })).toHaveTextContent(/plug in/i)
+    act(() => device.setStatus('connected'))
+    expect(screen.getByRole('status', { name: 'Device' })).toHaveTextContent(/connected/i)
+  })
+
+  it('explains when the browser has no Web MIDI', () => {
+    device = createFakeDevice('unsupported')
+    renderApp()
+    expect(screen.getByRole('status', { name: 'Device' })).toHaveTextContent(/Chrome or Edge/)
+  })
+
+  it('ticks off a "device connected" step when the Circuit Tracks connects', () => {
+    window.location.hash = '#/lesson/second'
+    renderApp()
+    expect(screen.getByText('Step 1 of 3')).toBeInTheDocument()
+    act(() => device.setStatus('connected'))
+    expect(screen.getByText('Step 2 of 3')).toBeInTheDocument()
+  })
+
+  it('ticks off a "device connected" step at once if already connected', () => {
+    device = createFakeDevice('connected')
+    window.location.hash = '#/lesson/second'
+    renderApp()
+    expect(screen.getByText('Step 2 of 3')).toBeInTheDocument()
+  })
+
+  it('ticks off a detected step when the expected MIDI arrives, and not for other MIDI', () => {
+    device = createFakeDevice('connected')
+    window.location.hash = '#/lesson/third'
+    renderApp()
+    expect(screen.getByText(/listening/i)).toBeInTheDocument()
+    act(() => device.receive({ type: 'note-on', channel: 10, note: 62, velocity: 100 }))
+    expect(screen.queryByRole('heading', { name: 'Lesson complete' })).toBeNull()
+    act(() => device.receive({ type: 'note-on', channel: 10, note: 60, velocity: 100 }))
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
+  })
+
+  it('lets an applied step send its MIDI when connected', async () => {
+    const user = userEvent.setup()
+    device = createFakeDevice('connected')
+    localStorage.setItem(
+      'circuit-tracks-coach.progress',
+      JSON.stringify({ version: 1, lessons: { second: { 'plug-in': 'done', extra: 'skipped' } } }),
+    )
+    window.location.hash = '#/lesson/second'
+    renderApp()
+    await user.click(screen.getByRole('button', { name: 'Do it for me' }))
+    expect(device.sent).toEqual([{ type: 'cc', channel: 10, controller: 8, value: 0 }])
+    expect(screen.getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument()
   })
 })

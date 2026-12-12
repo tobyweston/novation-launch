@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { matchesExpectation } from '../device/match.ts'
 import Markdown from 'react-markdown'
 import type { Catalog } from '../lessons/load.ts'
 import type { Lesson, Step } from '../lessons/schema.ts'
@@ -12,6 +13,7 @@ import {
   stepOutcome,
   type Progress,
 } from '../progress/progress.ts'
+import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { PanelView } from './PanelView.tsx'
 import { lessonHref } from './useHashRoute.ts'
 
@@ -111,6 +113,19 @@ function StepCard({
   onSkip: () => void
 }) {
   const [showVideo, setShowVideo] = useState(false)
+  const device = useDevice()
+  const status = useDeviceStatus(device)
+  const connected = status === 'connected'
+
+  // Detected Steps tick themselves off when the Device sends what they expect.
+  useDeviceEvents(device, (event) => {
+    if (step.kind === 'detected' && matchesExpectation(step.expect, event)) onDone()
+  })
+  const alreadyConnected =
+    step.kind === 'detected' && step.expect.type === 'device-connected' && connected
+  useEffect(() => {
+    if (alreadyConnected) onDone()
+  }, [alreadyConnected, onDone])
 
   return (
     <section className="step-card" aria-labelledby="step-title">
@@ -157,8 +172,9 @@ function StepCard({
 
       {step.kind === 'detected' && (
         <p className="note">
-          The app ticks this off when it detects it on your Circuit Tracks. Device connection isn't
-          built yet, so mark it done yourself for now.
+          {connected
+            ? 'Listening to your Circuit Tracks: the app ticks this off when it detects it.'
+            : 'The app ticks this off when it detects it on your Circuit Tracks. Connect it at the top of the page, or mark it done yourself.'}
         </p>
       )}
 
@@ -178,8 +194,12 @@ function StepCard({
             <button
               type="button"
               className="button"
-              disabled
-              title="Needs your Circuit Tracks connected"
+              disabled={!connected}
+              title={connected ? undefined : 'Needs your Circuit Tracks connected'}
+              onClick={() => {
+                device.send(step.apply)
+                onDone()
+              }}
             >
               Do it for me
             </button>
