@@ -7,7 +7,9 @@ export function PanelReference() {
 
   return (
     <section aria-labelledby="panel-title">
-      <h2 id="panel-title">Panel reference</h2>
+      <h1 id="panel-title" className="page-title">
+        Panel reference
+      </h1>
       <p className="muted">
         Every control on the Circuit Tracks, with its Shift function above it where there is one.
         Click a control to pick it out. This is a schematic drawn from the user guide, not to scale.

@@ -25,6 +25,7 @@ steps:
       Most buttons switch the pads to a **view**: a different job for the same 32 pads. Mixer shows
       levels and mutes, FX shows effect sends, Patterns shows stored patterns, and so on. Try pressing
       **Mixer**, then **FX**, then **Synth 1** to get back.
+    success: the pads change completely each time you press Mixer, FX or Synth 1.
     highlight: [mixer, fx, synth-1]
   - id: short-and-long
     title: Short press or long press
@@ -34,6 +35,7 @@ steps:
       A **short press** switches to a view and stays there. A **long press** shows the view only
       while you hold the button, then goes back to where you were. Hold **Mixer** down, look, and let
       go.
+    success: the Mixer view disappears as soon as you let go of the button.
   - id: second-functions
     title: Second functions
     kind: self-tick
@@ -42,6 +44,7 @@ steps:
       Some buttons have a second function printed in small text above them. To use it, **hold
       Shift and press the button**. For buttons with a second view, you can also **press the button
       twice** to flip between its two views.
+    success: you can find the small second-function labels above the buttons.
   - id: try-sidechain
     title: Try one
     kind: self-tick
@@ -50,6 +53,9 @@ steps:
       Press **FX**, then press it again: you're now in its second view, **Sidechain**, which lets
       the drums duck the synths. Press **FX** again to go back. (Holding **Shift** and pressing
       **FX** does the same.)
+    success: the pads change again on the second press of FX.
+    troubleshoot:
+      - Lost? Press **Synth 1** to get back to a familiar view, then try again.
   - id: probability
     title: Another one
     kind: self-tick
@@ -58,6 +64,10 @@ steps:
       **Pattern Settings** has **Probability** as its second function: how likely each step is to
       play. Open it with **Shift** + **Pattern Settings**, have a look, and press a track button to
       leave.
+    success: the pads show a different layout while you’re in Probability.
+    troubleshoot:
+      - Nothing happened? Hold **Shift** down first, keep holding it, then press **Pattern
+        Settings**.
   - id: setup
     title: Leave this one for now
     kind: self-tick
@@ -65,3 +75,4 @@ steps:
     instructions: |
       **Shift** + **Save** opens the Setup page, for MIDI and clock settings. Normal playing stops
       while it's open, and you leave it by pressing **Play**. You won't need it yet.
+    success: you know Shift and Save opens Setup, and Play leaves it.

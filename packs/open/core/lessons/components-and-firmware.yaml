@@ -27,6 +27,7 @@ steps:
       so the buttons and views will match.
 
       You update it with **Components**, Novation's companion app, which runs in your browser.
+    success: you know why updating comes first.
   - id: open-components
     title: Open Components
     kind: self-tick
@@ -39,6 +40,12 @@ steps:
       version gives you trouble,
       registered owners can download a standalone Components app instead, and on Windows Novation
       recommends installing their driver.
+    success: Components shows your Circuit Tracks as connected.
+    troubleshoot:
+      - Not connected? Components needs Chrome, Edge or Opera, and you must allow MIDI access when
+        the browser asks.
+      - 'Close this app in other tabs first: only one page can talk to the Circuit Tracks at a time
+        on some systems.'
     links:
       - label: Open Novation Components
         url: https://components.novationmusic.com/
@@ -60,6 +67,7 @@ steps:
 
       **Don't unplug the cable or switch the Circuit Tracks off until the update has finished.** If it
       was already up to date, mark this step and the next one done.
+    success: Components says your firmware is up to date, or the update has started.
   - id: confirm-update
     title: Confirm on the Circuit Tracks
     kind: self-tick
@@ -70,6 +78,10 @@ steps:
 
       If the update fails, Novation's support article explains how to try again from Bootloader mode
       (switch off, then hold **Scales**, **Preset** and **Note** while switching on).
+    success: the Circuit Tracks restarts on its own and Components says it is up to date.
+    troubleshoot:
+      - Update stuck or failed? Don’t unplug yet. Follow Novation’s support article linked above to
+        retry from Bootloader mode.
     links:
       - label: Updating Circuit Tracks firmware (Novation support)
         url: https://support.novationmusic.com/hc/en-gb/articles/360019538120-Updating-Circuit-Tracks-Firmware
@@ -89,9 +101,11 @@ steps:
       - **Patch editor**: design synth sounds in detail, including what each macro knob does.
 
       When you change anything in Components, save as you go.
+    success: you know where Packs, Samples and Patches live in Components.
   - id: backup
     title: Back up the factory Projects
     kind: self-tick
     instructions: |
       Before you change anything on the Circuit Tracks, use Components to back up its Projects to
       your computer. That keeps a copy of the 16 factory demos, so you can always get them back.
+    success: Components has saved a copy of your Projects to your computer.

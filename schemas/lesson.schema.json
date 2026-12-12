@@ -130,6 +130,19 @@
                 "description": "Optional Steps can be skipped.",
                 "type": "boolean"
               },
+              "success": {
+                "description": "How the learner can tell the Step worked, finishing \"You'll know it's right when…\".",
+                "type": "string",
+                "minLength": 1
+              },
+              "troubleshoot": {
+                "description": "Common slips and how to recover, shown under \"Not working?\". Markdown.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
               "highlight": {
                 "description": "Controls to highlight on the panel view.",
                 "type": "array",
@@ -208,6 +221,19 @@
                 "default": false,
                 "description": "Optional Steps can be skipped.",
                 "type": "boolean"
+              },
+              "success": {
+                "description": "How the learner can tell the Step worked, finishing \"You'll know it's right when…\".",
+                "type": "string",
+                "minLength": 1
+              },
+              "troubleshoot": {
+                "description": "Common slips and how to recover, shown under \"Not working?\". Markdown.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "highlight": {
                 "description": "Controls to highlight on the panel view.",
@@ -368,6 +394,19 @@
                 "default": false,
                 "description": "Optional Steps can be skipped.",
                 "type": "boolean"
+              },
+              "success": {
+                "description": "How the learner can tell the Step worked, finishing \"You'll know it's right when…\".",
+                "type": "string",
+                "minLength": 1
+              },
+              "troubleshoot": {
+                "description": "Common slips and how to recover, shown under \"Not working?\". Markdown.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               },
               "highlight": {
                 "description": "Controls to highlight on the panel view.",

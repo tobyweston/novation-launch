@@ -23,6 +23,7 @@ steps:
     instructions: |
       Press **Play**. The Circuit Tracks plays whichever Project you used last, which on a new one is
       the first demo. Press **Play** again to stop, then start it again.
+    success: the demo starts and stops each time you press Play.
   - id: projects-view
     title: Open Projects
     kind: self-tick
@@ -31,6 +32,7 @@ steps:
       Press **Projects**. Each pad is a Project memory: the **white** pad is the current one, **bright
       blue** pads hold a Project (the 16 demos fill the top two rows), and **dim blue** pads are empty.
       There are 64 memories in all, on two pages: the **up** and **down** arrows switch pages.
+    success: the pads show one white pad and a block of bright blue ones.
   - id: switch
     title: Switch demos while playing
     kind: self-tick
@@ -40,6 +42,11 @@ steps:
       when the current pattern finishes, so it stays in time. Try a few.
 
       To switch straight away instead, hold **Shift** while you press the pad.
+    success: the music changes to a new demo at the end of the current pattern.
+    troubleshoot:
+      - Nothing changes? Wait for the end of the pattern; the switch is timed. Hold **Shift** to
+        switch straight away.
+      - Pressed a dim blue pad? That slot is empty, so you get silence. Press a bright blue one.
   - id: synth-view
     title: Look at a synth track
     kind: self-tick
@@ -48,6 +55,7 @@ steps:
       Press **Synth 1**. The top two rows show the pattern's steps, with a white pad moving across
       as it plays. The bottom two rows are notes you can play. Steps that hold a note light up the
       note they play. Press **Synth 2** to compare.
+    success: the pads turn violet and a white light runs along the top two rows.
   - id: drum-view
     title: Look at a drum track
     kind: self-tick
@@ -56,6 +64,7 @@ steps:
       Press **Drum 1**. Again the top two rows are the steps; the bottom two rows are drum sounds
       you can play. In each kit of 16, the first pads are kicks, then snares, closed and open
       hi-hats, other percussion, and pitched sounds.
+    success: the pads turn orange and tapping the bottom rows plays drum sounds.
   - id: colours
     title: Notice the track colours
     kind: self-tick
@@ -63,8 +72,10 @@ steps:
       Each track has its own colour on the pads: Synth 1 violet, Synth 2 pale green, MIDI 1 blue,
       MIDI 2 pink, Drum 1 orange, Drum 2 yellow, Drum 3 purple and Drum 4 aqua. It makes it easy to
       see where you are.
+    success: you can tell which track you’re on from the pad colour alone.
   - id: stop
     title: Stop
     kind: self-tick
     highlight: [play]
     instructions: Press **Play** to stop.
+    success: the music stops.

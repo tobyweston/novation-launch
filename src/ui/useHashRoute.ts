@@ -1,21 +1,30 @@
 import { useEffect, useState } from 'react'
 
 export type Route =
-  | { page: 'path' }
+  | { page: 'landing' }
+  | { page: 'learn' }
+  | { page: 'start' }
   | { page: 'panel' }
   | { page: 'emulator' }
   | { page: 'capture' }
   | { page: 'lesson'; lessonId: string }
   | { page: 'genre'; genreId: string }
 
+const fixed: Record<string, Route> = {
+  '#/learn': { page: 'learn' },
+  '#/start': { page: 'start' },
+  '#/panel': { page: 'panel' },
+  '#/emulator': { page: 'emulator' },
+  '#/capture': { page: 'capture' },
+}
+
 export function parseHash(hash: string): Route {
-  if (hash === '#/panel') return { page: 'panel' }
-  if (hash === '#/emulator') return { page: 'emulator' }
-  if (hash === '#/capture') return { page: 'capture' }
+  const known = fixed[hash]
+  if (known) return known
   const genre = /^#\/genre\/([^/]+)$/.exec(hash)
   if (genre) return { page: 'genre', genreId: decodeURIComponent(genre[1]!) }
   const match = /^#\/lesson\/([^/]+)$/.exec(hash)
-  return match ? { page: 'lesson', lessonId: decodeURIComponent(match[1]!) } : { page: 'path' }
+  return match ? { page: 'lesson', lessonId: decodeURIComponent(match[1]!) } : { page: 'landing' }
 }
 
 export const lessonHref = (lessonId: string) => `#/lesson/${encodeURIComponent(lessonId)}`
@@ -25,7 +34,13 @@ export const genreHref = (genreId: string) => `#/genre/${encodeURIComponent(genr
 export function useHashRoute(): Route {
   const [route, setRoute] = useState(() => parseHash(window.location.hash))
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash))
+    const onChange = () => {
+      const hash = window.location.hash
+      // In-page anchors such as skip links (#main) aren't routes: leave the page as it is.
+      if (hash && !hash.startsWith('#/')) return
+      setRoute(parseHash(hash))
+      document.documentElement.scrollTop = 0
+    }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])

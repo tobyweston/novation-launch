@@ -18,12 +18,14 @@ steps:
       This app talks to the Circuit Tracks over MIDI from your browser, which works in **Chrome** and
       **Edge** but not in Safari. If you're reading this in Safari, open the app in Chrome or Edge
       instead.
+    success: this app is open in Chrome or Edge.
   - id: plug-in
     title: Plug in and switch on
     kind: self-tick
     instructions: |
       Connect the Circuit Tracks to your computer with its USB cable (as you did for Easy Start and
       Components) and switch it on.
+    success: the Circuit Tracks is connected by USB and switched on.
   - id: connect
     title: Connect
     kind: detected
@@ -34,6 +36,12 @@ steps:
 
       This step ticks itself off as soon as the app finds your Circuit Tracks. From now on, steps
       that say the app is listening tick themselves off when you do them on the device.
+    success: the badge at the top of the page says Circuit Tracks connected.
+    troubleshoot:
+      - Clicked Block by mistake? Click the icon to the left of the address bar, allow MIDI devices,
+        then reload the page.
+      - Not found? Check the cable carries data (use the one from the box) and that Components or
+        another music app isn’t holding the connection.
   - id: try-it
     title: Unplug and plug back in
     kind: self-tick

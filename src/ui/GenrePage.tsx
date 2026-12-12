@@ -8,10 +8,12 @@ export function GenrePage({ genre, catalog }: { genre: GenreCard; catalog: Catal
 
   return (
     <article className="genre" aria-labelledby="genre-title">
-      <a href="#/" className="back">
-        ← All lessons
+      <a href="#/learn" className="back">
+        Your lessons
       </a>
-      <h2 id="genre-title">{genre.title}</h2>
+      <h1 id="genre-title" className="page-title">
+        {genre.title}
+      </h1>
       <p className="lead">{genre.summary}</p>
 
       <dl className="genre-facts">
@@ -32,10 +34,10 @@ export function GenrePage({ genre, catalog }: { genre: GenreCard; catalog: Catal
         <dd>{genre.gear.join(', ')}</dd>
       </dl>
 
-      <h3>History</h3>
+      <h2>History</h2>
       <Markdown>{genre.history}</Markdown>
 
-      <h3>Signature patterns</h3>
+      <h2>Signature patterns</h2>
       <ul>
         {genre.signaturePatterns.map((p) => (
           <li key={p.name}>
@@ -44,7 +46,7 @@ export function GenrePage({ genre, catalog }: { genre: GenreCard; catalog: Catal
         ))}
       </ul>
 
-      <h3>Listen to</h3>
+      <h2>Listen to</h2>
       <ul>
         {genre.referenceTracks.map((t) => (
           <li key={`${t.artist}-${t.title}`}>
@@ -61,7 +63,7 @@ export function GenrePage({ genre, catalog }: { genre: GenreCard; catalog: Catal
 
       {lessons.length > 0 && (
         <>
-          <h3>Lessons</h3>
+          <h2>Lessons</h2>
           <ul>
             {lessons.map((l) => (
               <li key={l.id}>

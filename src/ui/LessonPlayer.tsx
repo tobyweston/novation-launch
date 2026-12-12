@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
-import { matchesExpectation } from '../device/match.ts'
+import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
+import { matchesExpectation } from '../device/match.ts'
 import type { Catalog } from '../lessons/load.ts'
 import type { Lesson, Step } from '../lessons/schema.ts'
+import { circuitTracksPanel } from '../panel/circuitTracks.ts'
+import { findControl } from '../panel/panelMap.ts'
 import {
   completeStep,
   currentStep,
@@ -15,6 +17,7 @@ import {
 } from '../progress/progress.ts'
 import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { HearTarget } from './HearTarget.tsx'
+import { pathOf } from './learning.ts'
 import { PanelView } from './PanelView.tsx'
 import { genreHref, lessonHref } from './useHashRoute.ts'
 
@@ -25,84 +28,134 @@ type Props = {
   update: (change: (p: Progress) => Progress) => void
 }
 
+/** What the app heard that completed a Detected Step, in the learner's words. */
+function describeHeard(step: Step): string {
+  if (step.kind !== 'detected') return ''
+  if (step.expect.type === 'device-connected') return 'Circuit Tracks connected'
+  const names = (step.highlight ?? []).flatMap(
+    (id) => findControl(circuitTracksPanel, id)?.label ?? [],
+  )
+  if (names.length) return names.join(', ')
+  return { 'note-on': 'a pad', cc: 'a knob turn', 'program-change': 'a sound change' }[
+    step.expect.type
+  ]
+}
+
 export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const step = currentStep(lesson, progress)
   const status = lessonStatus(lesson, progress)
-  const path = Object.values(catalog.paths).find((p) => p.lessons.includes(lesson.id))
+  const path = pathOf(catalog, lesson)
   const genre = lesson.genre ? catalog.genres[lesson.genre] : undefined
+  const [heard, setHeard] = useState<string>()
+  // Move focus to each new Step, but not to the first one shown when the page opens.
+  const [moved, setMoved] = useState(false)
+  const position = path ? path.lessons.indexOf(lesson.id) + 1 : 0
 
   return (
     <article className="lesson-player">
-      <a href="#/" className="back">
-        ← {path?.title ?? 'All lessons'}
-      </a>
-      <header>
-        <h2>{lesson.title}</h2>
-        <p>{lesson.summary}</p>
-        {lesson.target && <HearTarget target={lesson.target} />}
-        {genre && (
-          <p>
-            <a href={genreHref(genre.id)}>About {genre.title}</a>
-          </p>
-        )}
-        {status !== 'not-started' && (
-          <button
-            type="button"
-            className="link"
-            onClick={() => update((p) => resetLesson(p, lesson))}
-          >
-            Start again
-          </button>
-        )}
+      <header className="lesson-head">
+        <div>
+          <a href="#/learn" className="back">
+            {path ? `${path.title}, lesson ${position} of ${path.lessons.length}` : 'All lessons'}
+          </a>
+          <h1 className="page-title">{lesson.title}</h1>
+          <p className="muted lesson-summary">{lesson.summary}</p>
+        </div>
+        <div className="lesson-tools">
+          {lesson.target && <HearTarget target={lesson.target} />}
+          {genre && <a href={genreHref(genre.id)}>About {genre.title}</a>}
+          {status !== 'not-started' && (
+            <button
+              type="button"
+              className="link"
+              onClick={() => {
+                setHeard(undefined)
+                update((p) => resetLesson(p, lesson))
+              }}
+            >
+              Start again
+            </button>
+          )}
+        </div>
       </header>
 
-      <div className="player-layout">
-        <ol className="step-list" aria-label="Steps">
+      {step ? (
+        <StepCard
+          key={step.id}
+          step={step}
+          index={lesson.steps.indexOf(step)}
+          total={lesson.steps.length}
+          heard={heard}
+          focusOnShow={moved}
+          onDone={(what) => {
+            setHeard(what)
+            setMoved(true)
+            update((p) => completeStep(p, lesson, step.id))
+          }}
+          onSkip={() => {
+            setHeard(undefined)
+            setMoved(true)
+            update((p) => skipStep(p, lesson, step.id))
+          }}
+        />
+      ) : (
+        <LessonComplete
+          lesson={lesson}
+          next={path && nextLesson(path, catalog, progress)}
+          pathTitle={path?.title}
+        />
+      )}
+
+      <nav className="lesson-progress" aria-label="Lesson progress">
+        <ol className="step-strip" aria-label="Steps">
           {lesson.steps.map((s, i) => {
             const outcome = stepOutcome(lesson, progress, s.id)
+            const state = s.id === step?.id ? 'current' : (outcome ?? 'todo')
+            const label = { current: 'current', done: 'done', skipped: 'skipped', todo: 'to do' }[
+              state
+            ]
             return (
-              <li key={s.id} className={s.id === step?.id ? 'current' : (outcome ?? 'todo')}>
-                <span className="marker">
-                  {outcome === 'done' ? '✓' : outcome === 'skipped' ? '–' : i + 1}
+              <li key={s.id} className={state} title={s.title ?? `Step ${i + 1}`}>
+                <span className="visually-hidden">
+                  {s.title ?? `Step ${i + 1}`}: {label}
                 </span>
-                {s.title ?? `Step ${i + 1}`}
-                {s.optional && <span className="muted"> (optional)</span>}
               </li>
             )
           })}
         </ol>
-
-        {step ? (
-          <StepCard
-            key={step.id}
-            step={step}
-            index={lesson.steps.indexOf(step)}
-            total={lesson.steps.length}
-            onDone={() => update((p) => completeStep(p, lesson, step.id))}
-            onSkip={() => update((p) => skipStep(p, lesson, step.id))}
-          />
-        ) : (
-          <LessonComplete
-            next={path && nextLesson(path, catalog, progress)}
-            pathTitle={path?.title}
-          />
+        <details className="all-steps">
+          <summary>All steps</summary>
+          <ol>
+            {lesson.steps.map((s, i) => {
+              const outcome = stepOutcome(lesson, progress, s.id)
+              return (
+                <li key={s.id} className={s.id === step?.id ? 'current' : (outcome ?? 'todo')}>
+                  {s.title ?? `Step ${i + 1}`}
+                  {outcome === 'done' && <span className="muted"> (done)</span>}
+                  {outcome === 'skipped' && <span className="muted"> (skipped)</span>}
+                  {s.optional && !outcome && <span className="muted"> (optional)</span>}
+                </li>
+              )
+            })}
+          </ol>
+        </details>
+        {lesson.sources && (
+          <details className="sources">
+            <summary>Based on</summary>
+            <section aria-label="Based on">
+              <ul>
+                {lesson.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </details>
         )}
-      </div>
-
-      {lesson.sources && (
-        <section className="sources" aria-labelledby="sources-title">
-          <h3 id="sources-title">Based on</h3>
-          <ul>
-            {lesson.sources.map((source) => (
-              <li key={source.url}>
-                <a href={source.url} target="_blank" rel="noreferrer">
-                  {source.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      </nav>
     </article>
   )
 }
@@ -111,140 +164,212 @@ function StepCard({
   step,
   index,
   total,
+  heard,
+  focusOnShow,
   onDone,
   onSkip,
 }: {
   step: Step
   index: number
   total: number
-  onDone: () => void
+  /** What the app heard that completed the previous Step, if anything. */
+  heard?: string
+  /** Focus and scroll to the Step's title when it appears. */
+  focusOnShow?: boolean
+  onDone: (heard?: string) => void
   onSkip: () => void
 }) {
   const [showVideo, setShowVideo] = useState(false)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (!focusOnShow || !title.current) return
+    title.current.focus({ preventScroll: true })
+    title.current.closest('.step-layout')?.scrollIntoView?.({ block: 'start' })
+  }, [focusOnShow])
   const device = useDevice()
   const status = useDeviceStatus(device)
   const connected = status === 'connected'
 
   // Detected Steps tick themselves off when the Device sends what they expect.
   useDeviceEvents(device, (event) => {
-    if (step.kind === 'detected' && matchesExpectation(step.expect, event)) onDone()
+    if (step.kind === 'detected' && matchesExpectation(step.expect, event))
+      onDone(describeHeard(step))
   })
   const alreadyConnected =
     step.kind === 'detected' && step.expect.type === 'device-connected' && connected
   useEffect(() => {
-    if (alreadyConnected) onDone()
-  }, [alreadyConnected, onDone])
+    if (alreadyConnected) onDone(describeHeard(step))
+  }, [alreadyConnected, onDone, step])
 
   return (
-    <section className="step-card" aria-labelledby="step-title">
-      <span className="eyebrow">
-        Step {index + 1} of {total}
-      </span>
-      <h3 id="step-title">
-        {step.title ?? `Step ${index + 1}`}
-        {step.optional && <span className="muted"> (optional)</span>}
-      </h3>
-
-      <div className="instructions">
-        <Markdown>{step.instructions}</Markdown>
-      </div>
-
-      {step.highlight && <PanelView highlight={step.highlight} />}
-
-      {step.links && (
-        <ul className="links">
-          {step.links.map((link) => (
-            <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noreferrer">
-                {link.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {step.video &&
-        (showVideo ? (
-          <iframe
-            className="video"
-            title="Video for this step"
-            src={`https://www.youtube-nocookie.com/embed/${step.video.youtubeId}?start=${step.video.start}${step.video.end !== undefined ? `&end=${step.video.end}` : ''}`}
-            allow="encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <button type="button" className="button" onClick={() => setShowVideo(true)}>
-            Watch video
-          </button>
-        ))}
-
-      {step.kind === 'detected' && (
-        <p className="note">
-          {connected
-            ? 'Listening to your Circuit Tracks: the app ticks this off when it detects it.'
-            : 'The app ticks this off when it detects it on your Circuit Tracks. Connect it at the top of the page, or mark it done yourself.'}
+    <div className={`step-layout${step.highlight ? ' with-panel' : ''}`}>
+      <section className="step-card" aria-labelledby="step-title">
+        {heard && (
+          <p role="status" className="heard">
+            <CheckIcon /> Heard it: {heard}. On to the next step.
+          </p>
+        )}
+        <p className="step-count">
+          Step {index + 1} of {total}
+          {step.optional && ', optional'}
         </p>
-      )}
+        <h2 id="step-title" ref={title} tabIndex={-1}>
+          {step.title ?? `Step ${index + 1}`}
+        </h2>
 
-      <div className="actions">
-        {step.kind === 'self-tick' && (
-          <button type="button" className="button primary" onClick={onDone}>
-            Done
-          </button>
+        <div className="instructions">
+          <Markdown>{step.instructions}</Markdown>
+        </div>
+
+        {step.success && (
+          <div className="success">
+            <p className="success-label">You'll know it's right when</p>
+            <p>{step.success}</p>
+          </div>
         )}
+
+        {step.links && (
+          <ul className="links">
+            {step.links.map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {step.video &&
+          (showVideo ? (
+            <iframe
+              className="video"
+              title="Video for this step"
+              src={`https://www.youtube-nocookie.com/embed/${step.video.youtubeId}?start=${step.video.start}${step.video.end !== undefined ? `&end=${step.video.end}` : ''}`}
+              allow="encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <button type="button" className="button" onClick={() => setShowVideo(true)}>
+              Watch video
+            </button>
+          ))}
+
         {step.kind === 'detected' && (
-          <button type="button" className="button primary" onClick={onDone}>
-            Mark as done
-          </button>
+          <p className="listening">
+            <span className={`dot${connected ? ' live' : ''}`} aria-hidden="true" />
+            {connected
+              ? 'Listening. This step ticks itself off when you do it on your Circuit Tracks.'
+              : 'The app can tick this off when it hears it from your Circuit Tracks. Connect it at the top of the page, or mark it done yourself.'}
+          </p>
         )}
-        {step.kind === 'applied' && (
-          <>
-            <button
-              type="button"
-              className="button"
-              disabled={!connected}
-              title={connected ? undefined : 'Needs your Circuit Tracks connected'}
-              onClick={() => {
-                device.send(step.apply)
-                onDone()
-              }}
-            >
-              Do it for me
+
+        <div className="actions">
+          {step.kind === 'self-tick' && (
+            <button type="button" className="button primary" onClick={() => onDone()}>
+              Done
             </button>
-            <button type="button" className="button primary" onClick={onDone}>
-              I did it myself
+          )}
+          {step.kind === 'detected' && (
+            <button type="button" className="button" onClick={() => onDone()}>
+              Mark as done
             </button>
-          </>
+          )}
+          {step.kind === 'applied' && (
+            <>
+              <button type="button" className="button primary" onClick={() => onDone()}>
+                I did it myself
+              </button>
+              <button
+                type="button"
+                className="button"
+                disabled={!connected}
+                title={connected ? undefined : 'Needs your Circuit Tracks connected'}
+                onClick={() => {
+                  device.send(step.apply)
+                  onDone()
+                }}
+              >
+                Set it up for me
+              </button>
+            </>
+          )}
+          {step.optional && (
+            <button type="button" className="button quiet" onClick={onSkip}>
+              Skip
+            </button>
+          )}
+        </div>
+
+        {step.troubleshoot && (
+          <details className="troubleshoot">
+            <summary>Not working?</summary>
+            <ul>
+              {step.troubleshoot.map((tip) => (
+                <li key={tip}>
+                  <Markdown>{tip}</Markdown>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
-        {step.optional && (
-          <button type="button" className="button" onClick={onSkip}>
-            Skip
-          </button>
-        )}
-      </div>
-    </section>
+      </section>
+
+      {step.highlight && (
+        <figure className="step-panel">
+          <PanelView highlight={step.highlight} />
+          <figcaption>
+            Lit: the controls for this step. <a href="#/panel">Open the panel reference</a>
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="9.5" stroke="currentColor" strokeWidth="2" />
+      <path d="M6.5 11.5l3 3 6-6.5" stroke="currentColor" strokeWidth="2" />
+    </svg>
   )
 }
 
 function LessonComplete({
+  lesson,
   next,
   pathTitle,
 }: {
+  lesson: Lesson
   next: Lesson | undefined
   pathTitle: string | undefined
 }) {
   return (
     <section className="step-card complete" aria-labelledby="complete-title">
-      <h3 id="complete-title">Lesson complete</h3>
-      {next ? (
-        <a className="button primary" href={lessonHref(next.id)} aria-label={`Next: ${next.title}`}>
-          Next: {next.title}
-        </a>
-      ) : (
-        <a className="button primary" href="#/">
-          Back to {pathTitle ?? 'all lessons'}
-        </a>
+      <CheckIcon />
+      <h2 id="complete-title">Lesson complete</h2>
+      {lesson.target && (
+        <p className="lead">
+          Play your pattern on the Circuit Tracks, then hear the finished part above to compare.
+        </p>
       )}
+      <div className="actions">
+        {next ? (
+          <a
+            className="button primary large"
+            href={lessonHref(next.id)}
+            aria-label={`Next: ${next.title}`}
+          >
+            Next: {next.title}
+          </a>
+        ) : (
+          <a className="button primary large" href="#/learn">
+            Back to {pathTitle ?? 'your lessons'}
+          </a>
+        )}
+      </div>
     </section>
   )
 }

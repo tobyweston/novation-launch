@@ -25,7 +25,13 @@ firmwareTarget: latest
 sources: [{ label: Example tutorial, url: 'https://example.com/video' }]
 soundPack: { id: factory }
 steps:
-  - { id: a, kind: self-tick, title: Step A, instructions: Do **A**., highlight: [shift] }
+  - id: a
+    kind: self-tick
+    title: Step A
+    instructions: Do **A**.
+    highlight: [shift]
+    success: the Shift button lights up.
+    troubleshoot: [Nothing lit? Press **Shift** firmly.]
   - id: b
     kind: self-tick
     title: Step B

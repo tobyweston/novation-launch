@@ -24,6 +24,7 @@ steps:
       This port is both the power input and the computer connection. The Circuit Tracks also has a
       built-in battery that lasts up to about 4 hours and takes up to about 4 hours to charge. While it
       charges, the power button on the back lights green.
+    success: the power button on the back glows green while it charges.
   - id: volume-down
     title: Turn the volume down
     kind: self-tick
@@ -31,6 +32,7 @@ steps:
     instructions: |
       Before you connect anything you'll listen through, turn **Master Volume** (the knob at the top
       left) most of the way down. You can turn it up once you know how loud it is.
+    success: Master Volume is turned well down, towards the left.
   - id: audio
     title: Connect your headphones or speakers
     kind: self-tick
@@ -42,6 +44,7 @@ steps:
         interface. If you only connect L/Mono, you get a mono mix of both sides.
 
       The main outputs keep working when headphones are plugged in.
+    success: your headphones or speakers are plugged into the back panel.
   - id: switch-on
     title: Switch on
     kind: self-tick
@@ -51,6 +54,11 @@ steps:
 
       The pads show a start-up pattern for about five seconds, then fill from red to green as the
       device loads, then settle on the main display.
+    success: the pads finish their start-up light show and settle on the main display.
+    troubleshoot:
+      - Nothing happens? Hold the power button for a full second; a quick tap is ignored.
+      - Still dark? The battery may be flat. Leave it on the power adapter for a few minutes and try
+        again.
   - id: first-sound
     title: Hear the first demo
     kind: self-tick
@@ -60,6 +68,12 @@ steps:
       one, and turn **Master Volume** up to a comfortable level.
 
       Press **Play** again to stop. You'll explore the demos properly in a later lesson.
+    success: you hear a beat, and a white light moves across the top two rows of pads.
+    troubleshoot:
+      - Pads moving but no sound? Turn **Master Volume** up, and check your headphones or speakers
+        are plugged into the back and switched on.
+      - Sound very muffled or thin? The **Master Filter** (the big knob top right) may be turned.
+        Set it back to the middle, where it clicks.
   - id: midi
     title: Connect other MIDI gear
     kind: self-tick

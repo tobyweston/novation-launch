@@ -7,7 +7,9 @@ export function EmulatorPage() {
 
   return (
     <section aria-labelledby="emulator-title">
-      <h2 id="emulator-title">Emulator</h2>
+      <h1 id="emulator-title" className="page-title">
+        Emulator
+      </h1>
       <p className="muted">
         A rough software stand-in for the Circuit Tracks, for trying lessons without the real thing.
         It sends the same MIDI the app listens for, with simple sounds. It isn't a copy of the

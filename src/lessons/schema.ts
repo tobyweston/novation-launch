@@ -81,6 +81,17 @@ const stepBase = {
   title: z.string().min(1).optional(),
   instructions: z.string().min(1).describe('What to do, in our own words. Markdown.'),
   optional: z.boolean().default(false).describe('Optional Steps can be skipped.'),
+  success: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      'How the learner can tell the Step worked, finishing "You\'ll know it\'s right when…".',
+    ),
+  troubleshoot: z
+    .array(z.string().min(1))
+    .optional()
+    .describe('Common slips and how to recover, shown under "Not working?". Markdown.'),
   highlight: z.array(ControlName).optional().describe('Controls to highlight on the panel view.'),
   links: z.array(Link).optional(),
   video: Video.optional(),

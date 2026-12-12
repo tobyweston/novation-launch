@@ -26,7 +26,7 @@ export function PanelView({
 
   return (
     <svg
-      className="panel"
+      className={`panel${highlight.length ? ' has-highlight' : ''}`}
       viewBox={`-10 -10 ${map.width + 20} ${map.height + 20}`}
       role="img"
       aria-label={name}

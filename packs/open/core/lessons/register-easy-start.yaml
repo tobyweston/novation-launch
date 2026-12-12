@@ -3,7 +3,8 @@ id: register-easy-start
 title: Register with Easy Start
 kind: skill
 status: draft
-summary: Register your Circuit Tracks with Novation to get the software bundle, sounds and the Components app.
+summary: Register your Circuit Tracks with Novation to get the software bundle, sounds and the
+  Components app.
 estimatedMinutes: 10
 firmwareTarget: latest
 sources:
@@ -28,6 +29,7 @@ steps:
 
       Novation's **Easy Start** tool walks you through it. This lesson gets you there; Easy Start does
       the rest.
+    success: you know what registering gets you.
   - id: connect-computer
     title: Connect to your computer
     kind: self-tick
@@ -35,6 +37,7 @@ steps:
       Unplug the USB cable from the power adapter and plug it into a USB port on your computer instead.
       The Circuit Tracks is powered (and charges) from the computer, and the computer can now talk to
       it. If your computer only has USB-C ports, you'll need an adapter.
+    success: the Circuit Tracks is plugged into your computer and switched on.
   - id: open-drive
     title: Open the Tracks drive
     kind: self-tick
@@ -44,6 +47,10 @@ steps:
 
       Open **Click Here to Get Started** to go to Easy Start. (The **Circuit Tracks - Getting
       Started** file tells you more about it.)
+    success: a drive called Circuit Tracks shows up on your computer.
+    troubleshoot:
+      - No drive? Some USB cables only carry power. Use the one from the box.
+      - Still no drive? Try another USB port, plugged straight into the computer rather than a hub.
   - id: follow-easy-start
     title: Follow Easy Start
     kind: self-tick
@@ -55,6 +62,7 @@ steps:
 
       If the drive doesn't appear, or you'd rather skip Easy Start, you can register directly on
       Novation's website instead.
+    success: Easy Start shows your Circuit Tracks as registered.
     links:
       - label: Register on Novation's website
         url: https://id.focusritegroup.com/register

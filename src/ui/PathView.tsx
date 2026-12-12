@@ -20,43 +20,54 @@ export function PathView({
 }) {
   const next = nextLesson(path, catalog, progress)
   const nextStatus = next && lessonStatus(next, progress)
+  const lessons = path.lessons.flatMap((id) => catalog.lessons[id] ?? [])
+  const done = lessons.filter((l) => lessonStatus(l, progress) === 'complete').length
 
   return (
     <section aria-labelledby={`path-title-${path.id}`} className="path">
-      <h2 id={`path-title-${path.id}`}>{path.title}</h2>
-      <p>{path.summary}</p>
-
-      {next ? (
-        <div className="next-up">
-          <span className="eyebrow">Next up</span>
-          <strong>{next.title}</strong>
-          <a
-            className="button primary"
-            href={lessonHref(next.id)}
-            aria-label={`${nextStatus === 'in-progress' ? 'Continue' : 'Start'}: ${next.title}`}
-          >
-            {nextStatus === 'in-progress' ? 'Continue' : 'Start'}
-          </a>
+      <header className="path-header">
+        <div>
+          <h2 id={`path-title-${path.id}`}>{path.title}</h2>
+          <p className="muted">{path.summary}</p>
         </div>
-      ) : (
-        <p className="next-up">You've finished this Path. 🎉</p>
-      )}
+        <div className="path-meta">
+          <span className="muted">
+            {done} of {lessons.length} done
+          </span>
+          {next ? (
+            <a
+              className="button"
+              href={lessonHref(next.id)}
+              aria-label={`${nextStatus === 'in-progress' ? 'Continue' : 'Start'}: ${next.title}`}
+            >
+              {nextStatus === 'in-progress' ? 'Continue' : 'Start'}
+            </a>
+          ) : (
+            <span className="path-finished">Finished</span>
+          )}
+        </div>
+      </header>
 
       <ol className="lessons">
-        {path.lessons.map((id) => {
-          const lesson = catalog.lessons[id]
-          if (!lesson) return null
+        {lessons.map((lesson) => {
           const status = lessonStatus(lesson, progress)
           return (
-            <li key={id} aria-label={lesson.title} className={`lesson ${status}`}>
-              <a href={lessonHref(id)}>
-                <strong>{lesson.title}</strong>
-              </a>
-              {lesson.estimatedMinutes && (
-                <span className="muted"> · {lesson.estimatedMinutes} min</span>
-              )}
-              <span className={`status ${status}`}>{statusLabel[status]}</span>
-              <p>{lesson.summary}</p>
+            <li
+              key={lesson.id}
+              aria-label={lesson.title}
+              className={`lesson ${status}${lesson.id === next?.id ? ' next' : ''}`}
+            >
+              <span className="lesson-marker" aria-hidden="true" />
+              <div className="lesson-text">
+                <a href={lessonHref(lesson.id)}>{lesson.title}</a>
+                <p>{lesson.summary}</p>
+              </div>
+              <span className="lesson-side">
+                <span className={`status ${status}`}>{statusLabel[status]}</span>
+                {lesson.estimatedMinutes && (
+                  <span className="muted">{lesson.estimatedMinutes} min</span>
+                )}
+              </span>
             </li>
           )
         })}

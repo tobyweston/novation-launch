@@ -37,13 +37,12 @@ export function useDeviceEvents(device: DeviceAdapter, handler: (event: DeviceEv
 }
 
 const statusText = {
-  unsupported:
-    'This browser can’t talk to MIDI devices. Use Chrome or Edge to connect your Circuit Tracks.',
-  idle: 'Not connected.',
+  unsupported: 'Needs Chrome or Edge to connect',
+  idle: 'Not connected',
   connecting: 'Connecting…',
-  disconnected: 'Plug in your Circuit Tracks with its USB cable.',
-  connected: 'Circuit Tracks connected.',
-  denied: 'MIDI access was blocked. Allow it in your browser’s site settings, then try again.',
+  disconnected: 'Plug in your Circuit Tracks with USB',
+  connected: 'Circuit Tracks connected',
+  denied: 'MIDI blocked: allow it in site settings',
 } as const
 
 export function DeviceStatusBar() {
@@ -52,18 +51,19 @@ export function DeviceStatusBar() {
   const switcher = useDeviceChoice()
   const usingEmulator = switcher?.choice === 'emulator'
   const canConnect = !usingEmulator && (status === 'idle' || status === 'denied')
-  const text = status === 'connected' ? `${device.name} connected.` : statusText[status]
+  const text = status === 'connected' ? `${device.name} connected` : statusText[status]
 
   return (
     <div className={`device-status ${status}`}>
-      <span role="status" aria-label="Device">
-        <span className="dot" aria-hidden="true" /> {text}
+      <span role="status" aria-label="Device" className="device-badge">
+        <span className={`dot${status === 'connected' ? ' live' : ''}`} aria-hidden="true" /> {text}
       </span>
       {canConnect && (
-        <button type="button" className="button" onClick={() => void device.connect()}>
+        <button type="button" className="button small" onClick={() => void device.connect()}>
           Connect your Circuit Tracks
         </button>
       )}
+      {usingEmulator && <a href="#/emulator">Emulator controls</a>}
       {switcher && <EmulatorSwitch />}
     </div>
   )

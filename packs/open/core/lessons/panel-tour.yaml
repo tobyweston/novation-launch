@@ -38,6 +38,7 @@ steps:
 
       The Macros change what they do depending on the track and view you're in. The labels printed
       under them describe what they do to the synth sounds.
+    success: you can point to Master Volume, the eight Macros and the Master Filter.
   - id: master-filter
     title: Sweep the Master Filter
     kind: detected
@@ -49,6 +50,10 @@ steps:
       or **right** to cut the lows (a high-pass filter). Give it a turn.
 
       Try it while a demo is playing (press **Play**) to hear it, then set it back to the middle.
+    success: the sound goes muffled as you turn left, thin as you turn right, and normal in the middle.
+    troubleshoot:
+      - Step not ticking off? Make sure you’re turning the big knob on the far right, not a Macro.
+      - No sound change? Press **Play** first so there’s something to hear.
   - id: grid
     title: The 32 pads
     kind: self-tick
@@ -57,6 +62,7 @@ steps:
       The four rows of eight pads are where you play and program. What they show changes with the
       view you've chosen: often the top two rows are the steps of the pattern and the bottom two
       rows are the notes or sounds you can play.
+    success: you can find the top-left pad (pad 1) and the bottom-right pad (pad 32).
   - id: tracks
     title: The eight track buttons
     kind: self-tick
@@ -65,6 +71,7 @@ steps:
       Above the pads are the track buttons: **Synth 1** and **2** (the two built-in synths), **MIDI 1**
       and **2** (for controlling other gear), and **Drum 1** to **4**. Pressing one shows that track on
       the pads. Each track has its own colour, which the pads use too.
+    success: pressing each track button changes the colour of the pads.
   - id: step-buttons
     title: Editing steps
     kind: self-tick
@@ -73,6 +80,7 @@ steps:
       Down the left: **Note**, **Velocity** and **Gate** switch the pads to editing what each step
       plays, how hard, and for how long. **Pattern Settings** sets a pattern's length, speed and
       direction.
+    success: you can find Note, Velocity, Gate and Pattern Settings on the left.
   - id: views
     title: The views down the right
     kind: self-tick
@@ -81,6 +89,7 @@ steps:
       **Patterns** stores and chains patterns, **Mixer** sets each track's level and mute, and **FX**
       adds reverb and delay. On the left, **Preset** picks the current track's sound and **Scales**
       picks the musical scale for the synth pads.
+    success: you can find Patterns, Mixer and FX on the right.
   - id: transport
     title: Play and Record
     kind: self-tick
@@ -88,6 +97,7 @@ steps:
     instructions: |
       **Play** starts and stops the sequencer. **Record** records what you play on the pads (and
       knob movements) into the pattern.
+    success: you can find Play and Record at the bottom right.
   - id: top-row
     title: The row of buttons under the knobs
     kind: self-tick
@@ -97,6 +107,7 @@ steps:
       pages; **Step Page** flips between steps 1–16 and 17–32; **Tempo/Swing** sets the speed and feel;
       **Clear** and **Duplicate** delete and copy; **Save** and **Projects** save and load your work;
       and **Shift** gets to the second functions printed in small text above some buttons.
+    success: you can find Shift and Save in the row under the knobs.
   - id: reference
     title: Keep the panel reference handy
     kind: self-tick

@@ -78,7 +78,9 @@ export function CapturePage() {
 
   return (
     <section aria-labelledby="capture-title" className="capture">
-      <h2 id="capture-title">MIDI capture</h2>
+      <h1 id="capture-title" className="page-title">
+        MIDI capture
+      </h1>
       <p className="muted">
         Record what your Circuit Tracks sends for each action. This tells the app which steps it can
         detect, and keeps the Emulator honest. Press Record, do the action on the device, then press

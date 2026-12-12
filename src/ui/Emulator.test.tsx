@@ -13,7 +13,7 @@ const renderApp = () => render(<App catalog={catalog} devices={devices} />)
 beforeEach(() => {
   devices = { circuit: createFakeDevice(), emulator: createEmulator({ autoClock: false }) }
   localStorage.clear()
-  window.location.hash = ''
+  window.location.hash = '#/learn'
 })
 
 describe('switching to the Emulator', () => {

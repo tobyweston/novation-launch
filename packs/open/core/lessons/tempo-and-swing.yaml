@@ -23,6 +23,7 @@ steps:
     instructions: |
       Start a demo playing, then press **Tempo/Swing**. The pads show the tempo in BPM as big blue
       and white digits. A new Project starts at 120 BPM.
+    success: the pads spell out a number, such as 120.
   - id: change-tempo
     title: Change the tempo
     kind: self-tick
@@ -30,6 +31,7 @@ steps:
     instructions: |
       Turn **Macro 1** to speed up or slow down, anywhere from 40 to 240 BPM. Set it back roughly
       where it was.
+    success: the music speeds up and slows down as you turn Macro 1.
   - id: swing
     title: Add swing
     kind: self-tick
@@ -38,6 +40,12 @@ steps:
       Turn **Macro 2** for swing. At 50 every step is evenly spaced; moving it shifts the
       in-between (even-numbered) steps later or earlier, giving the groove more shuffle. The range
       is 20 to 80. Listen to how the feel changes, then set it back to 50.
+    success: the beat starts to shuffle as you move Macro 2 away from 50.
+    troubleshoot:
+      - Can’t hear it? Swing moves the in-between steps, so it’s clearest on busy hi-hats. Try a
+        demo with more going on.
+      - 'Pads show the tempo again? You’re still in Tempo View: that’s fine, swing is on the same
+        page.'
   - id: click
     title: Turn on the click
     kind: self-tick
@@ -46,6 +54,9 @@ steps:
       Hold **Shift** and press **Clear** to turn the click (metronome) on. You'll hear a tick on
       every beat while it plays. **Macro 5**, in Tempo View, sets how loud it is. Do the same again to
       turn it off.
+    success: you hear a tick on every beat while the demo plays.
+    troubleshoot:
+      - No tick? Make sure the demo is playing, and turn up **Macro 5** in Tempo View.
   - id: tap-tempo
     title: Tap the tempo
     kind: self-tick
@@ -59,3 +70,4 @@ steps:
     kind: self-tick
     highlight: [play]
     instructions: Press **Play** to stop.
+    success: the music stops.
