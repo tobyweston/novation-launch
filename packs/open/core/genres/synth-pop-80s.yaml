@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../../schemas/genre.schema.json
+id: synth-pop-80s
+title: 80s synth-pop
+summary: Pop songs built from synthesizers, drum machines and sequencers, from the late 1970s into the 1980s.
+history: |
+  Synth-pop grew out of the new wave and post-punk scenes of the late 1970s in the **UK** and
+  **Japan**, inspired by Kraftwerk. Yellow Magic Orchestra brought the TR-808 into pop, and Gary
+  Numan's "Cars" topped the UK chart in 1979. Bands no longer needed a guitarist and a drummer: one
+  person with synths and a drum machine could play everything, so many acts were duos.
+
+  As polyphonic synths such as the Prophet-5, Roland Jupiter and Yamaha DX7 got cheaper, and after
+  MIDI arrived in 1982, the sound went mainstream. In 1981 the Human League's "Don't You Want Me"
+  and Soft Cell's "Tainted Love" were the UK's best-selling singles. Its signatures: sequenced,
+  bouncing basslines (played by sequencers and arpeggiators, not by hand), lush synth chords, catchy
+  lead lines and crisp drum machines such as the LinnDrum.
+tempo: { min: 100, max: 130 }
+swing: Usually none. The machine-tight feel is part of the sound.
+gear:
+  - Polyphonic synths (Prophet-5, Roland Jupiter, Yamaha DX7)
+  - Drum machines (LinnDrum, Roland TR-808)
+  - Sequencers and arpeggiators
+signaturePatterns:
+  - name: Octave bass
+    description: A bassline bouncing between a note and the same note an octave higher, on every eighth note.
+  - name: Sustained chords
+    description: Big synth chords held under the beat, changing every bar or half bar.
+  - name: Simple backbeat
+    description: A drum machine kick on beats one and three and a snare or clap on two and four.
+  - name: Minor-key melancholy
+    description: Many synth-pop songs sit in a minor key, giving that bittersweet, danceable mood.
+referenceTracks:
+  - { artist: Gary Numan, title: Cars, year: 1979 }
+  - { artist: The Human League, title: "Don't You Want Me", year: 1981 }
+  - { artist: Soft Cell, title: Tainted Love, year: 1981 }

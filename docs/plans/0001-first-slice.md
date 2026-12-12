@@ -52,6 +52,8 @@ fixtures/
 
 - ✍️ **"Build a drum and bass two-step"** and the Drum and bass Genre Card and Path. Teaches ghost notes (quiet snares on their own track), Probability View and Micro Step View. _(Drafted from the user guide, a STRANJAH tutorial and Wikipedia. Check on the Device.)_
 
+- ✍️ **"Build an 80s synth-pop groove"** and the 80s synth-pop Genre Card and Path: the first synth lesson. Teaches Patches, Scales View (A natural minor), step entry, an octave bassline, chords and Gate View. _(Drafted from the user guide, a SynthMania video and Wikipedia. Check on the Device.)_
+
 ## Open questions
 
 - Can the app read the Device's firmware version over MIDI, to check step 4 automatically?
