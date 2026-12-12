@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { createEmulator } from '../emulator/emulator.ts'
 import { STORAGE_KEY } from '../progress/storage.ts'
@@ -44,12 +44,15 @@ describe('Landing page', () => {
     expect(screen.getByText('First lesson, step 2 of 2')).toBeInTheDocument()
   })
 
-  it('lets you pause the hero animation', async () => {
+  it('lets you pause the hero video', async () => {
+    // jsdom has no media playback.
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue()
     const user = userEvent.setup()
     renderApp()
-    const pause = screen.getByRole('button', { name: 'Pause animation' })
+    const pause = screen.getByRole('button', { name: 'Pause video' })
     await user.click(pause)
-    expect(screen.getByRole('button', { name: 'Play animation' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Play video' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )

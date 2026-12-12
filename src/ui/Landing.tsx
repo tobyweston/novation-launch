@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Catalog } from '../lessons/load.ts'
 import type { Progress } from '../progress/progress.ts'
+import { heroVideo, type HeroVideo } from './heroMedia.ts'
 import { hasStarted, orderedPaths, resumePoint } from './learning.ts'
 import { lessonHref } from './useHashRoute.ts'
 
@@ -20,8 +21,24 @@ const LIT: Record<number, 'kick' | 'hat' | 'synth' | 'bass'> = {
 /** Track colours for the genre Paths, matching the hero's pad colours. */
 const PATH_TONES = ['kick', 'hat', 'synth', 'bass'] as const
 
-export function Landing({ catalog, progress }: { catalog: Catalog; progress: Progress }) {
-  const [paused, setPaused] = useState(false)
+const prefersReducedMotion = () =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export function Landing({
+  catalog,
+  progress,
+  video = heroVideo,
+}: {
+  catalog: Catalog
+  progress: Progress
+  /** The hero video; without one (or if it fails to load) the animated pad grid shows. */
+  video?: HeroVideo
+}) {
+  // Under reduced motion the hero starts paused: the poster or a still pad grid.
+  const [paused, setPaused] = useState(prefersReducedMotion)
+  const [videoFailed, setVideoFailed] = useState(false)
+  const showVideo = video && !videoFailed
   const returning = hasStarted(progress)
   const resume = resumePoint(catalog, progress)
   const paths = orderedPaths(catalog)
@@ -44,17 +61,21 @@ export function Landing({ catalog, progress }: { catalog: Catalog; progress: Pro
           </div>
         </nav>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-panel">
-            {Array.from({ length: 32 }, (_, i) => (
-              <span
-                key={i}
-                className={`hero-pad ${LIT[i] ?? ''}`}
-                style={{ animationDelay: `${(i % 8) * 0.25}s` }}
-              />
-            ))}
+        {showVideo ? (
+          <HeroVideoPlayer video={video} paused={paused} onError={() => setVideoFailed(true)} />
+        ) : (
+          <div className="hero-art" aria-hidden="true">
+            <div className="hero-panel">
+              {Array.from({ length: 32 }, (_, i) => (
+                <span
+                  key={i}
+                  className={`hero-pad ${LIT[i] ?? ''}`}
+                  style={{ animationDelay: `${(i % 8) * 0.25}s` }}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="hero-copy" id="landing-main">
           <p className="wordmark-maker" translate="no">
@@ -97,7 +118,7 @@ export function Landing({ catalog, progress }: { catalog: Catalog; progress: Pro
           type="button"
           className="media-toggle"
           aria-pressed={paused}
-          aria-label={paused ? 'Play animation' : 'Pause animation'}
+          aria-label={`${paused ? 'Play' : 'Pause'} ${showVideo ? 'video' : 'animation'}`}
           onClick={() => setPaused(!paused)}
         >
           {paused ? (
@@ -207,5 +228,48 @@ export function Landing({ catalog, progress }: { catalog: Catalog; progress: Pro
         <span>Open source. Lessons under CC BY-SA.</span>
       </footer>
     </div>
+  )
+}
+
+/** A muted, looping background video that follows the pause control and reports load failure. */
+function HeroVideoPlayer({
+  video,
+  paused,
+  onError,
+}: {
+  video: HeroVideo
+  paused: boolean
+  onError: () => void
+}) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (paused) el.pause()
+    else void el.play()?.catch(() => {})
+  }, [paused])
+
+  return (
+    <video
+      ref={ref}
+      className="hero-video"
+      poster={video.poster}
+      muted
+      loop
+      playsInline
+      autoPlay={!paused}
+      preload="metadata"
+      aria-hidden="true"
+      tabIndex={-1}
+    >
+      {video.sources.map((source, i) => (
+        <source
+          key={source.src}
+          src={source.src}
+          type={source.type}
+          onError={i === video.sources.length - 1 ? onError : undefined}
+        />
+      ))}
+    </video>
   )
 }
