@@ -78,6 +78,21 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           />
         )}
       </div>
+
+      {lesson.sources && (
+        <section className="sources" aria-labelledby="sources-title">
+          <h3 id="sources-title">Based on</h3>
+          <ul>
+            {lesson.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   )
 }

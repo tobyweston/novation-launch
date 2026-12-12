@@ -140,6 +140,16 @@ describe('Lesson player', () => {
     expect(screen.getByText('Step 1 of 2')).toBeInTheDocument()
   })
 
+  it('lists the sources a lesson was based on', () => {
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    const sources = screen.getByRole('region', { name: 'Based on' })
+    expect(within(sources).getByRole('link', { name: /Example tutorial/ })).toHaveAttribute(
+      'href',
+      'https://example.com/video',
+    )
+  })
+
   it('says so when a lesson does not exist', () => {
     window.location.hash = '#/lesson/missing'
     renderApp()

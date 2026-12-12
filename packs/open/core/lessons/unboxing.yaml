@@ -6,6 +6,11 @@ status: draft
 summary: Check what's in the box, and what you need that isn't.
 estimatedMinutes: 5
 firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: First Day with the Novation Circuit Tracks (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=TeScxayYroE
 soundPack: { id: factory }
 skills:
   teaches: [unboxing]

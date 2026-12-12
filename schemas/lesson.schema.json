@@ -38,6 +38,25 @@
       "minLength": 1,
       "description": "Device firmware the Lesson was checked against, or \"latest\"."
     },
+    "sources": {
+      "description": "Where the content came from: guides and videos it was based on, credited to the learner.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": ["label", "url"],
+        "additionalProperties": false
+      }
+    },
     "soundPack": {
       "type": "object",
       "properties": {

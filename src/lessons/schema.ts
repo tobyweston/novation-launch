@@ -141,6 +141,12 @@ export const Lesson = z
       .string()
       .min(1)
       .describe('Device firmware the Lesson was checked against, or "latest".'),
+    sources: z
+      .array(Link)
+      .optional()
+      .describe(
+        'Where the content came from: guides and videos it was based on, credited to the learner.',
+      ),
     soundPack: SoundPack,
     skills: z
       .strictObject({

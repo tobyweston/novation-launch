@@ -6,6 +6,13 @@ status: draft
 summary: Update to the latest firmware, see what Components can do, and back up the factory Projects.
 estimatedMinutes: 15
 firmwareTarget: latest
+sources:
+  - label: Updating Circuit Tracks firmware (Novation support)
+    url: https://support.novationmusic.com/hc/en-gb/articles/360019538120-Updating-Circuit-Tracks-Firmware
+  - label: Circuit Tracks Components guide (Novation support)
+    url: https://support.novationmusic.com/hc/en-gb/articles/360020976619-Circuit-Tracks-Components-guide
+  - label: Novation Components Tutorial (Gabe Miller Music)
+    url: https://www.youtube.com/watch?v=apv2eJtdsos
 soundPack: { id: factory }
 skills:
   teaches: [firmware-update, components]
@@ -28,7 +35,8 @@ steps:
       **Edge** or **Opera** (Safari and Firefox won't work). If the browser asks to let the site use
       your MIDI devices, allow it: that's how Components talks to the Circuit Tracks.
 
-      You should see your Circuit Tracks listed as connected. If the web version gives you trouble,
+      You should see your Circuit Tracks shown as connected, and whether you're signed in. If the web
+      version gives you trouble,
       registered owners can download a standalone Components app instead, and on Windows Novation
       recommends installing their driver.
     links:
@@ -69,12 +77,18 @@ steps:
     title: See what Components does
     kind: self-tick
     instructions: |
-      Have a look around. As well as firmware updates, Components lets you:
+      Have a look around. You won't need most of this yet, but it's good to know it's there:
 
-      - create and edit **synth Patches**
-      - load your own **samples** onto the drum tracks
-      - back up **Projects**, and load new **Packs** and content
-      - edit the templates for the **MIDI tracks**
+      - **Packs**: a whole set of Projects, samples and Patches, loaded in one go. Holding more than
+        one Pack needs a microSD card, formatted the way Novation describes.
+      - **Samples**: drag audio files onto the drum sample slots. They're converted to mono, and a
+        storage meter shows how much space the whole set uses.
+      - **Patches**: synth sounds, as `.syx` files. These also work on the original Circuit.
+      - **MIDI templates**: decide which messages the macro knobs send when you control other synths
+        from the MIDI tracks. There are ready-made ones for popular synths.
+      - **Patch editor**: design synth sounds in detail, including what each macro knob does.
+
+      When you change anything in Components, save as you go.
   - id: backup
     title: Back up the factory Projects
     kind: self-tick

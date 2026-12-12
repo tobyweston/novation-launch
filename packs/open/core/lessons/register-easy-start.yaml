@@ -6,6 +6,13 @@ status: draft
 summary: Register your Circuit Tracks with Novation to get the software bundle, sounds and the Components app.
 estimatedMinutes: 10
 firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
+  - label: Updating Circuit Tracks firmware (Novation support)
+    url: https://support.novationmusic.com/hc/en-gb/articles/360019538120-Updating-Circuit-Tracks-Firmware
+  - label: Getting Started with Circuit Tracks (NovationHelp)
+    url: https://www.youtube.com/watch?v=O5N_DEY9hv8
 soundPack: { id: factory }
 skills:
   teaches: [registering]
@@ -42,7 +49,9 @@ steps:
     kind: self-tick
     instructions: |
       In Easy Start, sign in to your Novation account (or create one) and register your Circuit
-      Tracks. Come back here when it's done.
+      Tracks. Easy Start also has short videos from Novation, including a quick first beat. Watch
+      them if you like: the later lessons here cover the same ground step by step. Come back here when
+      you're registered.
 
       If the drive doesn't appear, or you'd rather skip Easy Start, you can register directly on
       Novation's website instead.

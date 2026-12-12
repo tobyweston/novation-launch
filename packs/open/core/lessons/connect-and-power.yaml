@@ -6,6 +6,9 @@ status: draft
 summary: Charge it, connect your headphones or speakers, switch on and hear the first demo.
 estimatedMinutes: 10
 firmwareTarget: latest
+sources:
+  - label: Circuit Tracks user guide (Novation)
+    url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
 soundPack: { id: factory }
 skills:
   teaches: [connecting]

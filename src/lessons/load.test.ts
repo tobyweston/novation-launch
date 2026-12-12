@@ -97,6 +97,21 @@ describe('loadPacks', () => {
     expect(catalog.genres['house-909']?.tempo).toEqual({ min: 120, max: 128 })
   })
 
+  it('accepts the sources a lesson was based on', () => {
+    const withSources = {
+      ...lesson(),
+      text: lesson().text.replace(
+        'firmwareTarget: latest',
+        "firmwareTarget: latest\nsources:\n  - { label: User guide, url: 'https://example.com/guide' }",
+      ),
+    }
+    const { catalog, errors } = loadPacks([pack(), path(), withSources, genre])
+    expect(errors).toEqual([])
+    expect(catalog.lessons.unboxing?.sources).toEqual([
+      { label: 'User guide', url: 'https://example.com/guide' },
+    ])
+  })
+
   it('records which pack each item came from', () => {
     const { catalog } = loadPacks(valid())
     expect(catalog.lessons.unboxing?.packId).toBe('core')

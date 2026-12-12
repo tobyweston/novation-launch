@@ -22,6 +22,7 @@ kind: skill
 summary: The first one.
 estimatedMinutes: 5
 firmwareTarget: latest
+sources: [{ label: Example tutorial, url: 'https://example.com/video' }]
 soundPack: { id: factory }
 steps:
   - { id: a, kind: self-tick, title: Step A, instructions: Do **A**., highlight: [shift] }
