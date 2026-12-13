@@ -1313,6 +1313,11 @@ p {
   cursor: pointer;
 }
 
+.kit-pages button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .kit-pages button[aria-pressed='true'] {
   background: var(--text);
   color: var(--black);

@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-13T12:39:46.200Z",
+  "device": "Circuit Tracks MIDI",
+  "firmware": "01 01 23 06",
+  "results": {
+    "firmware": {
+      "ok": true,
+      "detail": "Version bytes 01 01 23 06",
+      "at": "2026-12-13T12:31:12.589Z"
+    },
+    "patch-names": {
+      "ok": true,
+      "detail": "Synth 1 “Random Decay”, Synth 2 “Saw Pad”",
+      "at": "2026-12-13T12:31:12.594Z"
+    },
+    "pack": {
+      "ok": true,
+      "detail": "PACK0: 64 samples named, factory sounds",
+      "at": "2026-12-13T12:31:12.781Z"
+    },
+    "master-filter": {
+      "ok": true,
+      "detail": "349 CC 74 messages on channel 16",
+      "heard": [
+        "bf 4a 45",
+        "bf 4a 46",
+        "bf 4a 47",
+        "bf 4a 48",
+        "bf 4a 49",
+        "bf 4a 4a",
+        "bf 4a 4b",
+        "bf 4a 4c",
+        "bf 4a 4d",
+        "bf 4a 4e",
+        "bf 4a 4f",
+        "bf 4a 50",
+        "bf 4a 51",
+        "bf 4a 52",
+        "bf 4a 53",
+        "bf 4a 54",
+        "bf 4a 55",
+        "bf 4a 56",
+        "bf 4a 57",
+        "bf 4a 58",
+        "bf 4a 59",
+        "bf 4a 5a",
+        "bf 4a 5b",
+        "bf 4a 5c",
+        "bf 4a 5d",
+        "bf 4a 5e",
+        "bf 4a 5f",
+        "bf 4a 60",
+        "bf 4a 61",
+        "bf 4a 62",
+        "bf 4a 63",
+        "bf 4a 64",
+        "bf 4a 65",
+        "bf 4a 66",
+        "bf 4a 67",
+        "bf 4a 68",
+        "bf 4a 69",
+        "bf 4a 6a",
+        "bf 4a 6b",
+        "bf 4a 6c",
+        "bf 4a 6d",
+        "bf 4a 6e",
+        "bf 4a 6f",
+        "bf 4a 70",
+        "bf 4a 71",
+        "bf 4a 73",
+        "bf 4a 74",
+        "bf 4a 75",
+        "bf 4a 76",
+        "bf 4a 77",
+        "bf 4a 78",
+        "bf 4a 79",
+        "bf 4a 7a",
+        "bf 4a 7b",
+        "bf 4a 7c",
+        "bf 4a 7d",
+        "bf 4a 7e",
+        "bf 4a 7f",
+        "bf 4a 72",
+        "bf 4a 44"
+      ],
+      "at": "2026-12-13T12:31:30.488Z"
+    },
+    "drum-pads": {
+      "ok": true,
+      "detail": "Drum notes heard: 60, 62, 64, 65. Sample choice was not sent",
+      "heard": [
+        "99 3e 60",
+        "f0 00 20 29 01 64 04 03 04 00 f7",
+        "99 3c 19",
+        "99 3c 60",
+        "f0 00 20 29 01 64 04 03 06 00 f7",
+        "99 40 22",
+        "99 40 40",
+        "f0 00 20 29 01 64 04 03 07 00 f7",
+        "99 41 48",
+        "99 41 20",
+        "99 41 57",
+        "99 41 5c"
+      ],
+      "at": "2026-12-13T12:32:35.355Z"
+    },
+    "track-buttons": {
+      "ok": true,
+      "detail": "Track numbers heard: 0, 1, 2, 3, 4, 5, 6, 7",
+      "heard": [
+        "f0 00 20 29 01 64 04 03 00 00 f7",
+        "f0 00 20 29 01 64 04 03 01 00 f7",
+        "f0 00 20 29 01 64 04 03 02 00 f7",
+        "f0 00 20 29 01 64 04 03 03 00 f7",
+        "f0 00 20 29 01 64 04 03 04 00 f7",
+        "f0 00 20 29 01 64 04 03 05 00 f7",
+        "f0 00 20 29 01 64 04 03 06 00 f7",
+        "f0 00 20 29 01 64 04 03 07 00 f7"
+      ],
+      "at": "2026-12-13T12:33:07.504Z"
+    },
+    "play-drums": {
+      "ok": true,
+      "detail": "Yes",
+      "at": "2026-12-13T12:33:29.275Z"
+    },
+    "sample-select-sound": {
+      "ok": false,
+      "detail": "No",
+      "at": "2026-12-13T12:39:28.900Z"
+    },
+    "sample-select-lights": {
+      "ok": true,
+      "detail": "Yes",
+      "at": "2026-12-13T12:35:23.940Z"
+    },
+    "arrows-change-page": {
+      "ok": true,
+      "detail": "Yes (reported after the report was downloaded)"
+    }
+  }
+}

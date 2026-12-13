@@ -429,7 +429,7 @@ function StepCard({
                 <Tip
                   text={
                     connected
-                      ? 'The app sends this step’s settings to your Circuit Tracks over USB, then ticks the step off. Check by ear that they took.'
+                      ? 'The app sends this step’s settings to your Circuit Tracks over USB, then ticks the step off. You’ll hear them when you press Play or tap the lit pad.'
                       : 'The app can do this step for you. Connect your Circuit Tracks first.'
                   }
                 >

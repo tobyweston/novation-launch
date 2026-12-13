@@ -47,10 +47,13 @@ export const demos: Record<string, Frame[]> = {
     caption: `Hear Drum ${drum}’s sound`,
     light: [`drum-${drum}`],
   })),
-  'sample-select-sound': ['a kick', 'a snare', 'a hi-hat'].map((sound, i) => ({
-    caption: `You should hear ${sound}`,
-    light: ['drum-1', `pad-${KIT_PADS[i]}`],
-  })),
+  'sample-select-loop': [
+    { caption: 'Put steps on Drum 1', press: ['drum-1', 'pad-1', 'pad-5', 'pad-9', 'pad-13'] },
+    ...['a kick', 'a snare', 'a hi-hat'].map((sound, i) => ({
+      caption: `The loop plays ${sound}`,
+      light: ['drum-1', `pad-${KIT_PADS[i]}`],
+    })),
+  ],
   'sample-select-lights': KIT_PADS.map((pad, i) => ({
     caption: `Press Drum ${i + 1}: pad ${pad} should be lit`,
     press: [`drum-${i + 1}`],

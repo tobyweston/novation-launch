@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createListeners, type DeviceAdapter, type DeviceMessage } from '../device/adapter.ts'
 import { encodeMidi, parseMidi, type MidiMessage } from '../device/midi.ts'
 import { bundledCatalog } from '../lessons/bundled.ts'
+import report from '../test/fixtures/device-check-report.json'
 import replies from '../test/fixtures/device-replies.hex?raw'
 import { baseline } from './baseline.ts'
 import { checks, readFirmware, type Check } from './checks.ts'
@@ -125,6 +126,27 @@ describe('coverage of what the Lessons depend on', () => {
         listening.some((c) => c.judge([heard]).ok),
         JSON.stringify(step.expect),
       ).toBe(true)
+    }
+  })
+})
+
+describe('a full run on a real Device', () => {
+  const results: Record<string, { ok: boolean; heard?: string[] }> = report.results
+
+  it('matches the baseline', () => {
+    expect(report.firmware).toBe(baseline.firmware)
+    // Checks added or rebuilt since the run have no answer in it.
+    for (const c of checks.filter((c) => c.id in results))
+      expect(results[c.id]!.ok, c.id).toBe(baseline.results[c.id]?.ok)
+  })
+
+  it('is judged the same from the messages it heard', () => {
+    for (const c of checks) {
+      if (c.kind !== 'listen') continue
+      const bytes = results[c.id]!.heard!.flatMap((line) =>
+        line.split(' ').map((b) => parseInt(b, 16)),
+      )
+      expect(c.judge(parseMidi(bytes)).ok, c.id).toBe(true)
     }
   })
 })

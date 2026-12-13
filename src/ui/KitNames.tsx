@@ -42,13 +42,31 @@ export function KitNames({
       <figcaption>
         <span className="kit-pages" role="group" aria-label="Sample page">
           Page
+          <button
+            type="button"
+            aria-label="Previous page"
+            title="Like the ▲ button on the Circuit Tracks"
+            disabled={page === 0}
+            onClick={() => setPage(page - 1)}
+          >
+            ▲
+          </button>
           {pages.map((n) => (
             <button key={n} type="button" aria-pressed={n === page} onClick={() => setPage(n)}>
               {n + 1}
             </button>
           ))}
+          <button
+            type="button"
+            aria-label="Next page"
+            title="Like the ▼ button on the Circuit Tracks"
+            disabled={page === pages.length - 1}
+            onClick={() => setPage(page + 1)}
+          >
+            ▼
+          </button>
         </span>
-        Pads 17–32, as on the device.
+        Pads 17–32. The Circuit Tracks doesn’t say which page it’s on, so change it here too.
         {example.length > 0 && ' Marked: what the example uses.'}
       </figcaption>
     </figure>

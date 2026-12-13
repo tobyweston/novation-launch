@@ -20,6 +20,16 @@ describe('KitNames', () => {
     expect(pads[1]).not.toHaveTextContent('Drum')
   })
 
+  it('steps through pages like the Device’s arrows', async () => {
+    const user = userEvent.setup()
+    render(<KitNames pack={pack} example={[]} />)
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(screen.getByTitle('TechnoKickA3')).toHaveTextContent('17')
+    await user.click(screen.getByRole('button', { name: 'Previous page' }))
+    expect(screen.getByTitle('HouseKickA3')).toHaveTextContent('17')
+  })
+
   it('pages through all 64 samples', async () => {
     render(<KitNames pack={pack} example={[]} />)
     await userEvent.setup().click(screen.getByRole('button', { name: '2' }))

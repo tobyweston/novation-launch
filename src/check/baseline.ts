@@ -11,9 +11,12 @@ export const baseline: {
     firmware: { ok: true, date: '2026-12-13' },
     'patch-names': { ok: true, date: '2026-12-13' },
     pack: { ok: true, date: '2026-12-13' },
-    // Seen before the version bytes were being recorded.
-    'play-drums': { ok: true, date: '2026-12-12' },
-    'sample-select-sound': { ok: false, date: '2026-12-12' },
+    'master-filter': { ok: true, date: '2026-12-13' },
+    'drum-pads': { ok: true, date: '2026-12-13' },
+    'track-buttons': { ok: true, date: '2026-12-13' },
+    'play-drums': { ok: true, date: '2026-12-13' },
+    'sample-select-loop': { ok: true, date: '2026-12-13' },
+    'sample-select-lights': { ok: true, date: '2026-12-13' },
     'arrows-change-page': { ok: true, date: '2026-12-13' },
   },
 }

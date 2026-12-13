@@ -28,8 +28,8 @@ describe('the Device check page', () => {
 
   it('points out an answer that differs from last time', async () => {
     open()
-    const kit = row(/does the sound change/)
-    await userEvent.setup().click(kit.getByRole('button', { name: 'Yes' }))
-    expect(kit.getByText(/Changed: on/)).toHaveTextContent('the answer was no')
+    const kit = row(/does a playing loop change/)
+    await userEvent.setup().click(kit.getByRole('button', { name: 'No' }))
+    expect(kit.getByText(/Changed: on/)).toHaveTextContent('the answer was yes')
   })
 })

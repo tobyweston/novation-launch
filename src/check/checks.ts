@@ -216,18 +216,18 @@ export const checks: Check[] = [
     },
   },
   {
-    id: 'sample-select-sound',
-    title: 'When the app chooses a sample, does the sound change?',
+    // Judged by the sequencer: a note sent by the app while it is stopped can keep the old sound.
+    id: 'sample-select-loop',
+    title: 'When the app chooses a sample, does a playing loop change?',
     affects: ['“Set it up for me” on “Choose your sounds” (909, 808, drum and bass)'],
     kind: 'ask',
-    instructions: 'Use the factory sounds with the sequencer stopped. Press Send.',
-    question: 'Did you hear a kick, then a snare, then a hi-hat?',
-    async play(device, options = {}) {
-      const { wait = sleep } = options
+    instructions:
+      'Use the factory sounds. Put a few steps on Drum 1, press Play, then press Send and listen for four seconds each.',
+    question: 'Did the loop play a kick, then a snare, then a hi-hat?',
+    async play(device, { wait = sleep } = {}) {
       for (const sample of [0, 2, 4]) {
         device.send([setSample(0, sample)])
-        await wait(1000)
-        await play(device, DRUM_NOTES[0]!, options)
+        await wait(4000)
       }
     },
   },
