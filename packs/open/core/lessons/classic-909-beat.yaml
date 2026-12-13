@@ -38,6 +38,7 @@ steps:
       - the **even steps** (2, 4, 6…) are the sixteenth notes in between
   - id: sounds
     title: Choose your sounds
+    suggestPacks: true
     kind: applied
     highlight: [drum-1, drum-2, drum-3, drum-4]
     apply:

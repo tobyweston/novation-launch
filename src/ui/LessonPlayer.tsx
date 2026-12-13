@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import { matchesExpectation } from '../device/match.ts'
 import type { Catalog } from '../lessons/load.ts'
+import { recommendedPacks, type RecommendedPack } from '../lessons/recommendedPacks.ts'
 import type { Lesson, Step } from '../lessons/schema.ts'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
 import { rearControls } from '../panel/circuitTracksRear.ts'
@@ -18,6 +19,7 @@ import {
 import { useDevice, useDeviceChoice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { HearTarget } from './HearTarget.tsx'
 import { KitNames } from './KitNames.tsx'
+import { RecommendedPacks } from './RecommendedPacks.tsx'
 import { isFactoryPack, type PackInfo } from '../device/pack.ts'
 import { usePack } from './usePack.ts'
 import { pathOf } from './learning.ts'
@@ -88,6 +90,13 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   // Only lessons that make music care which sounds are loaded.
   const { pack, readAgain } = usePack(device, lesson.target !== undefined)
 
+  // Offer sounds where a Step asks for them, and on a track build's introduction if that has no
+  // picture of its own.
+  const bareIntro =
+    lesson.kind === 'track-build' && view === 0 && !step?.highlight && !step?.screenshots
+  const suggested =
+    bareIntro || step?.suggestPacks ? recommendedPacks[lesson.genre ?? ''] : undefined
+
   const goTo = (index: number) => {
     setHeard(undefined)
     setMoved(true)
@@ -147,6 +156,12 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           key={step.id}
           step={step}
           pack={pack}
+          suggested={suggested}
+          backupHref={
+            catalog.lessons['components-and-firmware']
+              ? lessonHref('components-and-firmware')
+              : undefined
+          }
           example={drumSounds(lesson, step)}
           index={view}
           total={total}
@@ -255,6 +270,8 @@ function StepCard({
   step,
   pack,
   example,
+  suggested,
+  backupHref,
   index,
   total,
   outcome,
@@ -269,6 +286,9 @@ function StepCard({
   pack?: PackInfo
   /** Set on Steps that work on Drum tracks: the samples the finished part uses. */
   example?: { track: number; sample: number }[]
+  /** Sound Packs to offer on this Step. */
+  suggested?: RecommendedPack[]
+  backupHref?: string
   index: number
   total: number
   /** Set when the learner has already finished this Step. */
@@ -306,8 +326,10 @@ function StepCard({
 
   const kit = pack && example && <KitNames pack={pack} example={example} />
 
+  const panel = step.highlight || step.screenshots
+
   return (
-    <div className={`step-layout${step.highlight || step.screenshots ? ' with-panel' : ''}`}>
+    <div className={`step-layout${panel ? ' with-panel' : ''}`}>
       <section className="step-card" aria-labelledby="step-title">
         {heard && (
           <p role="status" className="heard">
@@ -360,6 +382,8 @@ function StepCard({
               Watch video
             </button>
           ))}
+
+        {suggested && <RecommendedPacks packs={suggested} backupHref={backupHref} />}
 
         {outcome && (
           <p className="step-finished">
@@ -435,7 +459,7 @@ function StepCard({
         )}
       </section>
 
-      {(step.highlight || step.screenshots) && (
+      {panel && (
         <div className={`step-panel${kit ? ' with-kit' : ''}`}>
           {step.highlight && (
             <figure>

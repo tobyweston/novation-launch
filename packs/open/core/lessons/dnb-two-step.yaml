@@ -27,6 +27,7 @@ steps:
       Press **Projects** and choose an empty (dim blue) slot.
   - id: sounds
     title: Choose your sounds
+    suggestPacks: true
     kind: applied
     highlight: [drum-1, drum-2, drum-3, drum-4]
     apply:

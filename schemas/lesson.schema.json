@@ -176,6 +176,10 @@
                   "additionalProperties": false
                 }
               },
+              "suggestPacks": {
+                "description": "Show \"Getting the sound\": Sound Packs that suit the Lesson's genre.",
+                "type": "boolean"
+              },
               "links": {
                 "type": "array",
                 "items": {
@@ -292,6 +296,10 @@
                   "required": ["src", "alt"],
                   "additionalProperties": false
                 }
+              },
+              "suggestPacks": {
+                "description": "Show \"Getting the sound\": Sound Packs that suit the Lesson's genre.",
+                "type": "boolean"
               },
               "links": {
                 "type": "array",
@@ -490,6 +498,10 @@
                   "required": ["src", "alt"],
                   "additionalProperties": false
                 }
+              },
+              "suggestPacks": {
+                "description": "Show \"Getting the sound\": Sound Packs that suit the Lesson's genre.",
+                "type": "boolean"
               },
               "links": {
                 "type": "array",

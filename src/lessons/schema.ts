@@ -106,6 +106,10 @@ const stepBase = {
     .array(Screenshot)
     .optional()
     .describe('Pictures of what the learner should see, shown beside the instructions.'),
+  suggestPacks: z
+    .boolean()
+    .optional()
+    .describe('Show "Getting the sound": Sound Packs that suit the Lesson\'s genre.'),
   links: z.array(Link).optional(),
   video: Video.optional(),
 }

@@ -59,6 +59,7 @@ steps:
       Play a few pads to hear Synth 1. The **up** and **down** buttons shift the keyboard by octaves.
   - id: bass-patch
     title: Choose a bass sound
+    suggestPacks: true
     kind: self-tick
     highlight: [synth-1, preset]
     instructions: |

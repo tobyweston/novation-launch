@@ -1344,6 +1344,105 @@ p {
   color: var(--text-2);
 }
 
+.packs-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+}
+
+.packs {
+  box-sizing: border-box;
+  width: min(36rem, calc(100% - 2rem));
+  max-height: min(46rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.packs::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+.packs-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.packs header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.packs h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.packs h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.packs p {
+  margin: 0.5rem 0 0;
+}
+
+.packs ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packs ul > li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.packs details {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.packs summary {
+  cursor: pointer;
+}
+
+.packs ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-2);
+}
+
+.packs-intro,
+.packs-by,
+.packs-switch {
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.packs-warning {
+  color: var(--warn);
+}
+
+.packs-paid {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: 0.6rem;
+  border: 1.5px solid var(--amber);
+  border-radius: 50%;
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
 .step-card.complete {
   max-width: 40rem;
   padding: 2rem 0;
