@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act } from 'react'
 import { createEmulator } from '../emulator/emulator.ts'
 import { STORAGE_KEY } from '../progress/storage.ts'
@@ -199,6 +199,49 @@ describe('Lesson player', () => {
       'href',
       '#/lesson/second',
     )
+  })
+
+  describe('when the step’s button is off screen', () => {
+    beforeEach(() => {
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          report: (entries: { intersectionRatio: number }[]) => void
+          constructor(report: (entries: { intersectionRatio: number }[]) => void) {
+            this.report = report
+          }
+          observe() {
+            this.report([{ intersectionRatio: 0 }])
+          }
+          disconnect() {}
+        },
+      )
+    })
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('puts a copy of it in the step bar, which finishes the step', async () => {
+      const user = userEvent.setup()
+      window.location.hash = '#/lesson/first'
+      renderApp()
+      const bar = screen.getByRole('navigation', { name: 'Steps' })
+
+      await user.click(within(bar).getByRole('button', { name: 'Done' }))
+
+      expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
+    })
+
+    it('adds nothing to the bar for a step already finished', async () => {
+      const user = userEvent.setup()
+      saveProgress({ first: { a: 'done' } })
+      window.location.hash = '#/lesson/first'
+      renderApp()
+      await user.click(screen.getByRole('button', { name: 'Previous step' }))
+
+      const bar = screen.getByRole('navigation', { name: 'Steps' })
+      expect(within(bar).queryByRole('button', { name: 'Done' })).not.toBeInTheDocument()
+    })
   })
 
   it('says how to tell a step worked, and what to try when it does not', () => {

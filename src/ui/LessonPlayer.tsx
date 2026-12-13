@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import Markdown from 'react-markdown'
 import { matchesExpectation } from '../device/match.ts'
 import { keyboardLabels } from '../lessons/keyboard.ts'
@@ -106,6 +107,9 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const [playing, setPlaying] = useState<string>()
   const stepPart = lesson.target && step ? partOf(lesson.target, step) : undefined
 
+  // Where the Step puts a second copy of its main button, in the pinned bar.
+  const [barSlot, setBarSlot] = useState<HTMLElement | null>(null)
+
   const goTo = (index: number) => {
     setHeard(undefined)
     setMoved(true)
@@ -195,6 +199,7 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           outcome={stepOutcome(lesson, progress, step.id)}
           heard={heard}
           focusOnShow={moved}
+          barSlot={barSlot}
           onDone={(what) => finish(step.id, (p) => completeStep(p, lesson, step.id), what)}
           onSkip={() => finish(step.id, (p) => skipStep(p, lesson, step.id))}
           onContinue={() => goTo(nextOpen(lesson, progress, view + 1))}
@@ -238,6 +243,7 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
             )
           })}
         </ol>
+        <span className="nav-action" ref={setBarSlot} />
         {view < total - 1 || (view === total - 1 && finished) ? (
           <button
             type="button"
@@ -306,6 +312,7 @@ function StepCard({
   outcome,
   heard,
   focusOnShow,
+  barSlot,
   onDone,
   onSkip,
   onContinue,
@@ -330,6 +337,7 @@ function StepCard({
   heard?: string
   /** Focus and scroll to the Step's title when it appears. */
   focusOnShow?: boolean
+  barSlot: HTMLElement | null
   onDone: (heard?: string) => void
   onSkip: () => void
   /** Move on from a Step that is already finished. */
@@ -344,6 +352,7 @@ function StepCard({
     title.current.focus({ preventScroll: true })
     title.current.closest('.step-layout')?.scrollIntoView?.({ block: 'start' })
   }, [focusOnShow])
+  const [actions, actionsOffScreen] = useOffScreen()
   const device = useDevice()
   const status = useDeviceStatus(device)
   const connected = status === 'connected'
@@ -362,6 +371,11 @@ function StepCard({
   const kit = pack && example && <KitNames pack={pack} example={example} />
 
   const panel = step.highlight || step.screenshots
+
+  // The button that finishes this Step. A finished Step needs none: the next arrow moves on.
+  const mainLabel = { 'self-tick': 'Done', detected: 'Mark as done', applied: 'I did it myself' }[
+    step.kind
+  ]
 
   return (
     <div className={`step-layout${panel ? ' with-panel' : ''}`}>
@@ -441,7 +455,7 @@ function StepCard({
             </button>
           </div>
         ) : (
-          <div className="actions">
+          <div className="actions" ref={actions}>
             {step.kind === 'self-tick' && (
               <button type="button" className="button primary" onClick={() => onDone()}>
                 Done
@@ -502,6 +516,16 @@ function StepCard({
         )}
       </section>
 
+      {!outcome &&
+        actionsOffScreen &&
+        barSlot &&
+        createPortal(
+          <button type="button" className="button primary" onClick={() => onDone()}>
+            {mainLabel}
+          </button>,
+          barSlot,
+        )}
+
       {panel && (
         <div className={`step-panel${kit ? ' with-kit' : ''}`}>
           {step.highlight && (
@@ -542,10 +566,29 @@ function StepCard({
   )
 }
 
+/** Height of the pinned step bar, which covers the bottom of the window. */
+const BAR_HEIGHT = 64
+
+/** A ref for an element, and whether that element is currently out of sight. */
+function useOffScreen(): [(element: HTMLElement | null) => void, boolean] {
+  const [element, setElement] = useState<HTMLElement | null>(null)
+  const [offScreen, setOffScreen] = useState(false)
+  useEffect(() => {
+    if (!element || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => setOffScreen(entries.at(-1)!.intersectionRatio < 0.9),
+      { rootMargin: `0px 0px -${BAR_HEIGHT}px 0px`, threshold: 0.9 },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [element])
+  return [setElement, element !== null && offScreen]
+}
+
 /** An oversize chevron for moving between Steps. */
 function Chevron({ direction }: { direction: 'left' | 'right' }) {
   return (
-    <svg width="28" height="56" viewBox="0 0 28 56" fill="none" aria-hidden="true">
+    <svg width="20" height="40" viewBox="0 0 28 56" fill="none" aria-hidden="true">
       <path
         d={direction === 'left' ? 'M22 4 6 28l16 24' : 'M6 4l16 24L6 52'}
         stroke="currentColor"

@@ -1532,9 +1532,57 @@ p {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0 calc(0.4rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
+  /* Stays at the bottom of the window while a long Step scrolls under it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: var(--black);
+}
+
+/* Keeps a focused control from hiding behind the pinned bar. */
+html:has(.step-nav) {
+  scroll-padding-bottom: 5rem;
+}
+
+.nav-action {
+  flex: none;
+  white-space: nowrap;
+}
+
+.nav-action:empty {
+  display: none;
+}
+
+/* Too short to give up room to a pinned bar, such as a phone held sideways. */
+@media (max-height: 500px) {
+  .step-nav {
+    position: static;
+  }
+
+  .nav-action {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .step-nav {
+    gap: 0.25rem;
+  }
+
+  .step-nav .step-chevron {
+    width: 40px;
+  }
+
+  .step-strip {
+    gap: 3px;
+  }
+
+  .nav-action .button {
+    padding-inline: 0.8rem;
+  }
 }
 
 /* Oversize chevrons either side of the step strip. */
@@ -1543,7 +1591,7 @@ p {
   display: grid;
   place-items: center;
   width: 64px;
-  height: 72px;
+  height: 48px;
   padding: 0;
   border: 0;
   border-radius: 12px;
