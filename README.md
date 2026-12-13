@@ -25,6 +25,8 @@ npm run schemas   # regenerate schemas/ after changing src/lessons/schema.ts
 
 Lesson content lives in [`packs/`](packs/README.md). Pushes to `main` run CI and deploy to GitHub Pages.
 
+After a Circuit Tracks firmware update, run the [Device check](docs/device-checks.md).
+
 ## Licence
 
 This repository uses two licences, one for code and one for lesson content:

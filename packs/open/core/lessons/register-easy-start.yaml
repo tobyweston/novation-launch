@@ -43,12 +43,12 @@ steps:
     title: Open the Tracks drive
     kind: self-tick
     instructions: |
-      The Circuit Tracks appears on your computer like a USB stick. Open it in Finder (Mac) or File
-      Explorer (Windows) and look inside the **Tracks** folder.
+      The Circuit Tracks appears on your computer like a USB stick, named **TRACKS**. Open it in
+      Finder (Mac) or File Explorer (Windows).
 
       Open **Click Here to Get Started** to go to Easy Start. (The **Circuit Tracks - Getting
       Started** file tells you more about it.)
-    success: a drive called Circuit Tracks shows up on your computer.
+    success: a drive called TRACKS shows up on your computer.
     troubleshoot:
       - No drive? Some USB cables only carry power. Use the one from the box.
       - Still no drive? Try another USB port, plugged straight into the computer rather than a hub.

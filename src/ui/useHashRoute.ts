@@ -7,6 +7,7 @@ export type Route =
   | { page: 'panel' }
   | { page: 'emulator' }
   | { page: 'capture' }
+  | { page: 'check' }
   | { page: 'lesson'; lessonId: string }
   | { page: 'genre'; genreId: string }
 
@@ -16,6 +17,7 @@ const fixed: Record<string, Route> = {
   '#/panel': { page: 'panel' },
   '#/emulator': { page: 'emulator' },
   '#/capture': { page: 'capture' },
+  '#/check': { page: 'check' },
 }
 
 export function parseHash(hash: string): Route {

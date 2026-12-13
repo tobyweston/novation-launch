@@ -17,7 +17,7 @@ Paraphrased findings for the Getting started Path, with where each came from. Ch
 - Box: the unit, a USB-A to USB-C cable, a power adapter with interchangeable plug heads, and a safety sheet. No audio cables. [Guide, GabeDay]
 - Power: USB-C on the back is power and data. Up to about 4 hours on battery and about 4 hours to charge; the power button lights green while charging. You can power it from a computer's USB port. [Guide]
 - USB carries MIDI, not audio. [Guide]
-- Easy Start opens from the "Click Here to Get Started" file in the Tracks folder when the device is connected by USB. [Guide]
+- Easy Start opens from the "Click Here to Get Started" file when the device is connected by USB. [Guide] The guide speaks of a Tracks folder; on a Mac the Device mounts as a drive named `TRACKS` with that file directly in it (seen 2026-12-13). Affects the register-easy-start Lesson.
 - Components works in Chrome, Edge and Opera. You don't need to sign in, but signing in backs your data up to your account. Clicking "Update firmware" asks you to press Play on the device, then it restarts. If that fails, use Bootloader mode (hold Scales + Preset + Note while switching on). [FW]
 - Components shows that the device is connected and whether you're signed in. Packs load in one go and are sent to a slot; more than one Pack needs a microSD card. Samples are drag-and-drop, converted to mono, and share one storage meter. Patches are `.syx` files. MIDI templates map the macros to CCs. Save often. [GabeComp]
 

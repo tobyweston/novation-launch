@@ -12,6 +12,7 @@ import {
   type DeviceChoice,
 } from './device.tsx'
 import { CapturePage } from './CapturePage.tsx'
+import { DeviceCheckPage } from './DeviceCheckPage.tsx'
 import { ConnectPage } from './ConnectPage.tsx'
 import { EmulatorPage } from './EmulatorPage.tsx'
 import { GenrePage } from './GenrePage.tsx'
@@ -81,6 +82,8 @@ export function App({
     page = genre ? <GenrePage genre={genre} catalog={catalog} /> : notFound('genre')
   } else if (route.page === 'capture') {
     page = <CapturePage />
+  } else if (route.page === 'check') {
+    page = <DeviceCheckPage />
   } else if (route.page === 'emulator') {
     page = <EmulatorPage />
   } else if (route.page === 'panel') {
@@ -137,6 +140,7 @@ export function App({
               </main>
               <footer className="app-footer">
                 <ProgressFile progress={progress} update={update} />
+                <a href="#/check">Check your device</a>
                 <p className="muted">
                   An independent project, not made or endorsed by Novation or Focusrite.
                 </p>
