@@ -20,6 +20,7 @@ import { useDevice, useDeviceChoice, useDeviceEvents, useDeviceStatus } from './
 import { HearTarget } from './HearTarget.tsx'
 import { KitNames } from './KitNames.tsx'
 import { RecommendedPacks } from './RecommendedPacks.tsx'
+import { Tip } from './Tip.tsx'
 import { isFactoryPack, type PackInfo } from '../device/pack.ts'
 import { usePack } from './usePack.ts'
 import { pathOf } from './learning.ts'
@@ -420,21 +421,30 @@ function StepCard({
             )}
             {step.kind === 'applied' && (
               <>
-                <button type="button" className="button primary" onClick={() => onDone()}>
-                  I did it myself
-                </button>
-                <button
-                  type="button"
-                  className="button"
-                  disabled={!connected}
-                  title={connected ? undefined : 'Needs your Circuit Tracks connected'}
-                  onClick={() => {
-                    device.send(step.apply)
-                    onDone()
-                  }}
+                <Tip text="You made this change on your Circuit Tracks. Ticks the step off and sends nothing.">
+                  <button type="button" className="button primary" onClick={() => onDone()}>
+                    I did it myself
+                  </button>
+                </Tip>
+                <Tip
+                  text={
+                    connected
+                      ? 'The app sends this step’s settings to your Circuit Tracks over USB, then ticks the step off. Check by ear that they took.'
+                      : 'The app can do this step for you. Connect your Circuit Tracks first.'
+                  }
                 >
-                  Set it up for me
-                </button>
+                  <button
+                    type="button"
+                    className="button"
+                    disabled={!connected}
+                    onClick={() => {
+                      device.send(step.apply)
+                      onDone()
+                    }}
+                  >
+                    Set it up for me
+                  </button>
+                </Tip>
               </>
             )}
             {step.optional && (
