@@ -8,6 +8,8 @@
  * this follows the Programmer's Reference Guide.
  */
 import { createListeners, type DeviceAdapter, type DeviceStatus } from '../device/adapter.ts'
+import { factorySamples } from '../device/factorySamples.ts'
+import { Command, FILE_HEADER, PACK_ENTRY, SAMPLE_ENTRY } from '../device/pack.ts'
 import type { MidiMessage } from '../device/midi.ts'
 import type { Song, SongSynth } from '../lessons/target.ts'
 
@@ -179,9 +181,35 @@ export function createEmulator({
         }
         return
       }
+      case 'sysex':
+        return answerPackQuery(message.data)
       default:
         return
     }
+  }
+
+  /** Answer the read-only Pack queries as a Device with the factory sounds would (ADR 0009). */
+  function answerPackQuery(data: number[]) {
+    if (!FILE_HEADER.every((b, i) => data[i] === b)) return
+    const [command, what] = data.slice(FILE_HEADER.length)
+    const reply = (...body: number[]) =>
+      listeners.emit({
+        type: 'message',
+        message: { type: 'sysex', data: [...FILE_HEADER, ...body] },
+      })
+    const text = (s: string) => [...s].map((c) => c.charCodeAt(0))
+    // Replies arrive after the request returns, as they would over USB.
+    queueMicrotask(() => {
+      if (command === Command.open) reply(Command.ack)
+      else if (command === Command.info) reply(Command.info)
+      else if (command !== Command.directory) return
+      else if (what === 0x01) reply(Command.directory, 0x01)
+      else if (what === PACK_ENTRY) reply(Command.entry, PACK_ENTRY, 0, ...text('00_PACK0'))
+      else if (what === SAMPLE_ENTRY)
+        factorySamples.forEach((name, slot) =>
+          reply(Command.entry, SAMPLE_ENTRY, 0, slot, ...text(`${slot}_${name}.wav`)),
+        )
+    })
   }
 
   const emulator: Emulator = {

@@ -19,6 +19,8 @@
   --rose: #ff6b8b;
   --live: #6fd39a;
   --warn: #ff8a6b;
+  /* Lime means one thing: this was read from the connected Device. */
+  --from-device: #c6f24e;
   --pad-off: #17161a;
   --font: Archivo, system-ui, sans-serif;
   --radius: 14px;
@@ -1218,6 +1220,106 @@ p {
 
 .step-panel figure {
   margin: 0;
+}
+
+.from-device {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-2);
+}
+
+.from-device::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  background: var(--from-device);
+}
+
+.from-device strong {
+  color: var(--from-device);
+}
+
+/* The kit sits under the photo like the bottom two pad rows do, so both must fit on screen. */
+.step-panel.with-kit .highlight-photo,
+.kit {
+  max-width: 520px;
+}
+
+.kit-pads {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-pads li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 4.2rem;
+  padding: 0.3rem 0.25rem;
+  border-radius: 6px;
+  background: var(--pad-off);
+  border-bottom: 2px solid color-mix(in srgb, var(--from-device) 45%, transparent);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.kit-pads li.example {
+  box-shadow: inset 0 0 0 2px var(--from-device);
+}
+
+.kit-pad {
+  color: var(--text-3);
+}
+
+.kit-name {
+  color: var(--from-device);
+}
+
+.kit-use {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.kit figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.kit-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.kit-pages button {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.kit-pages button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--black);
+}
+
+.step-panel figure + figure.kit {
+  margin-top: 0.75rem;
 }
 
 .step-panel figure + figure {

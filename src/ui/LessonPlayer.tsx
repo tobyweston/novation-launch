@@ -15,8 +15,11 @@ import {
   stepOutcome,
   type Progress,
 } from '../progress/progress.ts'
-import { useDevice, useDeviceEvents, useDeviceStatus } from './device.tsx'
+import { useDevice, useDeviceChoice, useDeviceEvents, useDeviceStatus } from './device.tsx'
 import { HearTarget } from './HearTarget.tsx'
+import { KitNames } from './KitNames.tsx'
+import { isFactoryPack, type PackInfo } from '../device/pack.ts'
+import { usePack } from './usePack.ts'
 import { pathOf } from './learning.ts'
 import { HighlightPhoto } from './HighlightPhoto.tsx'
 import { genreHref, learnHref, lessonHref } from './useHashRoute.ts'
@@ -53,6 +56,19 @@ function nextOpen(lesson: Lesson, progress: Progress, from: number, alsoDone?: s
   return lesson.steps.length
 }
 
+/** The Drum tracks a Step works on, with the sample the lesson's finished part gives each. */
+function drumSounds(lesson: Lesson, step: Step): { track: number; sample: number }[] | undefined {
+  const tracks = (step.highlight ?? []).flatMap((id) => {
+    const match = /^drum-(\d)$/.exec(id)
+    return match ? [Number(match[1])] : []
+  })
+  if (tracks.length === 0) return undefined
+  // A part that names no sample plays the first kit: kick, snare, closed hat, open hat.
+  return (lesson.target?.drums ?? []).flatMap(({ track, sample = (track - 1) * 2 }) =>
+    tracks.includes(track) ? [{ track, sample }] : [],
+  )
+}
+
 export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const status = lessonStatus(lesson, progress)
   const path = pathOf(catalog, lesson)
@@ -67,6 +83,10 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const total = lesson.steps.length
   const step = lesson.steps[view]
   const finished = status === 'complete'
+  const device = useDevice()
+  const emulated = useDeviceChoice()?.choice === 'emulator'
+  // Only lessons that make music care which sounds are loaded.
+  const { pack, readAgain } = usePack(device, lesson.target !== undefined)
 
   const goTo = (index: number) => {
     setHeard(undefined)
@@ -89,6 +109,19 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           </a>
           <h1 className="page-title">{lesson.title}</h1>
           <p className="muted lesson-summary">{lesson.summary}</p>
+          {pack && (
+            <p className="from-device">
+              On {emulated ? 'the emulator' : 'your Circuit Tracks'}:{' '}
+              <strong>{isFactoryPack(pack) ? 'factory sounds' : 'your own sounds'}</strong> (
+              {pack.name}).
+              {lesson.soundPack.id === 'factory' &&
+                !isFactoryPack(pack) &&
+                ' This lesson was written for the factory sounds.'}{' '}
+              <button type="button" className="link" onClick={readAgain}>
+                Read again
+              </button>
+            </p>
+          )}
         </div>
         <div className="lesson-tools">
           {lesson.target && <HearTarget target={lesson.target} />}
@@ -113,6 +146,8 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
         <StepCard
           key={step.id}
           step={step}
+          pack={pack}
+          example={drumSounds(lesson, step)}
           index={view}
           total={total}
           outcome={stepOutcome(lesson, progress, step.id)}
@@ -218,6 +253,8 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
 
 function StepCard({
   step,
+  pack,
+  example,
   index,
   total,
   outcome,
@@ -228,6 +265,10 @@ function StepCard({
   onContinue,
 }: {
   step: Step
+  /** The Pack read from the Device, on lessons that make music. */
+  pack?: PackInfo
+  /** Set on Steps that work on Drum tracks: the samples the finished part uses. */
+  example?: { track: number; sample: number }[]
   index: number
   total: number
   /** Set when the learner has already finished this Step. */
@@ -262,6 +303,8 @@ function StepCard({
   useEffect(() => {
     if (alreadyConnected) onDone(describeHeard(step))
   }, [alreadyConnected, onDone, step])
+
+  const kit = pack && example && <KitNames pack={pack} example={example} />
 
   return (
     <div className={`step-layout${step.highlight || step.screenshots ? ' with-panel' : ''}`}>
@@ -393,7 +436,7 @@ function StepCard({
       </section>
 
       {(step.highlight || step.screenshots) && (
-        <div className="step-panel">
+        <div className={`step-panel${kit ? ' with-kit' : ''}`}>
           {step.highlight && (
             <figure>
               <HighlightPhoto highlight={step.highlight} />
@@ -408,6 +451,7 @@ function StepCard({
               </figcaption>
             </figure>
           )}
+          {kit}
           {step.screenshots?.map((shot) => (
             <figure key={shot.src} className="screenshot">
               <a href={`${import.meta.env.BASE_URL}${shot.src}`} target="_blank" rel="noreferrer">
