@@ -26,6 +26,7 @@ steps:
     instructions: |
       Press **Projects** and choose an empty (dim blue) slot.
   - id: beat
+    hear: ['drum-1', 'drum-2', 'drum-3']
     title: A drum machine backbeat
     kind: self-tick
     highlight: [drum-1, drum-2, drum-3]
@@ -58,6 +59,7 @@ steps:
 
       Play a few pads to hear Synth 1. The **up** and **down** buttons shift the keyboard by octaves.
   - id: bass-patch
+    hear: []
     title: Choose a bass sound
     suggestPacks: true
     kind: self-tick
@@ -67,6 +69,7 @@ steps:
       hear it when you press it. Try a few and pick a punchy, bassy one. Synth 1 plays one note at a
       time by default, which suits a bassline. Press **Note** to go back.
   - id: octave-bass
+    hear: ['synth-1@1-8']
     title: Program an octave bassline
     kind: self-tick
     highlight: [pad-1, pad-3, pad-5, pad-7, pad-25, pad-32]
@@ -81,6 +84,7 @@ steps:
 
       In the 80s this was done by sequencers, not by hand: now you know why.
   - id: bass-change
+    hear: ['synth-1@9-16']
     title: Move the bass to F
     kind: self-tick
     highlight: [pad-9, pad-11, pad-13, pad-15, pad-30, pad-22]
@@ -95,6 +99,7 @@ steps:
       Press **Play**. If the bass is too high, hold **Shift** and press **down** to move the whole
       pattern down an octave.
   - id: chord-patch
+    hear: []
     title: Choose a chord sound
     kind: self-tick
     highlight: [synth-2, preset]
@@ -102,6 +107,7 @@ steps:
       Press **Synth 2**, then **Preset**, and pick a lush pad or strings sound. Synth 2 can play
       several notes at once by default, so it's the one for chords. Press **Note** to go back.
   - id: chords
+    hear: ['synth-2']
     title: Two chords
     kind: self-tick
     highlight: [pad-1, pad-9, pad-25, pad-27, pad-29, pad-30, pad-32, pad-19]
@@ -113,6 +119,7 @@ steps:
 
       Press **Play**. You'll hear short stabs, because each chord only lasts a moment.
   - id: gate
+    hear: ['synth-2']
     title: Make the chords ring
     kind: self-tick
     highlight: [gate, pad-1, pad-9, pad-24]

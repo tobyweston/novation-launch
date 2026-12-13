@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import { matchesExpectation } from '../device/match.ts'
+import { keyboardLabels } from '../lessons/keyboard.ts'
 import type { Catalog } from '../lessons/load.ts'
+import type { Mentions } from '../lessons/mentions.ts'
+import { partOf } from '../lessons/part.ts'
 import { recommendedPacks, type RecommendedPack } from '../lessons/recommendedPacks.ts'
-import type { Lesson, Step } from '../lessons/schema.ts'
+import type { Lesson, Step, Target } from '../lessons/schema.ts'
 import { circuitTracksPanel } from '../panel/circuitTracks.ts'
 import { rearControls } from '../panel/circuitTracksRear.ts'
 import { findControl } from '../panel/panelMap.ts'
@@ -25,6 +28,7 @@ import { isFactoryPack, type PackInfo } from '../device/pack.ts'
 import { usePack } from './usePack.ts'
 import { pathOf } from './learning.ts'
 import { HighlightPhoto } from './HighlightPhoto.tsx'
+import { Instructions } from './Instructions.tsx'
 import { genreHref, learnHref, lessonHref } from './useHashRoute.ts'
 
 type Props = {
@@ -98,6 +102,10 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
   const suggested =
     bareIntro || step?.suggestPacks ? recommendedPacks[lesson.genre ?? ''] : undefined
 
+  // Which of the two "hear" buttons started the player.
+  const [playing, setPlaying] = useState<string>()
+  const stepPart = lesson.target && step ? partOf(lesson.target, step) : undefined
+
   const goTo = (index: number) => {
     setHeard(undefined)
     setMoved(true)
@@ -134,7 +142,14 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           )}
         </div>
         <div className="lesson-tools">
-          {lesson.target && <HearTarget target={lesson.target} />}
+          {lesson.target && (
+            <HearTarget
+              target={lesson.target}
+              label="Hear the whole track"
+              active={playing === 'whole'}
+              onPlay={() => setPlaying('whole')}
+            />
+          )}
           {genre && <a href={genreHref(genre.id)}>About {genre.title}</a>}
           {status !== 'not-started' && (
             <button
@@ -158,6 +173,17 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           step={step}
           pack={pack}
           suggested={suggested}
+          target={lesson.target}
+          part={
+            stepPart && (
+              <HearTarget
+                target={stepPart}
+                label="Hear this step’s part"
+                active={playing === step.id}
+                onPlay={() => setPlaying(step.id)}
+              />
+            )
+          }
           backupHref={
             catalog.lessons['components-and-firmware']
               ? lessonHref('components-and-firmware')
@@ -273,6 +299,8 @@ function StepCard({
   example,
   suggested,
   backupHref,
+  part,
+  target,
   index,
   total,
   outcome,
@@ -290,6 +318,10 @@ function StepCard({
   /** Sound Packs to offer on this Step. */
   suggested?: RecommendedPack[]
   backupHref?: string
+  /** The button that plays just what this Step adds. */
+  part?: ReactNode
+  /** The Lesson's finished track, for its scale and key. */
+  target?: Target
   index: number
   total: number
   /** Set when the learner has already finished this Step. */
@@ -304,6 +336,8 @@ function StepCard({
   onContinue: () => void
 }) {
   const [showVideo, setShowVideo] = useState(false)
+  // What the line of instructions under the pointer names.
+  const [pointed, setPointed] = useState<Mentions>()
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     if (!focusOnShow || !title.current) return
@@ -345,9 +379,8 @@ function StepCard({
           {step.title ?? `Step ${index + 1}`}
         </h2>
 
-        <div className="instructions">
-          <Markdown>{step.instructions}</Markdown>
-        </div>
+        <Instructions text={step.instructions} onPoint={step.highlight && setPointed} />
+        {part && <div className="hear-part">{part}</div>}
 
         {step.success && (
           <div className="success">
@@ -473,7 +506,14 @@ function StepCard({
         <div className={`step-panel${kit ? ' with-kit' : ''}`}>
           {step.highlight && (
             <figure>
-              <HighlightPhoto highlight={step.highlight} />
+              <HighlightPhoto
+                highlight={pointed?.controls ?? step.highlight}
+                labels={{
+                  ...keyboardLabels(target, pointed?.controls ?? step.highlight, step.hear),
+                  ...pointed?.labels,
+                }}
+                callouts={pointed?.controls.filter((id) => !id.startsWith('pad-'))}
+              />
               <figcaption>
                 Lit: the controls for this step.{' '}
                 {step.highlight.some((id) => !rearControls[id]) && (

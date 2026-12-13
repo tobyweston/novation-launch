@@ -37,6 +37,7 @@ steps:
       - the **off-beats**, halfway between, are steps **3, 7, 11 and 15**
       - the **even steps** (2, 4, 6…) are the sixteenth notes in between
   - id: sounds
+    hear: []
     title: Choose your sounds
     suggestPacks: true
     kind: applied
@@ -50,13 +51,14 @@ steps:
       Give each drum track a sound. Press a track button, then pick a sound from the bottom two rows
       of pads (each row of 16 is a kit):
 
-      - **Drum 1**: a kick (the first two pads of a kit)
-      - **Drum 2**: a snare (pads 3–4) or a clap (look in the percussion, pads 9–12)
-      - **Drum 3**: a closed hi-hat (pads 5–6)
-      - **Drum 4**: an open hi-hat (pads 7–8)
+      - **Drum 1**: a kick (pads 17–18)
+      - **Drum 2**: a snare (pads 19–20) or a clap (look in the percussion, pads 25–28)
+      - **Drum 3**: a closed hi-hat (pads 21–22)
+      - **Drum 4**: an open hi-hat (pads 23–24)
 
       Go for punchy, crisp sounds. Or ask the app to pick the first kit's kick, snare and hats for you.
   - id: kick
+    hear: ['drum-1']
     title: Four on the floor
     kind: self-tick
     highlight: [drum-1, pad-1, pad-5, pad-9, pad-13]
@@ -64,6 +66,7 @@ steps:
       Press **Drum 1**, then tap **pads 1, 5, 9 and 13** in the top two rows. Press **Play**: that
       steady kick on every beat is the heart of house.
   - id: clap
+    hear: ['drum-2']
     title: Clap on two and four
     kind: self-tick
     highlight: [drum-2, pad-5, pad-13]
@@ -71,6 +74,7 @@ steps:
       Press **Drum 2** and tap **pads 5 and 13**: the second and fourth beats. The clap lands with the
       kick on those beats.
   - id: open-hat
+    hear: ['drum-4']
     title: The off-beat open hat
     kind: self-tick
     highlight: [drum-4, pad-3, pad-7, pad-11, pad-15]
@@ -78,6 +82,7 @@ steps:
       Press **Drum 4** and tap **pads 3, 7, 11 and 15**, halfway between each kick. This "ts" between
       the kicks is what makes a house beat push forward.
   - id: closed-hats
+    hear: ['drum-3']
     title: Closed hats in between
     kind: self-tick
     highlight: [drum-3, pad-2, pad-4, pad-6, pad-8, pad-10, pad-12, pad-14, pad-16]

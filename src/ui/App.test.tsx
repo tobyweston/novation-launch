@@ -496,7 +496,7 @@ describe('Hearing the target', () => {
     const user = userEvent.setup()
     window.location.hash = '#/lesson/house-beat'
     renderApp()
-    await user.click(screen.getByRole('button', { name: 'Hear the finished part' }))
+    await user.click(screen.getByRole('button', { name: 'Hear the whole track' }))
     expect(preview.state().playing).toBe(true)
     expect(preview.state().tempo).toBe(124)
     expect(preview.state().drums[0]!.steps.filter(Boolean)).toHaveLength(4)
@@ -508,7 +508,7 @@ describe('Hearing the target', () => {
     const user = userEvent.setup()
     window.location.hash = '#/lesson/house-beat'
     const { unmount } = renderApp()
-    await user.click(screen.getByRole('button', { name: 'Hear the finished part' }))
+    await user.click(screen.getByRole('button', { name: 'Hear the whole track' }))
     unmount()
     expect(preview.state().playing).toBe(false)
   })
@@ -516,6 +516,6 @@ describe('Hearing the target', () => {
   it('offers nothing for lessons without a target', () => {
     window.location.hash = '#/lesson/first'
     renderApp()
-    expect(screen.queryByRole('button', { name: 'Hear the finished part' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Hear the whole track' })).toBeNull()
   })
 })

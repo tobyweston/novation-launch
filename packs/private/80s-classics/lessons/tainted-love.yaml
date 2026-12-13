@@ -55,6 +55,7 @@ steps:
 
       Then press **Synth 1**, **Scales**, and choose **Natural Minor** (**pad 17**) in the key of **G** (**pad 13**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
   - id: drums
+    hear: ['drum-1', 'drum-2', 'drum-3']
     title: A drum machine beat
     kind: self-tick
     highlight:
@@ -72,6 +73,7 @@ steps:
     kind: self-tick
     instructions: "The chorus starts on **G major**, but G major's middle note (B) isn't in G minor, so it isn't on the keyboard. Instead play **G and D** with the G above: a **power chord**, which works over major or minor."
   - id: chords
+    hear: ['synth-2']
     title: Five chord patterns on Synth 2
     kind: self-tick
     highlight:
@@ -95,6 +97,7 @@ steps:
       4. **C minor**: hold **step pad 1**, press **pads 28, 30 and 32** (C, E♭, G)
       5. **Csus2**: hold **step pad 1**, press **pads 28, 29 and 32** (C, D, G)
   - id: bass
+    hear: ['synth-1']
     title: Five bass patterns on Synth 1
     kind: self-tick
     highlight:
@@ -112,6 +115,7 @@ steps:
       4. **C**: **pad 28** on step pads 1, 3, 5 … 15
       5. **C**: **pad 28** on step pads 1, 3, 5 … 15
   - id: chain
+    hear: ['synth-1', 'synth-2']
     title: Chain all five
     kind: self-tick
     highlight:
@@ -122,6 +126,7 @@ steps:
       - pad-2
     instructions: "In **Patterns**, chain patterns 1 to 5 on both synths: hold pattern 1's pad, use the arrow button to move to page 2, and press pattern 5's pad. Do it for the **Synth 1** column and the **Synth 2** column. Press **Play**: a ten-bar chorus."
   - id: bink
+    hear: []
     title: The "bink bink"
     kind: self-tick
     optional: true
@@ -129,7 +134,7 @@ steps:
       - drum-4
       - fx
     instructions: |-
-      The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 13–16) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
+      The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 29–32) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
 
       > **Not from the record:** the exact rhythm and sound of the bleep. Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.
   - id: save

@@ -56,6 +56,7 @@ steps:
 
       Then press **Synth 1**, **Scales**, and choose **Dorian** (**pad 19**) in the key of **D** (**pad 10**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
   - id: sounds
+    hear: []
     title: Choose your sounds
     kind: self-tick
     highlight:
@@ -72,6 +73,7 @@ steps:
 
       The record also has sampled choir and orchestral stabs; skip those for now.
   - id: snare-hats
+    hear: ['drum-2', 'drum-3']
     title: Snare and hats
     kind: self-tick
     highlight:
@@ -83,6 +85,7 @@ steps:
 
       These are one-bar (16-step) patterns, so they simply repeat under the longer parts.
   - id: stutter-kick
+    hear: ['drum-1']
     title: The stuttering kick
     kind: self-tick
     highlight:
@@ -98,6 +101,7 @@ steps:
 
       Press **Play**: four-on-the-floor, then the machine-gun roll at the end of every other bar.
   - id: bass-1
+    hear: ['synth-1/1']
     title: Bassline, part one
     kind: self-tick
     highlight:
@@ -136,6 +140,7 @@ steps:
 
       Press **Step Page** again to go back to steps 1–16.
   - id: bass-2
+    hear: ['synth-1/2']
     title: 'Bassline, part two: duplicate a pattern'
     kind: self-tick
     highlight:
@@ -152,6 +157,7 @@ steps:
 
       Now change the four F notes to G. For each of **step pads 1, 3, 5 and 7**: hold the step, press **pad 19** to remove the F, then press **pad 20** to add a G.
   - id: chain
+    hear: ['synth-1']
     title: Chain the two patterns
     kind: self-tick
     highlight:
@@ -163,6 +169,7 @@ steps:
 
       Every other track keeps looping its own pattern underneath.
   - id: hook
+    hear: ['synth-2']
     title: The synth hook
     kind: self-tick
     highlight:
@@ -201,6 +208,7 @@ steps:
 
       Press **Step Page** again to go back to steps 1–16.
   - id: gate
+    hear: ['synth-2']
     title: Lengthen the hook notes
     kind: self-tick
     optional: true

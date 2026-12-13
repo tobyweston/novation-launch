@@ -176,6 +176,14 @@
                   "additionalProperties": false
                 }
               },
+              "hear": {
+                "description": "What \"Hear this step’s part\" plays, from the target: a track, \"synth-1/2\" for its second pattern, \"synth-1@9-16\" for some steps. Guessed from highlighted tracks if left out; [] for nothing.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(drum-[1-4]|synth-[12])(\\/[1-9])?(@\\d+-\\d+)?$"
+                }
+              },
               "suggestPacks": {
                 "description": "Show \"Getting the sound\": Sound Packs that suit the Lesson's genre.",
                 "type": "boolean"
@@ -295,6 +303,14 @@
                   },
                   "required": ["src", "alt"],
                   "additionalProperties": false
+                }
+              },
+              "hear": {
+                "description": "What \"Hear this step’s part\" plays, from the target: a track, \"synth-1/2\" for its second pattern, \"synth-1@9-16\" for some steps. Guessed from highlighted tracks if left out; [] for nothing.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(drum-[1-4]|synth-[12])(\\/[1-9])?(@\\d+-\\d+)?$"
                 }
               },
               "suggestPacks": {
@@ -497,6 +513,14 @@
                   },
                   "required": ["src", "alt"],
                   "additionalProperties": false
+                }
+              },
+              "hear": {
+                "description": "What \"Hear this step’s part\" plays, from the target: a track, \"synth-1/2\" for its second pattern, \"synth-1@9-16\" for some steps. Guessed from highlighted tracks if left out; [] for nothing.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(drum-[1-4]|synth-[12])(\\/[1-9])?(@\\d+-\\d+)?$"
                 }
               },
               "suggestPacks": {

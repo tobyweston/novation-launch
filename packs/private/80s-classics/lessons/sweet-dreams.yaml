@@ -53,6 +53,7 @@ steps:
 
       Then press **Synth 1**, **Scales**, and choose **Natural Minor** (**pad 17**) in the key of **C** (**pad 9**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
   - id: drums
+    hear: ['drum-1', 'drum-2', 'drum-3']
     title: A drum machine beat
     kind: self-tick
     highlight:
@@ -68,6 +69,7 @@ steps:
 
       > **Not from the record:** the exact drum part. Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.
   - id: bass
+    hear: ['synth-1']
     title: The bass
     kind: self-tick
     highlight:
@@ -106,6 +108,7 @@ steps:
 
       > **Simplified:** this bass just follows the chord roots. MusicRadar's tutorial lists the real left-hand riff's notes (C, A♭, G and B♭) but not their rhythm, so work it out by ear if you want the exact part.
   - id: riff
+    hear: ['synth-2']
     title: The riff
     kind: self-tick
     highlight:
@@ -148,6 +151,7 @@ steps:
 
       The source names the notes but not their octaves. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.
   - id: movement
+    hear: []
     title: Make the riff evolve
     kind: self-tick
     optional: true
@@ -162,6 +166,7 @@ steps:
       - macro-8
     instructions: On the record the riff's tone keeps thickening and thinning (its pulse width is swept slowly). While it plays, slowly turn a few **Macros** on Synth 2 to find a similar movement.
   - id: build
+    hear: []
     title: Build the intro
     kind: self-tick
     optional: true

@@ -106,6 +106,12 @@ const stepBase = {
     .array(Screenshot)
     .optional()
     .describe('Pictures of what the learner should see, shown beside the instructions.'),
+  hear: z
+    .array(z.string().regex(/^(drum-[1-4]|synth-[12])(\/[1-9])?(@\d+-\d+)?$/))
+    .optional()
+    .describe(
+      'What "Hear this step’s part" plays, from the target: a track, "synth-1/2" for its second pattern, "synth-1@9-16" for some steps. Guessed from highlighted tracks if left out; [] for nothing.',
+    ),
   suggestPacks: z
     .boolean()
     .optional()

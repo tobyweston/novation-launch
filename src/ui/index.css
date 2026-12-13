@@ -2006,6 +2006,136 @@ span.step-chevron {
   }
 }
 
+/* Instructions that show what they name on the photo. */
+.instructions .points {
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.instructions .points:hover,
+.instructions .points:focus-visible {
+  background: rgb(255 178 63 / 0.12);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(255 178 63 / 0.12);
+}
+
+.pad-number {
+  fill: #fff;
+  font: 700 26px var(--font);
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 0.8);
+  stroke-width: 6px;
+  pointer-events: none;
+}
+
+.chip {
+  pointer-events: none;
+}
+
+.chip rect {
+  fill: var(--black);
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+.chip.callout rect {
+  fill: var(--amber);
+}
+
+.chip text {
+  fill: #fff;
+  font: 700 32px var(--font);
+  text-anchor: middle;
+}
+
+.chip.callout text {
+  fill: var(--black);
+}
+
+/* The photo stays in sight while working down a long list of notes. */
+@media (min-width: 64rem) {
+  .step-layout.with-panel .step-panel:not(.with-kit) {
+    align-self: stretch;
+  }
+
+  .step-panel:not(.with-kit) > figure:only-child {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.hear-part {
+  margin: 1.25rem 0;
+}
+
+.view-tabs {
+  max-width: 64rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.view-tabs button {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.view-tabs button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--black);
+}
+
+.view-key {
+  margin-left: auto;
+  color: var(--text-2);
+}
+
+.view-about {
+  min-height: 3em;
+  margin: 0.75rem 0 0;
+  max-width: 50rem;
+}
+
+.panel-photo-frame {
+  container-type: inline-size;
+}
+
+.photo-label {
+  position: absolute;
+  inset: auto 2% 8%;
+  padding: 0.1em 0.1em 0.2em;
+  border-radius: 0.4em;
+  background: rgb(0 0 0 / 0.78);
+  color: #fff;
+  font: 700 1.35cqw / 1.15 var(--font);
+  pointer-events: none;
+}
+
+.photo-spot.tone-lit {
+  background: rgb(79 211 230 / 0.3);
+}
+
+.photo-spot.tone-dim {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.photo-spot.tone-root {
+  background: rgb(58 92 255 / 0.55);
+}
+
+.photo-spot.tone-chosen {
+  background: rgb(255 178 63 / 0.6);
+}
+
 /* Genre cards */
 .genre {
   max-width: 44rem;

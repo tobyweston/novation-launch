@@ -29,9 +29,15 @@ function rearView(named: Named[]): string {
  */
 export function HighlightPhoto({
   highlight,
+  labels,
+  callouts,
   map = circuitTracksPanel,
 }: {
   highlight: string[]
+  /** Text to write on Controls, such as a pad's note. */
+  labels?: Record<string, string>
+  /** Controls to name beside the photo's own print, which is small. */
+  callouts?: string[]
   map?: PanelMap
 }) {
   const rear: Named[] = highlight.flatMap((id) => {
@@ -60,6 +66,24 @@ export function HighlightPhoto({
           size={PHOTO}
           view={`${PHOTO_CROP.x} ${PHOTO_CROP.y} ${PHOTO_CROP.w} ${PHOTO_CROP.h}`}
           named={top}
+          notes={[
+            // Every fourth pad is numbered, to count from.
+            ...[1, 5, 9, 13, 17, 21, 25, 29].map((n) => ({
+              id: `pad-${n}`,
+              text: String(n),
+              kind: 'number' as const,
+            })),
+            ...Object.entries(labels ?? {}).map(([id, text]) => ({
+              id,
+              text,
+              kind: 'label' as const,
+            })),
+            ...(callouts ?? []).map((id) => ({
+              id,
+              text: findControl(map, id)?.label ?? id,
+              kind: 'callout' as const,
+            })),
+          ]}
         />
       )}
     </>
@@ -72,17 +96,23 @@ function Photo({
   size,
   view,
   named,
+  notes = [],
 }: {
   title: string
   src: string
   size: { width: number; height: number }
   view: string
   named: Named[]
+  notes?: Note[]
 }) {
   // useId gives characters that can't go in url(#…), so keep only the safe ones.
   const maskId = `dim-${useId().replace(/[^\w-]/g, '')}`
   const spots = named.flatMap(({ id, spot }) => (spot ? [{ id, spot }] : []))
-  const name = named.length ? `${title}. Look for: ${named.map((n) => n.label).join(', ')}` : title
+  const written = notes.filter((n) => n.kind === 'label')
+  const name = [
+    named.length ? `${title}. Look for: ${named.map((n) => n.label).join(', ')}` : title,
+    ...written.map((n) => `${n.id.replace('-', ' ')} is ${n.text}`),
+  ].join('. ')
   const all = { x: 0, y: 0, width: size.width, height: size.height }
 
   return (
@@ -102,7 +132,40 @@ function Photo({
       {spots.map(({ id, spot }) => (
         <Spot key={id} spot={spot} className="ring" data-control={id} />
       ))}
+      {notes.map(({ id, text, kind }) => {
+        const spot = photoSpots[id]
+        // A label says more than the number under it.
+        const covered = kind === 'number' && written.some((n) => n.id === id)
+        return spot && !covered ? <Chip key={`${kind}-${id}`} {...{ spot, text, kind }} /> : null
+      })}
     </svg>
+  )
+}
+
+type Note = { id: string; text: string; kind: 'number' | 'label' | 'callout' }
+
+/** A line of text on the photo: in the corner of a pad, on it, or in a flag above a Control. */
+function Chip({ spot, text, kind }: { spot: PhotoSpot; text: string; kind: Note['kind'] }) {
+  if (kind === 'number')
+    return (
+      <text className="pad-number" x={spot.x + 10} y={spot.y + 30}>
+        {text}
+      </text>
+    )
+  const words = text.length > 8 ? text.split(' ') : [text]
+  const height = words.length * 34 + 10
+  const width = Math.max(...words.map((w) => w.length)) * 19 + 24
+  const middle = spot.x + spot.w / 2
+  const top = kind === 'callout' ? spot.y - height - 8 : spot.y + (spot.h - height) / 2
+  return (
+    <g className={`chip ${kind}`}>
+      <rect x={middle - width / 2} y={top} width={width} height={height} rx={8} />
+      {words.map((word, i) => (
+        <text key={i} x={middle} y={top + 32 + i * 34}>
+          {word}
+        </text>
+      ))}
+    </g>
   )
 }
 

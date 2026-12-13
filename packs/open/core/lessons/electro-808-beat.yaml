@@ -26,6 +26,7 @@ steps:
     instructions: |
       Press **Projects** and choose an empty (dim blue) slot.
   - id: sounds
+    hear: []
     title: Choose your sounds
     suggestPacks: true
     kind: applied
@@ -38,10 +39,10 @@ steps:
     instructions: |
       This beat stacks a snare and a clap, so it uses a different line-up from the house beat:
 
-      - **Drum 1**: a kick (first two pads of a kit)
-      - **Drum 2**: a snare (pads 3–4)
-      - **Drum 3**: a clap (look in the percussion, pads 9–12)
-      - **Drum 4**: a closed hi-hat (pads 5–6)
+      - **Drum 1**: a kick (pads 17–18)
+      - **Drum 2**: a snare (pads 19–20)
+      - **Drum 3**: a clap (look in the percussion, pads 25–28)
+      - **Drum 4**: a closed hi-hat (pads 21–22)
 
       Look for synthetic, clicky sounds rather than realistic ones. Or let the app pick from the
       first kit for you.
@@ -53,6 +54,7 @@ steps:
       Press **Tempo/Swing**. Set **Macro 1** to about **128 BPM**, and make sure swing (**Macro 2**)
       is at **50**: electro is played dead straight.
   - id: snare-and-clap
+    hear: ['drum-2', 'drum-3']
     title: Snare and clap on two and four
     kind: self-tick
     highlight: [drum-2, drum-3, pad-5, pad-13]
@@ -61,6 +63,7 @@ steps:
       The snare and clap now hit at exactly the same moment, giving one big, wide crack: a classic
       electro trick.
   - id: syncopated-kick
+    hear: ['drum-1']
     title: A syncopated kick
     kind: self-tick
     highlight: [drum-1, pad-1, pad-4, pad-7, pad-11]
@@ -71,6 +74,7 @@ steps:
       **syncopation**, and it's what gives electro its pull. Compare it with the house beat's steady
       1, 5, 9, 13.
   - id: hats
+    hear: ['drum-4']
     title: Busy hats, with gaps
     kind: self-tick
     highlight:
@@ -93,6 +97,7 @@ steps:
       Press **Drum 4** and tap every pad in the top two rows **except 4, 8, 12 and 16**. A hat on
       every sixteenth sounds robotic; the little gaps make it funky.
   - id: velocity
+    hear: ['drum-4']
     title: Accent the hats with velocity
     kind: self-tick
     highlight: [velocity]
@@ -105,6 +110,7 @@ steps:
       (velocity 48). Do the same for **pads 6, 10 and 14**. Now the hats on the beat are louder than
       the ones between, and the groove comes alive.
   - id: boom
+    hear: ['drum-1']
     title: Make the kick boom
     kind: self-tick
     highlight: [drum-1, macro-4]
@@ -113,6 +119,7 @@ steps:
       distortion and **8** is EQ. Press **Drum 1** and turn **Macro 4** up to lengthen the kick until
       it rings out like a bass note: the famous 808 boom. Try **Macro 2** to tune it lower.
   - id: drive
+    hear: ['drum-2']
     title: Add some grit
     kind: self-tick
     highlight: [drum-2, macro-6]

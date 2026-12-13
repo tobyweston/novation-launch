@@ -26,6 +26,7 @@ steps:
     instructions: |
       Press **Projects** and choose an empty (dim blue) slot.
   - id: sounds
+    hear: []
     title: Choose your sounds
     suggestPacks: true
     kind: applied
@@ -38,10 +39,10 @@ steps:
     instructions: |
       Drum and bass needs a tight kick and a cracking snare:
 
-      - **Drum 1**: a kick (first two pads of a kit)
-      - **Drum 2**: a snare (pads 3–4), for the main hits
+      - **Drum 1**: a kick (pads 17–18)
+      - **Drum 2**: a snare (pads 19–20), for the main hits
       - **Drum 3**: another snare, for the quiet ghost hits (it can be the same sound)
-      - **Drum 4**: a closed hi-hat (pads 5–6)
+      - **Drum 4**: a closed hi-hat (pads 21–22)
 
       Or let the app pick from the first kit.
   - id: tempo
@@ -52,6 +53,7 @@ steps:
       Press **Tempo/Swing** and turn **Macro 1** to **174 BPM**, a classic drum and bass tempo
       (the genre runs from about 165 to 185). Leave swing (**Macro 2**) at **50**.
   - id: hats
+    hear: ['drum-4']
     title: Hats on every eighth note
     kind: self-tick
     highlight: [drum-4, pad-1, pad-3, pad-5, pad-7, pad-9, pad-11, pad-13, pad-15]
@@ -59,6 +61,7 @@ steps:
       Press **Drum 4** and tap the **odd pads: 1, 3, 5, 7, 9, 11, 13 and 15**. At 174 BPM that's
       already a fast, driving pulse.
   - id: two-step
+    hear: ['drum-1', 'drum-2']
     title: The two-step
     kind: self-tick
     highlight: [drum-1, drum-2, pad-1, pad-11, pad-5, pad-13]
@@ -68,6 +71,7 @@ steps:
       **Play**. That stepping kick-snare-kick-snare is the two-step, the most common pattern in drum
       and bass.
   - id: ghosts
+    hear: ['drum-3']
     title: Add ghost snares
     kind: self-tick
     highlight: [drum-3, pad-8, pad-15]
@@ -75,6 +79,7 @@ steps:
       Press **Drum 3** and tap **pads 8 and 15**. These are **ghost snares**: extra snare hits between
       the main ones. Right now they're as loud as the real snares, which sounds cluttered.
   - id: ghost-velocity
+    hear: ['drum-3']
     title: Make the ghosts quiet
     kind: self-tick
     highlight: [velocity, pad-8, pad-15, pad-21]
