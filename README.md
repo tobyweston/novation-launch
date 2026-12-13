@@ -2,7 +2,7 @@
 
 A browser app that teaches you the Novation Circuit Tracks through genre-themed lessons you follow along with. It listens to the device over USB MIDI to check each step, and can control it.
 
-![The Launch landing page: the wordmark and "Go from unboxing your Circuit Tracks to making music, one guided step at a time" over a close-up of glowing cyan, blue and pink Circuit Tracks pads](docs/images/landing.jpg)
+[![The Launch landing page: the wordmark and "Go from unboxing your Circuit Tracks to making music, one guided step at a time" over a close-up of glowing cyan, blue and pink Circuit Tracks pads](docs/images/landing.jpg)](https://tobyweston.github.io/novation-launch)
 
 Work in progress. Start with:
 
