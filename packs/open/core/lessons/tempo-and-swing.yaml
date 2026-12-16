@@ -3,7 +3,7 @@ id: tempo-and-swing
 title: Tempo and swing
 kind: skill
 status: draft
-summary: Set the speed and the feel of a Project, and turn on the click.
+summary: Change how fast your music plays and how it feels, and turn on a click to play along to
 estimatedMinutes: 10
 firmwareTarget: latest
 sources:
@@ -21,26 +21,29 @@ steps:
     kind: self-tick
     highlight: [tempo-swing]
     instructions: |
-      Start a demo playing, then press **Tempo/Swing**. The pads show the tempo in BPM as big blue
-      and white digits. A new Project starts at 120 BPM.
-    success: the pads spell out a number, such as 120.
+      Tempo is how fast the music plays, measured in beats per minute (BPM). Start a demo playing, then
+      press **Tempo/Swing**. The pads show the tempo in big blue and white numbers. A new Project starts
+      at 120 BPM.
+    success: the pads spell out a number, such as 120
   - id: change-tempo
     title: Change the tempo
     kind: self-tick
     highlight: [macro-1]
     instructions: |
-      Turn **Macro 1** to speed up or slow down, anywhere from 40 to 240 BPM. Set it back roughly
+      Turn **Macro 1** to speed up or slow down, anywhere from 40 to 240 BPM. Then set it back to roughly
       where it was.
-    success: the music speeds up and slows down as you turn Macro 1.
+    success: the music speeds up and slows down as you turn Macro 1
   - id: swing
     title: Add swing
     kind: self-tick
     highlight: [macro-2]
     instructions: |
-      Turn **Macro 2** for swing. At 50 every step is evenly spaced; moving it shifts the
-      in-between (even-numbered) steps later or earlier, giving the groove more shuffle. The range
-      is 20 to 80. Listen to how the feel changes, then set it back to 50.
-    success: the beat starts to shuffle as you move Macro 2 away from 50.
+      Swing makes a beat less even, so it shuffles along. Turn **Macro 2** to change it, anywhere from 20
+      to 80. At 50 every step is evenly spaced. Moving it away from 50 makes the in-between
+      (even-numbered) steps play later or earlier.
+
+      Listen to how it changes, then set it back to 50.
+    success: the beat starts to shuffle as you move Macro 2 away from 50
     troubleshoot:
       - Can’t hear it? Swing moves the in-between steps, so it’s clearest on busy hi-hats. Try a
         demo with more going on.
@@ -51,10 +54,11 @@ steps:
     kind: self-tick
     highlight: [shift, clear]
     instructions: |
-      Hold **Shift** and press **Clear** to turn the click (metronome) on. You'll hear a tick on
-      every beat while it plays. **Macro 5**, in Tempo View, sets how loud it is. Do the same again to
-      turn it off.
-    success: you hear a tick on every beat while the demo plays.
+      Hold **Shift** and press **Clear** to turn on the click (also called a metronome). While the music
+      plays, you'll hear a tick on every beat. **Macro 5**, in Tempo View, sets how loud it is.
+
+      Hold **Shift** and press **Clear** again to turn it off.
+    success: you hear a tick on every beat while the demo plays
     troubleshoot:
       - No tick? Make sure the demo is playing, and turn up **Macro 5** in Tempo View.
   - id: tap-tempo
@@ -63,11 +67,11 @@ steps:
     optional: true
     highlight: [shift, tempo-swing]
     instructions: |
-      To match a song you're listening to, hold **Shift** and tap **Tempo/Swing** in time with it, at
-      least three times. The Circuit Tracks works out the BPM from your taps.
+      If you want to match the speed of a song you're listening to, hold **Shift** and tap **Tempo/Swing**
+      in time with it, at least three times. The Circuit Tracks works out the BPM from your taps.
   - id: stop
     title: Stop
     kind: self-tick
     highlight: [play]
     instructions: Press **Play** to stop.
-    success: the music stops.
+    success: the music stops
