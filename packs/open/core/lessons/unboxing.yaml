@@ -3,7 +3,7 @@ id: unboxing
 title: Unboxing
 kind: skill
 status: draft
-summary: Check what's in the box, and what you need that isn't.
+summary: What's in the box and what else you'll need
 estimatedMinutes: 5
 firmwareTarget: latest
 sources:
@@ -25,33 +25,39 @@ steps:
       - a USB-A to USB-C cable
       - a USB power adapter
       - a safety information sheet
-    success: you have the Circuit Tracks, the cable and the power adapter in front of you.
+    success: you've found the Circuit Tracks, the cable and the power adapter
     links:
       - label: Introduction to the Circuit Tracks (user guide)
         url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
   - id: plug-head
-    title: Fit the right plug to the adapter
+    title: Check the plug on the power adapter
     kind: self-tick
     instructions: |
-      The power adapter comes with interchangeable plug heads for different countries. If the one
-      fitted isn't right for your sockets, press the round button in the middle of the adapter, slide
-      the plug head off, and slide the right one on until it clicks.
-    success: the plug head clicks into place and fits your socket.
+      The power adapter comes with different plugs for different countries. If the one on it fits your
+      sockets, there's nothing to do.
+
+      To change it, press the round button in the middle of the adapter and slide the plug off. Then
+      slide the right one on until it clicks.
+    success: the plug fits your sockets
   - id: own-audio
-    title: Get headphones or a cable ready
+    title: Find some headphones or speakers
     kind: self-tick
     highlight: [headphones, out-left, out-right]
     instructions: |
-      There are no headphones or audio cables in the box. To hear the Circuit Tracks you need either:
+      You'll need headphones or speakers to hear anything, and neither comes in the box.
 
-      - **headphones**, or
-      - **cables** from its main outputs (two ¼" jack sockets, L/Mono and R) to powered speakers, an
-        amplifier, a mixer or an audio interface.
-    success: you have headphones or a speaker cable ready to plug in.
+      - **Headphones** plug straight in.
+      - **Speakers** need their own power, or an amplifier, mixer or audio interface to go through.
+        Connect them to the two main outputs, L/Mono and R, with ¼" jack cables (the larger size of
+        headphone plug).
+    success: you have headphones or speakers ready to plug in
   - id: find-a-spot
-    title: Find it a spot
+    title: Find a spot to play
     kind: self-tick
     instructions: |
-      Put the Circuit Tracks somewhere flat with room to reach the back panel, near a power socket and,
-      for the next few lessons, near your computer. Keep the box: it's handy if you ever take it out.
-    success: you can reach the back panel, a socket and your computer.
+      Put the Circuit Tracks on a flat surface where you can sit or stand comfortably to play, with
+      space to get to the sockets on the back. It needs to be near a power socket, and near your
+      computer for the next few lessons.
+
+      Keep the box in case you want to take the Circuit Tracks anywhere.
+    success: you can work comfortably and reach the back of the Circuit Tracks, a power socket and your computer
