@@ -3,7 +3,7 @@ id: components-and-firmware
 title: Update the firmware in Components
 kind: skill
 status: draft
-summary: Update to the latest firmware, see what Components can do, and back up the factory Projects.
+summary: Update the software on your Circuit Tracks and save a copy of the demo tracks it came with
 estimatedMinutes: 15
 firmwareTarget: latest
 sources:
@@ -22,25 +22,26 @@ steps:
     title: Why update first
     kind: self-tick
     instructions: |
-      Novation says updating the firmware is the most important thing to do when you first plug in:
-      without it, many features may not work. These lessons are also written for the latest firmware,
-      so the buttons and views will match.
+      Firmware is the software that runs on the Circuit Tracks itself. Novation says updating it is the
+      most important thing to do when you first plug in, as many features may not work otherwise. These
+      lessons are written for the latest version too, so what you see will match.
 
-      You update it with **Components**, Novation's companion app, which runs in your browser.
-    success: you know why updating comes first.
+      You update it with **Components**, an app from Novation that runs in your browser.
+    success: you know why updating comes first
   - id: open-components
     title: Open Components
     kind: self-tick
     instructions: |
-      With the Circuit Tracks still connected to your computer by USB, open Components in **Chrome**,
-      **Edge** or **Opera** (Safari and Firefox won't work). If the browser asks to let the site use
-      your MIDI devices, allow it: that's how Components talks to the Circuit Tracks.
+      Leave the Circuit Tracks plugged into your computer and open Components in **Chrome**, **Edge** or
+      **Opera**. It won't work in Safari or Firefox.
 
-      You should see your Circuit Tracks shown as connected, and whether you're signed in. If the web
-      version gives you trouble,
-      registered owners can download a standalone Components app instead, and on Windows Novation
-      recommends installing their driver.
-    success: Components shows your Circuit Tracks as connected.
+      Your browser might ask to let the site use your MIDI devices. Allow it, as that's how Components
+      talks to the Circuit Tracks. You'll then see your Circuit Tracks shown as connected, and whether
+      you're signed in.
+
+      If it doesn't work in the browser, you can download Components as an app once you've registered. On
+      Windows, Novation recommends installing their driver.
+    success: Components shows your Circuit Tracks as connected
     screenshots:
       - src: media/screens/components-connected.jpg
         alt: Components with a green Connected badge in the top right corner.
@@ -50,29 +51,30 @@ steps:
     kind: self-tick
     optional: true
     instructions: |
-      You don't have to sign in to use Components, but if you sign in with your Novation account it
-      can back up your Projects, Packs and templates to your account.
+      You can use Components without signing in. If you do sign in with your Novation account, you can
+      save copies of your Projects, Packs and templates online.
   - id: update
     title: Update the firmware
     kind: self-tick
     instructions: |
-      Components shows whether your Circuit Tracks' firmware is up to date. If it isn't, click
-      **Update firmware**.
+      Components will tell you if your firmware is up to date. If it is, mark this step and the next one
+      done.
 
-      **Don't unplug the cable or switch the Circuit Tracks off until the update has finished.** If it
-      was already up to date, mark this step and the next one done.
-    success: Components says your firmware is up to date, or the update has started.
+      If it isn't, click **Update firmware**. **Don't unplug the cable or switch the Circuit Tracks off
+      until the update has finished.**
+    success: Components says your firmware is up to date, or the update has started
   - id: confirm-update
     title: Confirm on the Circuit Tracks
     kind: self-tick
     highlight: [play]
     instructions: |
-      Components asks you to confirm by pressing **Play** on the Circuit Tracks itself. Press it, wait a
-      moment while the update runs, and the Circuit Tracks restarts on its own.
+      When Components asks you to confirm, press **Play** on the Circuit Tracks. The update takes a
+      moment, then the Circuit Tracks restarts on its own.
 
-      If the update fails, Novation's support article explains how to try again from Bootloader mode
-      (switch off, then hold **Scales**, **Preset** and **Note** while switching on).
-    success: the Circuit Tracks restarts on its own and Components says it is up to date.
+      If the update fails, you can try again from something called Bootloader mode. Switch off, then hold
+      **Scales**, **Preset** and **Note** while you switch back on. Novation's support article explains
+      the rest.
+    success: the Circuit Tracks has restarted and Components says it's up to date
     troubleshoot:
       - Update stuck or failed? Don’t unplug yet. Follow Novation’s support article linked above to
         retry from Bootloader mode.
@@ -83,25 +85,26 @@ steps:
     title: See what Components does
     kind: self-tick
     instructions: |
-      Have a look around. You won't need most of this yet, but it's good to know it's there:
+      Have a look around. You won't need most of this yet.
 
-      - **Packs**: a whole set of Projects, samples and Patches, loaded in one go. Holding more than
-        one Pack needs a microSD card, formatted the way Novation describes.
-      - **Samples**: drag audio files onto the drum sample slots. They're converted to mono, and a
-        storage meter shows how much space the whole set uses.
-      - **Patches**: synth sounds, as `.syx` files. These also work on the original Circuit.
-      - **MIDI templates**: decide which messages the macro knobs send when you control other synths
-        from the MIDI tracks. There are ready-made ones for popular synths.
-      - **Patch editor**: design synth sounds in detail, including what each macro knob does.
+      - **Packs** are complete sets of Projects, samples and Patches that you load in one go. To keep more
+        than one on the Circuit Tracks, you need a microSD card, formatted the way Novation describes.
+      - **Samples** are recordings the drum tracks play. You can drag in your own audio files. They're
+        converted to mono, and a meter shows how much space the whole set uses.
+      - **Patches** are synth sounds, saved as `.syx` files. They also work on the original Circuit.
+      - **MIDI templates** set what the macro knobs do when you're controlling another synth from the MIDI
+        tracks. There are ready-made ones for popular synths.
+      - **Patch editor** is where you design your own synth sounds, including what each macro knob does.
 
-      When you change anything in Components, save as you go.
-    success: you know where Packs, Samples and Patches live in Components.
+      Save as you go when you change anything in Components.
+    success: you know where to find Packs, Samples and Patches in Components
   - id: backup
-    title: Back up the factory Projects
+    title: Back up the demo tracks
     kind: self-tick
     instructions: |
-      Do this before you change anything on the Circuit Tracks. A backup is a copy of its whole
-      **Pack**: the 16 demo Projects, the drum samples and the synth Patches.
+      Do this before you change anything, so you can always get your Circuit Tracks back to how it
+      arrived. You'll save a copy of its **Pack**, which is the 16 demo Projects and all the drum and
+      synth sounds.
 
       With the Circuit Tracks connected and switched on:
 
@@ -122,7 +125,7 @@ steps:
       **To put it back later:** click **New Pack**, then **Upload Pack**, choose your file, click
       **Send** and pick the first Pack slot. This replaces everything on the Circuit Tracks, so back
       up anything of your own first.
-    success: a .circuittrackspack file is saved on your computer.
+    success: you have a .circuittrackspack file saved on your computer
     screenshots:
       - src: media/screens/components-get-pack.jpg
         alt: The Packs start screen, with Get Pack from Circuit Tracks highlighted.
