@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/genre.schema.json
 id: house-909
 title: Classic 909 house
-summary: The four-on-the-floor groove from Chicago and Detroit, built on Roland's TR-909 drum machine.
+summary: Dance music with a kick drum on every beat, from Chicago and Detroit, made with Roland's TR-909 drum machine
 history: |
   Roland released the **TR-909** drum machine in 1983. It mixed analogue sounds (kick, snare, clap,
   toms) with sampled cymbals and hi-hats, and it was the first Roland drum machine with MIDI. It sold
@@ -13,7 +13,7 @@ history: |
   hats and snappy clap became the sound of **house** and **techno**, often alongside Roland's TB-303
   bass synth for acid house. The basic house beat has hardly changed since.
 tempo: { min: 120, max: 128 }
-swing: Usually light, around 55–60%, to push the in-between sixteenth notes a little late.
+swing: Usually a little, around 55–60%, so the in-between hits play slightly late and the beat bounces.
 gear:
   - Roland TR-909 drum machine
   - Roland TB-303 bass synth (for acid house)
@@ -23,9 +23,9 @@ signaturePatterns:
   - name: Clap on two and four
     description: A clap or snare on the second and fourth beats, with the kick.
   - name: Off-beat open hat
-    description: An open hi-hat exactly halfway between each kick, giving the "pushing" feel.
+    description: A longer, ringing hi-hat exactly halfway between each kick.
   - name: Swung closed hats
-    description: Closed hi-hats on the in-between sixteenth notes, nudged late with swing.
+    description: Short hi-hats that fill in the gaps, played slightly late with swing.
 referenceTracks:
   - { artist: Daft Punk, title: Revolution 909, year: 1997 }
   - { artist: Adamski, title: Killer, year: 1990 }

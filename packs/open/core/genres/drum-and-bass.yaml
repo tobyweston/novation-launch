@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/genre.schema.json
 id: drum-and-bass
 title: Drum and bass
-summary: Fast, syncopated breakbeats over heavy sub-bass, born in the UK rave scene of the early 1990s.
+summary: Fast, busy drums over very low bass, from the UK rave scene of the early 1990s
 history: |
   Drum and bass grew out of the **UK rave scene** and breakbeat hardcore at the end of the 1980s.
   Producers such as 4hero, Doc Scott, LTJ Bukem, Goldie and Grooverider stripped hardcore back to
@@ -13,7 +13,7 @@ history: |
   Winstons' 1969 record "Amen, Brother", which became the basis for countless drum and bass beats.
   The most common pattern today is the **two-step**.
 tempo: { min: 165, max: 185 }
-swing: Usually straight. The shuffle comes from quiet ghost snares and hats between the main hits.
+swing: Usually none. The shuffled feel comes from quiet snares and hi-hats between the main hits.
 gear:
   - Samplers, for chopping up drum breaks
   - Sub-bass synths
@@ -21,11 +21,11 @@ signaturePatterns:
   - name: Two-step
     description: A kick on the first beat and just after the third, with snares on beats two and four.
   - name: Ghost snares
-    description: Quiet snare hits between the main beats that give the groove its rolling shuffle.
+    description: Quiet snare hits between the main ones, which make the beat sound like it's rolling along.
   - name: Eighth-note hats
-    description: Hi-hats on every eighth note driving the beat along.
+    description: Two hi-hats to every beat.
   - name: Rolls and variations
-    description: Fills, snare rolls and small changes from bar to bar, so the drums never sound looped.
+    description: Snare rolls and small changes from bar to bar, so the drums don't sound like a loop.
 referenceTracks:
   - { artist: Lennie De Ice, title: We Are I.E., year: 1991 }
   - { artist: The Winstons, title: 'Amen, Brother', year: 1969 }

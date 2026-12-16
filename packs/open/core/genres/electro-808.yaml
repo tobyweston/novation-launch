@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/genre.schema.json
 id: electro-808
 title: 808 electro
-summary: Robotic, syncopated drum-machine funk from the early 1980s, built on Roland's TR-808.
+summary: Robotic, funky music from the early 1980s, made with Roland's TR-808 drum machine
 history: |
   Roland made the **TR-808** from 1980 to 1983. Unlike its rival the Linn LM-1, which played
   recordings of real drums, the 808 made every sound with analogue circuits: clicky, spacey and
@@ -19,11 +19,11 @@ gear:
   - Roland TR-808 drum machine
 signaturePatterns:
   - name: Syncopated kick
-    description: Kicks that land between the beats as well as on them, so the groove pulls and pushes.
+    description: Kick drums that play between the beats as well as on them.
   - name: Clap and snare together
-    description: A clap and a snare on beats two and four at the same moment, for one big hit.
+    description: A clap and a snare at the same moment on beats two and four, so they sound like one big drum.
   - name: Busy closed hats with gaps
-    description: Sixteenth-note hi-hats with a few left out, and some softer than others, for funk.
+    description: Fast hi-hats with a few left out and some quieter than others, which makes them funky.
   - name: The long 808 boom
     description: A kick with its decay turned up so it rings out like a bass note.
 referenceTracks:
