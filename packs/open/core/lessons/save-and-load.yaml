@@ -3,7 +3,7 @@ id: save-and-load
 title: Save and load
 kind: skill
 status: draft
-summary: Start a Project of your own, save it to its own slot and load it again.
+summary: Start a Project of your own, save it and load it again
 estimatedMinutes: 10
 firmwareTarget: latest
 sources:
@@ -19,31 +19,31 @@ skills:
   requires: [projects-view]
 steps:
   - id: blank
-    title: Start from an empty slot
+    title: Start a new Project
     kind: self-tick
     highlight: [projects]
     instructions: |
-      Press **Projects** and press a **dim blue** pad: an empty slot (the bottom two rows are empty on
-      a new Circuit Tracks). You now have a blank Project.
-    success: the demo is gone and the pads are quiet when you press Play.
+      Press **Projects**, then press a **dim blue** pad. Dim blue means there's nothing saved there (on a
+      new Circuit Tracks, that's the bottom two rows). You now have a blank Project.
+    success: the demo is gone and you don't hear anything when you press Play
   - id: make-something
-    title: Make a change
+    title: Put something in it
     kind: self-tick
     highlight: [drum-1, pad-1, pad-5, pad-9, pad-13]
     instructions: |
-      Press **Drum 1** and tap a few pads in the top two rows to add kick drum steps (try pads 1, 5,
+      Press **Drum 1** and tap a few pads in the top two rows to add some kick drum hits (try pads 1, 5,
       9 and 13). Press **Play** to hear it and **Play** again to stop. It doesn't need to be good.
-    success: you hear your kick drum steps when you press Play.
+    success: you hear your kick drum when you press Play
   - id: save-here
     title: Save it
     kind: self-tick
     highlight: [save]
     instructions: |
-      Press **Save**: it flashes white. Press it again: it flashes green to confirm. Your Project is
-      saved in the slot you chose.
+      Press **Save** and it flashes white. Press it again and it flashes green, which means your Project
+      is saved on the pad you chose.
 
-      Pressing Save twice always saves to the current slot, replacing what was there.
-    success: Save flashes green.
+      Pressing Save twice always saves over the Project you're on.
+    success: Save flashes green
     troubleshoot:
       - Only flashed white? You pressed it once. Press **Save** a second time while it’s flashing to
         confirm.
@@ -52,21 +52,22 @@ steps:
     kind: self-tick
     highlight: [projects, save]
     instructions: |
-      To keep the original and save a copy, press **Projects**, then **Save**: Save and the current
-      Project's pad flash white. Press a different, empty pad, which flashes green to confirm.
-    success: the empty pad you chose flashes green and turns bright blue.
+      If you want to keep the original as it is, you can save a copy. Press **Projects**, then **Save**.
+      Save and the pad for the Project you're on will flash white. Press a different, empty pad and it
+      will flash green.
+    success: the empty pad you chose flashes green and turns bright blue
   - id: load
     title: Load it back
     kind: self-tick
     highlight: [projects]
     instructions: |
-      In **Projects**, press a demo pad to load it, then press your Project's pad to load your work
-      again.
-    success: your kick pattern plays again after you load your Project.
+      In **Projects**, press a demo pad to load that demo. Then press the pad for your Project to load your
+      music again.
+    success: your kick drum plays again after you load your Project
   - id: demos-are-safe
     title: The demos are safe
     kind: self-tick
     instructions: |
-      You can save over the demo slots if you want the space: you backed them up in Components, and
-      Components can put them back.
-    success: you know the demos can always be put back.
+      If you run out of space, it's fine to save over the demos. You backed them up in Components, so you
+      can put them back whenever you like.
+    success: you know the demos can always be put back
