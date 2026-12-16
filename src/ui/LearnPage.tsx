@@ -98,7 +98,7 @@ export function LearnPage({
         </section>
       ) : (
         <p className="resume">
-          {selected ? `You've finished ${selected.title}.` : "You've finished all the lessons"}
+          {selected ? `You've finished ${selected.title}` : "You've finished all the lessons"}
         </p>
       )}
 

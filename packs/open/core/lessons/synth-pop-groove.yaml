@@ -81,7 +81,8 @@ steps:
     highlight: [pad-1, pad-3, pad-5, pad-7, pad-25, pad-32]
     instructions: |
       With the music stopped, you add a note by **holding a step pad and pressing a keyboard pad**. This
-      bassline jumps between a low A and a high A, which you'll have heard on a lot of 80s records:
+      bassline fills the first half of the bar. It jumps between a low A and a high A, which you'll
+      have heard on a lot of 80s records:
 
       - hold **pad 1**, press **pad 25** (low A)
       - hold **pad 3**, press **pad 32** (high A)
