@@ -3,7 +3,7 @@ id: panel-tour
 title: Panel tour
 kind: skill
 status: draft
-summary: Find your way around the knobs, pads and buttons, and what each group is for.
+summary: What the knobs, pads and buttons are for, and where to find them
 estimatedMinutes: 10
 firmwareTarget: latest
 sources:
@@ -33,24 +33,24 @@ steps:
         master-filter,
       ]
     instructions: |
-      Along the top: **Master Volume** on the left, the eight **Macro** knobs in the middle, and the
-      big **Master Filter** on the right.
+      Along the top you have **Master Volume** on the left, the eight **Macro** knobs in the middle and
+      the big **Master Filter** on the right.
 
-      The Macros change what they do depending on the track and view you're in. The labels printed
-      under them describe what they do to the synth sounds.
-    success: you can point to Master Volume, the eight Macros and the Master Filter.
+      What the Macros do depends on which track and view you're in. The labels printed under them tell
+      you what they do to the synth sounds.
+    success: you can point to Master Volume, the eight Macros and the Master Filter
   - id: master-filter
-    title: Sweep the Master Filter
+    title: Try the Master Filter
     kind: detected
     expect: { type: cc, channel: 16, controller: 74 }
     highlight: [master-filter]
     instructions: |
-      The Master Filter works on the whole mix and is always active. It clicks into place in the
-      middle, where it does nothing. Turn it **left** to cut the high frequencies (a low-pass filter)
-      or **right** to cut the lows (a high-pass filter). Give it a turn.
+      The Master Filter changes the sound of everything that's playing. In the middle it clicks into place
+      and does nothing. Turn it **left** to take out the high sounds (a low-pass filter) or **right** to
+      take out the low ones (a high-pass filter).
 
-      Try it while a demo is playing (press **Play**) to hear it, then set it back to the middle.
-    success: the sound goes muffled as you turn left, thin as you turn right, and normal in the middle.
+      Press **Play** so you have something to listen to, give it a turn, then set it back to the middle.
+    success: the sound goes muffled as you turn left, thin as you turn right, and normal in the middle
     troubleshoot:
       - Step not ticking off? Make sure you’re turning the big knob on the far right, not a Macro.
       - No sound change? Press **Play** first so there’s something to hear.
@@ -59,59 +59,66 @@ steps:
     kind: self-tick
     highlight: [pad-1, pad-8, pad-25, pad-32]
     instructions: |
-      The four rows of eight pads are where you play and program. What they show changes with the
-      view you've chosen: often the top two rows are the steps of the pattern and the bottom two
-      rows are the notes or sounds you can play.
-    success: you can find the top-left pad (pad 1) and the bottom-right pad (pad 32).
+      The four rows of eight pads are where you play and programme your music. What they show depends on
+      the view you're in. Often the top two rows are the steps of the pattern (the loop that plays round
+      and round) and the bottom two rows are the notes or sounds you can play.
+    success: you can find the top-left pad (pad 1) and the bottom-right pad (pad 32)
   - id: tracks
     title: The eight track buttons
     kind: self-tick
     highlight: [synth-1, synth-2, midi-1, midi-2, drum-1, drum-2, drum-3, drum-4]
     instructions: |
-      Above the pads are the track buttons: **Synth 1** and **2** (the two built-in synths), **MIDI 1**
-      and **2** (for controlling other gear), and **Drum 1** to **4**. Pressing one shows that track on
-      the pads. Each track has its own colour, which the pads use too.
-    success: pressing each track button changes the colour of the pads.
+      Above the pads are the track buttons. **Synth 1** and **2** are the two built-in synths, **MIDI 1**
+      and **2** are for controlling other gear, and **Drum 1** to **4** are for drums.
+
+      Press one to see that track on the pads. Each track has its own colour.
+    success: pressing each track button changes the colour of the pads
   - id: step-buttons
     title: Editing steps
     kind: self-tick
     highlight: [note, velocity, gate, pattern-settings]
     instructions: |
-      Down the left: **Note**, **Velocity** and **Gate** switch the pads to editing what each step
-      plays, how hard, and for how long. **Pattern Settings** sets a pattern's length, speed and
-      direction.
-    success: you can find Note, Velocity, Gate and Pattern Settings on the left.
+      The buttons down the left let you change the steps in your pattern. **Note** is for what a step
+      plays, **Velocity** is for how hard it plays and **Gate** is for how long it lasts.
+      **Pattern Settings** changes how long the pattern is, how fast it goes and which direction it plays in.
+    success: you can find Note, Velocity, Gate and Pattern Settings on the left
   - id: views
-    title: The views down the right
+    title: Patterns, Mixer and FX
     kind: self-tick
     highlight: [patterns, mixer, fx, preset, scales]
     instructions: |
-      **Patterns** stores and chains patterns, **Mixer** sets each track's level and mute, and **FX**
-      adds reverb and delay. On the left, **Preset** picks the current track's sound and **Scales**
-      picks the musical scale for the synth pads.
-    success: you can find Patterns, Mixer and FX on the right.
+      On the right, **Patterns** is where you store patterns and chain them together, **Mixer** sets how
+      loud each track is and lets you mute it, and **FX** adds effects (reverb and delay).
+
+      On the left, **Preset** chooses the sound for the track you're on, and **Scales** chooses which
+      notes are on the synth pads.
+    success: you can find Patterns, Mixer and FX on the right
   - id: transport
     title: Play and Record
     kind: self-tick
     highlight: [play, record]
     instructions: |
-      **Play** starts and stops the sequencer. **Record** records what you play on the pads (and
-      knob movements) into the pattern.
-    success: you can find Play and Record at the bottom right.
+      **Play** starts and stops your pattern. **Record** records what you play on the pads, and any knobs
+      you turn, into the pattern.
+    success: you can find Play and Record at the bottom right
   - id: top-row
-    title: The row of buttons under the knobs
+    title: The buttons under the knobs
     kind: self-tick
     highlight: [scales, up, down, step-page, tempo-swing, clear, duplicate, save, projects, shift]
     instructions: |
-      Under the knobs: the **up** and **down** arrows page through things like octaves and pattern
-      pages; **Step Page** flips between steps 1–16 and 17–32; **Tempo/Swing** sets the speed and feel;
-      **Clear** and **Duplicate** delete and copy; **Save** and **Projects** save and load your work;
-      and **Shift** gets to the second functions printed in small text above some buttons.
-    success: you can find Shift and Save in the row under the knobs.
+      There's a row of buttons under the knobs:
+
+      - the **up** and **down** arrows move through things like octaves and pages
+      - **Step Page** switches between steps 1–16 and 17–32
+      - **Tempo/Swing** sets the speed and feel
+      - **Clear** deletes and **Duplicate** copies
+      - **Save** and **Projects** save and load your music
+      - **Shift** gets to the second functions, printed in small text above some buttons
+    success: you can find Shift and Save in the row under the knobs
   - id: reference
-    title: Keep the panel reference handy
+    title: Find the panel reference
     kind: self-tick
     optional: true
     instructions: |
-      The **Panel reference** link at the top of this app shows every control with its Shift
-      function. Click any control there to see its name.
+      If you forget what something is, click **Panel reference** at the top of this app. It shows every
+      button and knob, including what each one does with Shift. Click any of them to see its name.
