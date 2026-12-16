@@ -3,7 +3,7 @@ id: connect-and-power
 title: Connect and power on
 kind: skill
 status: draft
-summary: Charge it, connect your headphones or speakers, switch on and hear the first demo.
+summary: Switch on your Circuit Tracks and listen to one of the demo tracks
 estimatedMinutes: 10
 firmwareTarget: latest
 sources:
@@ -19,95 +19,104 @@ steps:
     kind: self-tick
     highlight: [usb-c, power-button]
     instructions: |
-      Connect the USB cable from the power adapter to the **USB-C port on the back** of the Circuit
-      Tracks, and plug the adapter into the wall.
+      Use the USB cable to connect the power adapter to the **USB-C port on the back** of the Circuit
+      Tracks, then plug the adapter into the wall. You'll use the same port later to connect to your
+      computer.
 
-      This port is both the power input and the computer connection. The Circuit Tracks also has a
-      built-in battery that lasts up to about 4 hours and takes up to about 4 hours to charge. While it
-      charges, the power button on the back lights green.
-    success: the power button on the back glows green while it charges.
+      The Circuit Tracks has a battery, so you don't have to keep it plugged in. It takes up to about 4
+      hours to charge and lasts up to about 4 hours. The power button on the back lights green while it's
+      charging.
+    success: the power button on the back glows green while it charges
   - id: volume-down
     title: Turn the volume down
     kind: self-tick
     highlight: [master-volume]
     instructions: |
-      Before you connect anything you'll listen through, turn **Master Volume** (the knob at the top
-      left) most of the way down. You can turn it up once you know how loud it is.
-    success: Master Volume is turned well down, towards the left.
+      Turn **Master Volume** (the knob at the top left) most of the way down before you plug in your
+      headphones or speakers, in case it's loud. You can turn it up later.
+    success: Master Volume is most of the way down, towards the left
   - id: audio
     title: Connect your headphones or speakers
     kind: self-tick
     highlight: [headphones, out-left, out-right]
     instructions: |
-      On the back panel, either:
+      Both plug into the back.
 
-      - plug your **headphones** into the headphone socket, or
-      - connect the **main outputs** (L/Mono and R) to your speakers, amplifier, mixer or audio
-        interface. If you only connect L/Mono, you get a mono mix of both sides.
+      - **Headphones** go in the headphone socket.
+      - **Speakers** go in the **main outputs**, L/Mono and R, through an amplifier, mixer or audio
+        interface if they don't have their own power. If you only use L/Mono, you'll hear the left and
+        right combined.
 
-      The main outputs keep working when headphones are plugged in.
-    success: your headphones or speakers are plugged into the back panel.
+      Plugging in headphones doesn't turn your speakers off.
+    success: your headphones or speakers are plugged into the back
   - id: switch-on
-    title: Switch on
+    title: Switch it on
     kind: self-tick
     highlight: [power-button]
     instructions: |
-      Press and hold the **power button** on the back for about a second. (It needs a long press so you
-      can't switch it on or off by accident.)
+      Press and hold the **power button** on the back for about a second. A quick press won't do
+      anything, so you can't switch it on or off by accident.
 
-      The pads show a start-up pattern for about five seconds, then fill from red to green as the
-      device loads, then settle on the main display.
-    success: the pads finish their start-up light show and settle on the main display.
+      The pads will light up in a pattern for about five seconds, then fill from red to green while it
+      loads. When it's ready, they change to the main display.
+    success: the pads have finished their start-up pattern and are showing the main display
     troubleshoot:
       - Nothing happens? Hold the power button for a full second; a quick tap is ignored.
       - Still dark? The battery may be flat. Leave it on the power adapter for a few minutes and try
         again.
   - id: first-sound
-    title: Hear the first demo
+    title: Play the first demo
     kind: self-tick
     highlight: [play]
     instructions: |
-      The Circuit Tracks comes with 16 demo Projects already loaded. Press **Play** to hear the first
-      one, and turn **Master Volume** up to a comfortable level.
+      There are 16 demo tracks already on your Circuit Tracks (it calls them Projects). Press **Play**
+      to hear the first one, and turn **Master Volume** up until it's comfortable.
 
-      Press **Play** again to stop. You'll explore the demos properly in a later lesson.
-    success: you hear a beat, and a white light moves across the top two rows of pads.
+      Press **Play** again to stop. You'll try the other demos in a later lesson.
+    success: you can hear a beat and see a white light moving across the top two rows of pads
     troubleshoot:
       - Pads moving but no sound? Turn **Master Volume** up, and check your headphones or speakers
         are plugged into the back and switched on.
       - Sound very muffled or thin? The **Master Filter** (the big knob top right) may be turned.
         Set it back to the middle, where it clicks.
   - id: midi
-    title: Connect other MIDI gear
+    title: Connect other synths or keyboards
     kind: self-tick
     optional: true
     highlight: [midi-in, midi-out, midi-thru]
     instructions: |
-      If you have other synths or controllers, the back panel has **MIDI In**, **Out** and **Thru** on
-      standard 5-pin DIN sockets. Use them to play other gear from the Circuit Tracks' MIDI tracks, or
-      to play the Circuit Tracks' synths from a keyboard.
+      Music gear uses something called MIDI to send notes from one device to another. There are three
+      MIDI sockets on the back, **MIDI In**, **Out** and **Thru**. They're round and take a 5-pin DIN
+      cable.
+
+      With these you can play another synth using the Circuit Tracks' MIDI tracks, or play the Circuit
+      Tracks' synths from a keyboard.
   - id: sync
-    title: Sync with analogue gear
+    title: Keep other gear in time
     kind: self-tick
     optional: true
     highlight: [sync-out]
     instructions: |
-      The **Sync** socket on the back (3.5 mm) sends a clock pulse that follows the tempo, for keeping
-      analogue gear such as a modular system or drum machine in time. By default it sends two pulses
-      per beat; you can change this in Setup View later.
+      If you have analogue gear, like a drum machine or a modular synth, the **Sync** socket on the back
+      (3.5 mm) can keep it in time with your music.
+
+      It sends two pulses per beat, at whatever speed you're playing. You can change that in Setup View
+      later.
   - id: record
-    title: Record into a computer
+    title: Record onto your computer
     kind: self-tick
     optional: true
     highlight: [out-left, out-right]
     instructions: |
-      The USB connection carries MIDI, not audio. To record the Circuit Tracks into your computer,
-      connect its **main outputs** to an audio interface.
+      The USB cable sends MIDI to your computer, but not sound. To record what you play, you'll need an
+      audio interface, which is a box that gets sound into a computer. Connect the **main outputs** to
+      it.
   - id: inputs
-    title: Bring in other sounds
+    title: Play other gear through it
     kind: self-tick
     optional: true
     highlight: [input-1, input-2]
     instructions: |
-      **Inputs 1 and 2** on the back take line-level audio from other gear. That sound is mixed with the
-      Circuit Tracks' own sounds and can go through its effects.
+      If you have another instrument with a line output, plug it into **Inputs 1 and 2** on the back.
+      You'll hear it along with the Circuit Tracks' own sounds, and you can put the Circuit Tracks'
+      effects on it.
