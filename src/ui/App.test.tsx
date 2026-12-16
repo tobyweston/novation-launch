@@ -304,7 +304,7 @@ describe('Lesson player', () => {
     await user.click(screen.getByRole('button', { name: 'Done' }))
     await user.click(screen.getByRole('button', { name: 'Previous step' }))
 
-    expect(screen.getByText('You’ve done this step.')).toBeInTheDocument()
+    expect(screen.getByText('You’ve done this step')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Continue' }))
     expect(screen.getByText('Step 2 of 2')).toBeInTheDocument()
@@ -362,7 +362,7 @@ describe('Lesson player', () => {
     window.location.hash = '#/lesson/second'
     renderApp()
 
-    expect(screen.getByText(/tick this off when it hears it/)).toBeInTheDocument()
+    expect(screen.getByText(/the app can tick this off for you/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
     await user.click(screen.getByRole('button', { name: 'Mark as done' }))
     expect(screen.queryByText(/Heard it/)).toBeNull()

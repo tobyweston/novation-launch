@@ -450,7 +450,7 @@ function StepCard({
 
         {outcome && (
           <p className="step-finished">
-            <CheckIcon /> {outcome === 'done' ? 'You’ve done this step.' : 'You skipped this step.'}
+            <CheckIcon /> {outcome === 'done' ? 'You’ve done this step' : 'You skipped this step'}
           </p>
         )}
 
@@ -459,7 +459,7 @@ function StepCard({
             <span className={`dot${connected ? ' live' : ''}`} aria-hidden="true" />
             {connected
               ? 'Listening. This step ticks itself off when you do it on your Circuit Tracks.'
-              : 'The app can tick this off when it hears it from your Circuit Tracks. Connect it at the top of the page, or mark it done yourself.'}
+              : 'Connect your Circuit Tracks at the top of the page and the app can tick this off for you. Or you can mark it done yourself.'}
           </p>
         )}
 
@@ -483,7 +483,7 @@ function StepCard({
             )}
             {step.kind === 'applied' && (
               <>
-                <Tip text="You made this change on your Circuit Tracks. Ticks the step off and sends nothing.">
+                <Tip text="Choose this if you've already made the change on your Circuit Tracks. The app won't send anything.">
                   <button type="button" className="button primary" onClick={() => onDone()}>
                     I did it myself
                   </button>
@@ -491,7 +491,7 @@ function StepCard({
                 <Tip
                   text={
                     connected
-                      ? 'The app sends this step’s settings to your Circuit Tracks over USB, then ticks the step off. You’ll hear them when you press Play or tap the lit pad.'
+                      ? 'The app will set this up on your Circuit Tracks and mark the step done. You’ll hear it when you press Play or tap the lit pad.'
                       : 'The app can do this step for you. Connect your Circuit Tracks first.'
                   }
                 >
@@ -554,7 +554,7 @@ function StepCard({
                 callouts={pointed?.controls.filter((id) => !id.startsWith('pad-'))}
               />
               <figcaption>
-                Lit: the controls for this step.{' '}
+                The buttons and knobs for this step are lit up.{' '}
                 {step.highlight.some((id) => !rearControls[id]) && (
                   <>
                     <a href="#/panel">Open the panel reference</a>.{' '}
@@ -640,7 +640,7 @@ function LessonComplete({
       </h2>
       {lesson.target && (
         <p className="lead">
-          Play your pattern on the Circuit Tracks, then hear the finished part above to compare.
+          Play your pattern on the Circuit Tracks, then press Hear the whole track above to compare.
         </p>
       )}
       <div className="actions">

@@ -37,7 +37,7 @@ export function GenrePage({ genre, catalog }: { genre: GenreCard; catalog: Catal
       <h2>History</h2>
       <Markdown>{genre.history}</Markdown>
 
-      <h2>Signature patterns</h2>
+      <h2>Typical patterns</h2>
       <ul>
         {genre.signaturePatterns.map((p) => (
           <li key={p.name}>
