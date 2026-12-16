@@ -4,7 +4,7 @@ title: Build a drum and bass two-step
 kind: skill
 status: draft
 genre: drum-and-bass
-summary: Program the two-step at 174 BPM, then bring it to life with ghost snares, probability and micro steps.
+summary: Make a fast drum and bass beat, then add quiet hits, hits that only play some of the time and a snare roll
 estimatedMinutes: 30
 firmwareTarget: latest
 sources:
@@ -24,7 +24,7 @@ steps:
     kind: self-tick
     highlight: [projects]
     instructions: |
-      Press **Projects** and choose an empty (dim blue) slot.
+      Press **Projects** and choose an empty (dim blue) pad.
   - id: sounds
     hear: []
     title: Choose your sounds
@@ -37,96 +37,97 @@ steps:
       - { type: cc, channel: 10, controller: 44, value: 3 }
       - { type: cc, channel: 10, controller: 50, value: 4 }
     instructions: |
-      Drum and bass needs a tight kick and a cracking snare:
+      For drum and bass you want a tight kick and a sharp snare:
 
       - **Drum 1**: a kick (pads 17–18)
       - **Drum 2**: a snare (pads 19–20), for the main hits
-      - **Drum 3**: another snare, for the quiet ghost hits (it can be the same sound)
+      - **Drum 3**: another snare, for some quiet hits later on (it can be the same sound)
       - **Drum 4**: a closed hi-hat (pads 21–22)
 
-      Or let the app pick from the first kit.
+      Or the app can pick from the first kit for you.
   - id: tempo
     title: Set the tempo to 174
     kind: self-tick
     highlight: [tempo-swing, macro-1, macro-2]
     instructions: |
-      Press **Tempo/Swing** and turn **Macro 1** to **174 BPM**, a classic drum and bass tempo
-      (the genre runs from about 165 to 185). Leave swing (**Macro 2**) at **50**.
+      Press **Tempo/Swing** and turn **Macro 1** to **174 BPM**. Drum and bass is fast, usually somewhere
+      between 165 and 185. Leave swing (**Macro 2**) at **50**.
   - id: hats
     hear: ['drum-4']
-    title: Hats on every eighth note
+    title: Add the hi-hats
     kind: self-tick
     highlight: [drum-4, pad-1, pad-3, pad-5, pad-7, pad-9, pad-11, pad-13, pad-15]
     instructions: |
-      Press **Drum 4** and tap the **odd pads: 1, 3, 5, 7, 9, 11, 13 and 15**. At 174 BPM that's
-      already a fast, driving pulse.
+      Press **Drum 4** and tap the **odd pads: 1, 3, 5, 7, 9, 11, 13 and 15**. That's two hi-hats to every
+      beat (eighth notes), which is already quick at 174 BPM.
   - id: two-step
     hear: ['drum-1', 'drum-2']
-    title: The two-step
+    title: Add the kick and snare
     kind: self-tick
     highlight: [drum-1, drum-2, pad-1, pad-11, pad-5, pad-13]
     instructions: |
-      Press **Drum 1** and tap **pads 1 and 11**: a kick on the first beat and one just after the
-      third. Then press **Drum 2** and tap **pads 5 and 13**: snares on beats two and four. Press
-      **Play**. That stepping kick-snare-kick-snare is the two-step, the most common pattern in drum
-      and bass.
+      Press **Drum 1** and tap **pads 1 and 11**, for a kick on the first beat and one just after the
+      third. Then press **Drum 2** and tap **pads 5 and 13**, for snares on beats two and four.
+
+      Press **Play**. That kick, snare, kick, snare pattern is called the two-step, and it's the most
+      common beat in drum and bass.
   - id: ghosts
     hear: ['drum-3']
-    title: Add ghost snares
+    title: Add two more snares
     kind: self-tick
     highlight: [drum-3, pad-8, pad-15]
     instructions: |
-      Press **Drum 3** and tap **pads 8 and 15**. These are **ghost snares**: extra snare hits between
-      the main ones. Right now they're as loud as the real snares, which sounds cluttered.
+      Press **Drum 3** and tap **pads 8 and 15**. Extra snare hits between the main ones are called **ghost
+      snares**. At the moment they're as loud as the main snares and it sounds cluttered, which you'll fix
+      next.
   - id: ghost-velocity
     hear: ['drum-3']
-    title: Make the ghosts quiet
+    title: Make the ghost snares quiet
     kind: self-tick
     highlight: [velocity, pad-8, pad-15, pad-21]
     instructions: |
-      With **Drum 3** selected, press **Velocity**. Select **pad 8** and press **pad 21** (the fifth
-      pad of the fader) to drop it to velocity 40. Do the same for **pad 15**.
+      With **Drum 3** selected, press **Velocity**. Select **pad 8** and press **pad 21** (the fifth pad of
+      the fader) to drop it to velocity 40. Do the same for **pad 15**.
 
-      Now the ghosts are felt more than heard, and the beat starts to roll. That's why they're on their
-      own track: you can make them quiet without touching the main snares.
+      Now you can only just hear them, and the beat starts to roll. Having them on their own track means
+      you can make them quiet without changing the main snares.
   - id: probability
-    title: Let some hits happen only sometimes
+    title: Make some hits play only sometimes
     kind: self-tick
     highlight: [shift, pattern-settings, pad-15, pad-20]
     instructions: |
-      Hold **Shift** and press **Pattern Settings** to open **Probability**. With **Drum 3** still
-      selected, press **pad 15**, then press **pad 20** (the fourth pad of the row of eight): that ghost
-      now plays only **50%** of the time.
+      Hold **Shift** and press **Pattern Settings** to open **Probability**. With **Drum 3** still selected,
+      press **pad 15**, then press **pad 20** (the fourth pad of the row of eight). That ghost snare will
+      now play only **50%** of the time.
 
-      Each pass of the pattern is now slightly different, so the beat sounds less like a loop. Try it on
-      a hi-hat too: press **Drum 4**, pick **pad 15**, and set it to 75% (**pad 22**).
+      The pattern comes out slightly different each time round, so it sounds less like a loop. Try it on a
+      hi-hat too: press **Drum 4**, pick **pad 15**, and set it to 75% (**pad 22**).
   - id: micro-roll
-    title: A snare roll with micro steps
+    title: Add a snare roll
     kind: self-tick
     highlight: [drum-2, shift, gate, pad-16, pad-17, pad-19, pad-21]
     instructions: |
-      Each step can be split into six tiny **micro steps**. Press **Drum 2**, then hold **Shift** and
-      press **Gate** to open **Micro Step View**.
+      Each step can be split into six smaller ones, called **micro steps**. Press **Drum 2**, then hold
+      **Shift** and press **Gate** to open **Micro Step View**.
 
-      Select **pad 16** (the last step), then turn on micro steps **1, 3 and 5** with **pads 17, 19
-      and 21**. The last step now fires three quick snare hits: a roll that throws the beat back to the
-      top of the bar.
+      Select **pad 16** (the last step), then turn on micro steps **1, 3 and 5** with **pads 17, 19 and 21**.
+      The last step now plays three quick snare hits, a roll that leads back to the start of the bar.
   - id: nudge
-    title: Nudge a ghost off the grid
+    title: Make a ghost snare a bit late
     kind: self-tick
     optional: true
     highlight: [drum-3, pad-8, pad-17, pad-18]
     instructions: |
-      Still in Micro Step View, press **Drum 3** and select **pad 8**. Turn off **pad 17** (on the step)
-      and turn on **pad 18**: the ghost now lands a sixth of a step late, which loosens the groove
-      like a real drummer.
+      You're still in Micro Step View. Press **Drum 3** and select **pad 8**. Turn off **pad 17** (on the
+      step) and turn on **pad 18**.
+
+      The ghost snare now plays a sixth of a step late, which sounds looser and more like a real drummer.
   - id: save
     title: Save your beat
     kind: self-tick
     highlight: [save]
     instructions: |
-      Press **Save** twice. You've built a rolling drum and bass two-step, and learned ghost notes,
-      probability and micro steps.
+      Press **Save** twice, and you've made a drum and bass beat.
 target:
   bpm: 174
   drums:
