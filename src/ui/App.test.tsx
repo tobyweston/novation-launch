@@ -27,7 +27,7 @@ describe('Landing page', () => {
     render(<App device={device} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Launch' })).toBeInTheDocument()
     expect(screen.getByText(/Not made or endorsed by Novation/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Start from the box' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Start with unboxing' })).toHaveAttribute(
       'href',
       '#/start',
     )

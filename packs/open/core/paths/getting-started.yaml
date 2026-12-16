@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/path.schema.json
 id: getting-started
 title: Getting started
-summary: Take a brand-new Circuit Tracks from the box to finding your way around it.
+summary: Unbox your Circuit Tracks, set it up and learn what all the buttons do.
 order: 0
 lessons:
   - unboxing

@@ -85,7 +85,7 @@ export function Landing({
             Launch
           </h1>
           <p className="hero-promise">
-            Go from unboxing your Circuit Tracks to making music, one guided step at a time.
+            From unboxing your Circuit Tracks to making music, one lesson at a time.
           </p>
           <div className="hero-actions">
             {returning && resume ? (
@@ -101,16 +101,17 @@ export function Landing({
             ) : (
               <>
                 <a className="button primary large" href="#/start">
-                  Start from the box
+                  Start with unboxing
                 </a>
                 <a className="button quiet large" href="#how">
-                  See how it works
+                  How it works
                 </a>
               </>
             )}
           </div>
           <p className="independent">
-            An independent learning companion. Not made or endorsed by Novation or Focusrite.
+            A companion app for learning the Circuit Tracks. Not made or endorsed by Novation or
+            Focusrite.
           </p>
         </div>
 
@@ -137,33 +138,37 @@ export function Landing({
       <main>
         <section id="how" className="landing-section" aria-labelledby="how-title">
           <h2 id="how-title" className="display">
-            The Circuit Tracks stays in front of you. The app sits beside it.
+            How it works
           </h2>
           <p className="lead">
-            Each lesson is a short run of steps. You do every one on the device itself, with the
-            controls you need lit up on screen.
+            The lessons teach you how to use the Circuit Tracks, even if you've never touched one.
+            You follow along on the device, and the app shows you which buttons to press and what
+            they do.
           </p>
           <ol className="how-steps">
             <li>
               <span className="how-number">Step 1</span>
-              <h3>Plug in with USB</h3>
+              <h3>Connect your device</h3>
               <p>
-                In Chrome or Edge, the app connects to your Circuit Tracks in a click. No account,
-                nothing to install.
+                Plug it into your computer with the USB cable, switch it on and open this page in
+                Chrome or Edge.
               </p>
             </li>
             <li>
               <span className="how-number">Step 2</span>
-              <h3>Follow one step at a time</h3>
+              <h3>Choose a tutorial</h3>
               <p>
-                Each step shows which knob or pad to use and tells you what you should see or hear
-                when it's right.
+                Start with the unboxing tutorial. If you know your way around already, learn to
+                create specific styles of music or recreate some classics.
               </p>
             </li>
             <li>
               <span className="how-number">Step 3</span>
-              <h3>Hear it come together</h3>
-              <p>Play the finished part before you start, then compare it with yours at the end.</p>
+              <h3>Follow along</h3>
+              <p>
+                The app highlights each button, pad or knob as you need it and tells you what you
+                should see or hear.
+              </p>
             </li>
           </ol>
         </section>
@@ -172,16 +177,15 @@ export function Landing({
           <div className="landing-band-inner">
             <div>
               <h2 id="listens-title" className="display">
-                It listens while you play.
+                Interactive tutorials
               </h2>
               <p className="lead">
-                When you hit a pad, turn a knob or plug in, the Circuit Tracks tells the app, and
-                the step ticks itself off. Some actions, like changing views, send nothing, so for
-                those you mark the step done yourself.
+                When your device is connected, the app can programme it for you and listen as you
+                play to track your progress.
               </p>
               <p className="muted">
-                No Circuit Tracks to hand? A simple emulator lets you try the lessons in the
-                browser.
+                If you don't have your Circuit Tracks with you, you can try the tutorials with a
+                simple emulator.
               </p>
             </div>
             <div className="listen-demo" aria-hidden="true">
@@ -196,12 +200,12 @@ export function Landing({
 
         <section className="landing-section" aria-labelledby="paths-title">
           <h2 id="paths-title" className="display">
-            Start at the box. Finish with a beat.
+            Lessons
           </h2>
           <div className="landing-paths">
             {first && (
               <a className="path-feature" href={returning ? learnHref(first.id) : '#/start'}>
-                <span>Begin here, {first.lessons.length} short lessons</span>
+                <span>Start here, {first.lessons.length} short lessons</span>
                 <h3>{first.title}</h3>
                 <p>{first.summary}</p>
                 <span className="path-feature-action">
