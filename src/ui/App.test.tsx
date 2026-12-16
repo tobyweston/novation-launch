@@ -244,6 +244,12 @@ describe('Lesson player', () => {
     })
   })
 
+  it('says how long the lesson takes', () => {
+    window.location.hash = '#/lesson/first'
+    renderApp()
+    expect(screen.getByText('Takes about 5 minutes')).toBeInTheDocument()
+  })
+
   it('says how to tell a step worked, and what to try when it does not', () => {
     window.location.hash = '#/lesson/first'
     renderApp()

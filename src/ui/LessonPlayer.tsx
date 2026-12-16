@@ -131,6 +131,21 @@ export function LessonPlayer({ lesson, catalog, progress, update }: Props) {
           </a>
           <h1 className="page-title">{lesson.title}</h1>
           <p className="muted lesson-summary">{lesson.summary}</p>
+          {lesson.estimatedMinutes && (
+            <p className="lesson-duration">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.5" />
+                <path
+                  d="M8 4.5V8l2.5 1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Takes about {lesson.estimatedMinutes} minutes
+            </p>
+          )}
           {pack && (
             <p className="from-device">
               On {emulated ? 'the emulator' : 'your Circuit Tracks'}:{' '}
