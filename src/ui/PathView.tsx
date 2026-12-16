@@ -62,7 +62,19 @@ export function PathView({
               aria-label={lesson.title}
               className={`lesson ${status}${lesson.id === next?.id ? ' next' : ''}`}
             >
-              <span className="lesson-marker" aria-hidden="true" />
+              <span className="lesson-marker" aria-hidden="true">
+                {status === 'complete' && (
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M5.5 10.5l3 3 6-6.5"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+              </span>
               <div className="lesson-text">
                 <a href={lessonHref(lesson.id)}>{lesson.title}</a>
                 <p>{lesson.summary}</p>
