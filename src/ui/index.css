@@ -2233,3 +2233,47 @@ span.step-chevron {
     gap: 0.75rem;
   }
 }
+
+.landing mark {
+  padding: 0 0.15em;
+  background: var(--amber);
+  color: #000;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+#how .lead mark {
+  font-weight: 600;
+}
+
+/* In the listening demo the highlight sweeps on, as if the app has just heard the knob. */
+.listen-heard mark {
+  background: linear-gradient(var(--amber), var(--amber)) left / 100% 100% no-repeat;
+  animation: listen-heard-light 4s ease-out infinite;
+}
+
+@keyframes listen-heard-light {
+  0%,
+  25% {
+    background-size: 0% 100%;
+    color: inherit;
+  }
+  33% {
+    color: #000;
+  }
+  38%,
+  92% {
+    background-size: 100% 100%;
+    color: #000;
+  }
+  100% {
+    background-size: 0% 100%;
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-heard mark {
+    animation: none;
+  }
+}

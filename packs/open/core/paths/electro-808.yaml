@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/path.schema.json
 id: electro-808
 title: 808 electro
-summary: Make an early-80s electro beat, and learn how to put hits off the beat and make some louder than others.
+summary: Make an early-80s electro beat, and learn how to put hits off the beat and make some louder than others
 order: 20
 lessons:
   - electro-808-beat

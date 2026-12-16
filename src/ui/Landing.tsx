@@ -85,7 +85,7 @@ export function Landing({
             Launch
           </h1>
           <p className="hero-promise">
-            From unboxing your Circuit Tracks to making music, one lesson at a time.
+            From unboxing your Circuit Tracks to making music, one lesson at a time
           </p>
           <div className="hero-actions">
             {returning && resume ? (
@@ -141,9 +141,9 @@ export function Landing({
             How it works
           </h2>
           <p className="lead">
-            The lessons teach you how to use the Circuit Tracks, even if you've never touched one.
-            You follow along on the device, and the app shows you which buttons to press and what
-            they do.
+            The lessons teach you how to use the Circuit Tracks,{' '}
+            <mark>even if you've never touched one</mark>. You follow along on the device, and the
+            app shows you which buttons to press and what they do.
           </p>
           <ol className="how-steps">
             <li>
@@ -193,7 +193,9 @@ export function Landing({
                 <span className="dot live" /> Listening to your Circuit Tracks
               </p>
               <p className="muted">Sweep the Master Filter</p>
-              <p className="listen-heard">Heard it: Master Filter.</p>
+              <p className="listen-heard">
+                Heard it: <mark>Master Filter</mark>
+              </p>
             </div>
           </div>
         </section>
@@ -229,7 +231,7 @@ export function Landing({
           Novation Launch is an independent project. Circuit Tracks, Novation and Focusrite are
           trademarks of Focusrite Audio Engineering Ltd.
         </span>
-        <span>Open source. Lessons under CC BY-SA.</span>
+        <span>Open source · Lessons under CC BY-SA</span>
       </footer>
     </div>
   )

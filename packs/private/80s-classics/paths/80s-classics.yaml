@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/path.schema.json
 id: 80s-classics
 title: 80s classics
-summary: Rebuild five synth-pop classics part by part, and learn to chain patterns into longer sections.
+summary: Rebuild five synth-pop classics part by part, and learn to chain patterns into longer sections
 order: 50
 lessons:
   - blue-monday

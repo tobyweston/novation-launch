@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/path.schema.json
 id: synth-pop-80s
 title: 80s synth-pop
-summary: Make an 80s synth-pop track and learn how to play melodies and chords on the synths.
+summary: Make an 80s synth-pop track and learn how to play melodies and chords on the synths
 order: 40
 lessons:
   - synth-pop-groove
