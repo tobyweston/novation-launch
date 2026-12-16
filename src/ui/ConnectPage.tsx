@@ -40,8 +40,8 @@ export function ConnectPage({ catalog }: { catalog: Catalog }) {
         <>
           <p className="lead">
             {usingEmulator
-              ? 'The emulator stands in for the Circuit Tracks, with simple sounds. You can switch to the real thing at any time.'
-              : 'The app is listening. Steps that say so will tick themselves off when you do them on the device.'}
+              ? 'You can try the lessons with the emulator, which has simple sounds. You can switch to your Circuit Tracks at any time.'
+              : 'Follow along on your device and the app will listen as you play to track your progress.'}
           </p>
           <a className="button primary large" href={startHref}>
             Start the first lesson
@@ -50,8 +50,9 @@ export function ConnectPage({ catalog }: { catalog: Catalog }) {
       ) : (
         <>
           <p className="lead">
-            Plug it into this computer with the USB cable from the box and switch it on. The app
-            listens to it, so many steps tick themselves off.
+            Plug it into this computer with the USB cable from the box and switch it on. Once it’s
+            connected, the app can programme it for you and listen as you play to track your
+            progress.
           </p>
           {status !== 'unsupported' && (
             <button
@@ -79,7 +80,7 @@ export function ConnectPage({ catalog }: { catalog: Catalog }) {
             </button>
           ) : (
             <button type="button" className="link" onClick={() => switcher.choose('emulator')}>
-              No Circuit Tracks to hand? Try the emulator
+              Don’t have your Circuit Tracks with you? Try the emulator
             </button>
           ))}
       </div>
