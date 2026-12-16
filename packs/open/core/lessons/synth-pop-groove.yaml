@@ -4,7 +4,7 @@ title: Build an 80s synth-pop groove
 kind: skill
 status: draft
 genre: synth-pop-80s
-summary: Your first synth parts. Choose sounds, pick a scale, program an octave bassline and play chords over a drum machine beat.
+summary: Make an 80s synth-pop track with a bassline and chords on the two synths, over a drum beat
 estimatedMinutes: 35
 firmwareTarget: latest
 sources:
@@ -24,14 +24,14 @@ steps:
     kind: self-tick
     highlight: [projects]
     instructions: |
-      Press **Projects** and choose an empty (dim blue) slot.
+      Press **Projects** and choose an empty (dim blue) pad.
   - id: beat
     hear: ['drum-1', 'drum-2', 'drum-3']
-    title: A drum machine backbeat
+    title: Make the drum beat
     kind: self-tick
     highlight: [drum-1, drum-2, drum-3]
     instructions: |
-      You know how to do this now. Pick a kick, a snare (or clap) and a closed hat, then program:
+      You've done this part before. Pick a kick, a snare (or clap) and a closed hi-hat, then tap in:
 
       - **Drum 1** (kick): pads **1 and 9**
       - **Drum 2** (snare or clap): pads **5 and 13**
@@ -43,21 +43,25 @@ steps:
     kind: self-tick
     highlight: [scales, pad-14, pad-17]
     instructions: |
-      Press **Synth 1**, then **Scales**. The bottom two rows choose the scale and the top two rows,
-      laid out like a piano keyboard, choose the key.
+      A scale is a set of notes that sound good together, and the key is the note it starts on. The
+      Circuit Tracks can put just those notes on the pads, so you can't play a wrong one.
 
-      Press **pad 17** for **Natural Minor**, then **pad 14** to set the key to **A**. Now every pad
-      on the synth keyboard plays a note of A minor, so nothing you play will be out of key.
+      Press **Synth 1**, then **Scales**. The bottom two rows choose the scale and the top two rows, laid
+      out like a piano keyboard, choose the key.
+
+      Press **pad 17** for **Natural Minor**, then **pad 14** to set the key to **A**. Now every pad on the
+      synth keyboard plays a note of A minor.
   - id: keyboard
-    title: Find your way around the keyboard
+    title: Find the notes
     kind: self-tick
     highlight: [note, pad-25, pad-32, pad-17, pad-24]
     instructions: |
-      Press **Note**. The top two rows are the pattern's steps; the bottom two rows are a two-octave
-      keyboard. The **bottom row** goes up the scale from **A (pad 25)** to the next **A (pad 32)**,
-      and the row above carries on an octave higher (pad 17 is the same A as pad 32).
+      Press **Note**. The top two rows are the steps in the pattern and the bottom two rows are a
+      keyboard. The **bottom row** goes up the scale from **A (pad 25)** to the next **A (pad 32)**, and
+      the row above carries on an octave higher (pad 17 is the same A as pad 32).
 
-      Play a few pads to hear Synth 1. The **up** and **down** buttons shift the keyboard by octaves.
+      Play a few pads to hear Synth 1. The **up** and **down** buttons move the keyboard up or down an
+      octave.
   - id: bass-patch
     hear: []
     title: Choose a bass sound
@@ -65,86 +69,86 @@ steps:
     kind: self-tick
     highlight: [synth-1, preset]
     instructions: |
-      With **Synth 1** selected, press **Preset**. Each pad is one of the synth's Patches, and you
-      hear it when you press it. Try a few and pick a punchy, bassy one. Synth 1 plays one note at a
-      time by default, which suits a bassline. Press **Note** to go back.
+      With **Synth 1** selected, press **Preset**. Each pad is a different synth sound (a Patch), and you'll
+      hear it when you press it. Try a few and pick a punchy, bassy one.
+
+      Synth 1 plays one note at a time unless you change it, which is what you want for a bassline. Press
+      **Note** to go back.
   - id: octave-bass
     hear: ['synth-1@1-8']
-    title: Program an octave bassline
+    title: Add the bassline
     kind: self-tick
     highlight: [pad-1, pad-3, pad-5, pad-7, pad-25, pad-32]
     instructions: |
-      With the sequencer stopped, you add a note by **holding a step pad and pressing a keyboard
-      pad**. Build the classic bouncing 80s bass on the first half of the bar:
+      With the music stopped, you add a note by **holding a step pad and pressing a keyboard pad**. This
+      bassline jumps between a low A and a high A, which you'll have heard on a lot of 80s records:
 
       - hold **pad 1**, press **pad 25** (low A)
       - hold **pad 3**, press **pad 32** (high A)
       - hold **pad 5**, press **pad 25**
       - hold **pad 7**, press **pad 32**
-
-      In the 80s this was done by sequencers, not by hand: now you know why.
   - id: bass-change
     hear: ['synth-1@9-16']
-    title: Move the bass to F
+    title: Finish the bassline
     kind: self-tick
     highlight: [pad-9, pad-11, pad-13, pad-15, pad-30, pad-22]
     instructions: |
-      Now the second half of the bar, on F:
+      Now do the second half of the bar, on F:
 
       - hold **pad 9**, press **pad 30** (low F)
       - hold **pad 11**, press **pad 22** (high F)
       - hold **pad 13**, press **pad 30**
       - hold **pad 15**, press **pad 22**
 
-      Press **Play**. If the bass is too high, hold **Shift** and press **down** to move the whole
-      pattern down an octave.
+      Press **Play**. If the bass is too high, hold **Shift** and press **down** to move the whole pattern
+      down an octave.
   - id: chord-patch
     hear: []
     title: Choose a chord sound
     kind: self-tick
     highlight: [synth-2, preset]
     instructions: |
-      Press **Synth 2**, then **Preset**, and pick a lush pad or strings sound. Synth 2 can play
-      several notes at once by default, so it's the one for chords. Press **Note** to go back.
+      Press **Synth 2**, then **Preset**, and pick a soft, full sound (look for a pad or strings). Synth 2
+      can play several notes at once, so it's the one to use for chords. Press **Note** to go back.
   - id: chords
     hear: ['synth-2']
-    title: Two chords
+    title: Add two chords
     kind: self-tick
     highlight: [pad-1, pad-9, pad-25, pad-27, pad-29, pad-30, pad-32, pad-19]
     instructions: |
-      A step can hold several notes, which makes a chord. On **Synth 2**:
+      A chord is a few notes played at the same time, and one step can hold all of them. On **Synth 2**:
 
       - hold **pad 1** and press **pads 25, 27 and 29** (A, C and E): **A minor**
       - hold **pad 9** and press **pads 30, 32 and 19** (F, A and C): **F major**
 
-      Press **Play**. You'll hear short stabs, because each chord only lasts a moment.
+      Press **Play**. The chords will sound very short for now.
   - id: gate
     hear: ['synth-2']
-    title: Make the chords ring
+    title: Make the chords last longer
     kind: self-tick
     highlight: [gate, pad-1, pad-9, pad-24]
     instructions: |
-      Press **Gate**. The bottom two rows now show how many steps the selected step's notes last.
-      Select **pad 1** and press **pad 24** (the eighth pad of the fader) so the A minor chord holds for
-      eight steps. Do the same for **pad 9**.
+      How long a note lasts is called its gate. Press **Gate** and the bottom two rows show how many steps
+      the selected step's notes last for.
 
-      Now the chords sustain under the bouncing bass: that's the synth-pop sound.
+      Select **pad 1** and press **pad 24** (the eighth pad of the fader) so the A minor chord lasts for
+      eight steps. Do the same for **pad 9**. The chords now hold while the bass plays underneath.
   - id: scales-play
     title: Try other scales
     kind: self-tick
     optional: true
     highlight: [scales, pad-18, pad-19, pad-17]
     instructions: |
-      While it plays, press **Scales** and try **pad 18 (Major)** or **pad 19 (Dorian)**. The same
-      pattern takes on a different mood. Changing scale doesn't lose anything: press **pad 17** to go
-      back to Natural Minor.
+      While it's playing, press **Scales** and try **pad 18 (Major)** or **pad 19 (Dorian)**. It's the same
+      pattern with a different mood.
+
+      You won't lose anything by changing the scale. Press **pad 17** to go back to Natural Minor.
   - id: save
-    title: Save your groove
+    title: Save your track
     kind: self-tick
     highlight: [save]
     instructions: |
-      Press **Save** twice. You've used both synths for the first time: Patches, scales, step
-      entry, chords and gate length.
+      Press **Save** twice, and you've made a synth-pop track.
 target:
   bpm: 118
   scale: { name: natural-minor, root: A }
