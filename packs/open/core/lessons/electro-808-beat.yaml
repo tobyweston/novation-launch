@@ -109,8 +109,8 @@ steps:
       With Drum 4 selected, press **Velocity**. The top two rows are still the steps. The bottom two rows
       are now a fader, 16 pads that show how loud the selected step is.
 
-      Select an in-between step (say **pad 2**), then press **pad 6** of the fader to make it quieter
-      (velocity 48). Do the same for **pads 6, 10 and 14**. Now the hi-hats on the beat are louder than
+      Select an in-between step (say **pad 2**), then press **pad 22** (the sixth pad of the fader) to make it
+      quieter (velocity 48). Do the same for **pads 6, 10 and 14**. Now the hi-hats on the beat are louder than
       the ones in between.
   - id: boom
     hear: ['drum-1']
