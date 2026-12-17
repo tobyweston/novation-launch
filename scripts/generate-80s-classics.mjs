@@ -207,7 +207,7 @@ const approx = (what) =>
       id: 'blue-monday',
       title: 'Blue Monday (New Order, 1983)',
       summary:
-        'The stuttering kick, the sequenced bassline and the four-note synth hook, built into a four-bar loop with chained patterns.',
+        'Build the drums, bassline and four-note tune, and learn to join patterns together into something longer',
       minutes: 45,
       sources: [
         {
@@ -257,9 +257,11 @@ const approx = (what) =>
         step(
           'about',
           'About the track',
-          `"Blue Monday" was programmed, not played: an **Oberheim DMX** drum machine, and a **Moog Source** bassline run by a sequencer Bernard Sumner built himself. It loops a four-bar cycle over **F – C – D** and **G – C – D**.
+          `"Blue Monday" was programmed into machines instead of being played by hand. The drums are an **Oberheim DMX** drum machine, and the bassline is a **Moog Source** synth run by a sequencer Bernard Sumner built himself. It repeats every four bars: **F – C – D**, then **G – C – D**.
 
-This track build uses **32-step patterns** (two bars each) and **chains** two of them, which is how you make sections longer than a bar on the Circuit Tracks. Sources differ slightly on the tempo (125–132 BPM); we use 130.`,
+A pattern is normally 16 steps, which is one bar. In this lesson you'll make patterns **32 steps** long (two bars) and **chain** two of them, so that one plays after the other. That's how you make anything longer on the Circuit Tracks.
+
+Sources differ slightly on the tempo (125–132 BPM), so we use 130.`,
         ),
         common.newProject,
         setup({ bpm: 130, scalePad: 19, scaleName: 'Dorian', keyPad: 10, keyName: 'D' }),
@@ -270,43 +272,43 @@ This track build uses **32-step patterns** (two bars each) and **chains** two of
 - **Synth 1** (Preset): a fat, buzzy bass
 - **Synth 2** (Preset): a bright, simple lead
 
-The record also has sampled choir and orchestral stabs; skip those for now.`,
+The record also has some choir and orchestra sounds. You can leave those out for now.`,
           { highlight: ['drum-1', 'drum-2', 'drum-3', 'synth-1', 'synth-2', 'preset'] },
         ),
         step(
           'snare-hats',
-          'Snare and hats',
+          'Add the snare and hi-hats',
           `- **Drum 2** (snare): ${list([5, 13])}
-- **Drum 3** (closed hat): ${list([3, 4, 7, 8, 11, 12, 15, 16])}, pairs of sixteenths on each off-beat
+- **Drum 3** (closed hat): ${list([3, 4, 7, 8, 11, 12, 15, 16])}, two quick hits between each beat
 
-These are one-bar (16-step) patterns, so they simply repeat under the longer parts.`,
+These stay one bar long (16 steps) and just repeat under the longer parts.`,
           { highlight: ['drum-2', 'drum-3'] },
         ),
         step(
           'stutter-kick',
-          'The stuttering kick',
-          `The famous kick is a steady beat with a burst of sixteenth notes. Press **Drum 1**, then press **Step Page** once: the pattern is now **32 steps** (two bars) and the button lights blue for steps 1–16.
+          'Add the kick',
+          `The kick (the bass drum) is the famous bit: a steady beat, then a burst of very fast hits. Press **Drum 1**, then press **Step Page** once: the pattern is now **32 steps** (two bars) and the button lights blue for steps 1–16.
 
 - **Steps 1–16**: ${list([1, 5, 9, 10, 11, 12, 13, 14, 15, 16])}
 - Press **Step Page** (orange, steps 17–32): ${list([1, 5, 9, 13])}
 
-Press **Play**: four-on-the-floor, then the machine-gun roll at the end of every other bar.`,
+Press **Play**. You'll hear a kick on every beat, and a machine-gun roll at the end of every other bar.`,
           { highlight: ['drum-1', 'step-page', 'pad-9', 'pad-16'] },
         ),
         step(
           'bass-1',
-          'Bassline, part one',
-          `Press **Synth 1**, then **Note**, and press **down** once so the keyboard sounds low. Press **Step Page** to make this pattern 32 steps too.
+          'Add the first half of the bassline',
+          `Press **Synth 1**, then **Note**, and press **down** once so the keyboard plays lower notes. Press **Step Page** to make this pattern 32 steps too.
 
-The bass plays eighth notes: F then C in the first bar, D for the whole second bar.
+The bass plays on every other step: F then C in the first bar, and D for the whole second bar.
 
 ${entries(bass1)}`,
           { highlight: ['synth-1', 'down', 'step-page', `pad-${F}`, `pad-${C}`, `pad-${D}`] },
         ),
         step(
           'bass-2',
-          'Bassline, part two: duplicate a pattern',
-          `The second half of the cycle is the same except the first bar starts on **G** instead of F. Rather than enter it again, copy it.
+          'Copy it for the second half',
+          `The second half of the bassline is the same, except that it starts on **G** instead of F. You can copy what you've done instead of putting it all in again.
 
 Press **Patterns**. Each column is a track (Synth 1 is the first column) and each row is a pattern. Hold **Duplicate**, press **pad 1** (Synth 1, pattern 1), then press **pad 9** (pattern 2). Press **pad 9** to select the copy and go back to **Note**.
 
@@ -315,16 +317,16 @@ Now change the four F notes to G. For each of **step pads 1, 3, 5 and 7**: hold 
         ),
         step(
           'chain',
-          'Chain the two patterns',
-          `In **Patterns**, hold **pad 1** and press **pad 9**. Both pads light: Synth 1 now plays pattern 1 then pattern 2, over and over, a four-bar bassline: F C | D | G C | D.
+          'Join the two halves together',
+          `In **Patterns**, hold **pad 1** and press **pad 9**. Both pads light up. Synth 1 now plays pattern 1 and then pattern 2, over and over, which gives you the whole four-bar bassline: F C | D | G C | D.
 
-Every other track keeps looping its own pattern underneath.`,
+The other tracks keep repeating their own patterns underneath.`,
           { highlight: ['patterns', 'pad-1', 'pad-9'] },
         ),
         step(
           'hook',
-          'The synth hook',
-          `Press **Synth 2**, then **Note**, and **Step Page** for 32 steps. Leave the keyboard at its normal octave. The hook is just four notes, **F, G, C and D**, repeated hypnotically:
+          'Add the tune',
+          `Press **Synth 2**, then **Note**, and **Step Page** for 32 steps. Leave the keyboard where it is, without going lower. The tune only uses four notes, **F, G, C and D**:
 
 ${entries(hook)}`,
           {
@@ -340,18 +342,18 @@ ${entries(hook)}`,
         ),
         step(
           'gate',
-          'Lengthen the hook notes',
-          `Each hook note should last two steps. Press **Gate**, then for each hook step select it and press **pad 18** (the second pad of the fader).`,
+          'Make the notes longer',
+          `Each note in the tune should last two steps. How long a note lasts is called its **gate**. Press **Gate**, then select each step that has a note on it and press **pad 18** (the second pad of the fader).`,
           { optional: true, highlight: ['gate', 'pad-18'] },
         ),
         step(
           'build',
           'Build it up like the record',
-          `The record builds by adding parts one at a time. Press **Mixer**, mute everything except **Drum 1**, press **Play**, and unmute the parts one by one: kick, then hats and snare, then bass, then the hook.`,
+          `The record starts small and adds one part at a time. Press **Mixer**, mute everything except **Drum 1**, press **Play**, and unmute the parts one by one: kick, then hats and snare, then bass, then the hook.`,
           { optional: true, highlight: ['mixer'] },
         ),
         common.save(
-          'You have a four-bar Blue Monday loop, and know how to make 32-step patterns, duplicate them and chain them.',
+          "That's four bars of Blue Monday, and you can use the same copying and chaining on your own tracks.",
         ),
       ],
     }),
