@@ -517,8 +517,7 @@ Our source names the notes but doesn't say which C is the high one. We use the h
     lesson({
       id: 'tainted-love',
       title: 'Tainted Love (Soft Cell, 1981)',
-      summary:
-        'The chorus chord sequence across five chained patterns, with a driving bass and the famous "bink bink".',
+      summary: 'Build the chorus, with its chords, bassline and the famous "bink bink"',
       minutes: 45,
       sources: [
         {
@@ -553,9 +552,9 @@ Our source names the notes but doesn't say which C is the high one. We use the h
         step(
           'about',
           'About the track',
-          `Soft Cell turned Gloria Jones's 1964 soul song into a stark synth-pop hit: a **Roland CR-78** drum machine, a battered **Korg Synthe-Bass**, a **Synclavier** for the lead, and the "bink bink" from a **Synare** electronic drum through a short delay. Their version is in **G minor** at about **145 BPM**.
+          `Soft Cell turned Gloria Jones's 1964 soul song into a synth-pop hit. They used a **Roland CR-78** drum machine, a battered **Korg Synthe-Bass** and a **Synclavier** for the lead. The "bink bink" is a **Synare** electronic drum with a short echo on it. Their version is in **G minor** at about **145 BPM**.
 
-This build covers the **chorus**: five chords, two bars each, so you'll chain **five patterns**.`,
+In this lesson you'll build the **chorus**. It has five chords that last two bars each, so you'll make five patterns and chain them together.`,
         ),
         common.newProject,
         setup({ bpm: 145, scalePad: 17, scaleName: 'Natural Minor', keyPad: 13, keyName: 'G' }),
@@ -571,13 +570,13 @@ ${approx('the CR-78 part.')}`,
         ),
         step(
           'power-chord',
-          'Why the first chord is a power chord',
-          `The chorus starts on **G major**, but G major's middle note (B) isn't in G minor, so it isn't on the keyboard. Instead play **G and D** with the G above: a **power chord**, which works over major or minor.`,
+          'About the first chord',
+          `The chorus starts on **G major**, but G major's middle note (B) isn't in G minor, so it isn't on the keyboard. So you'll play **G and D** with the G above, and leave the middle note out. That's called a **power chord**, and it fits whether the song is major or minor.`,
         ),
         step(
           'chords',
-          'Five chord patterns on Synth 2',
-          `Press **Synth 2** and choose a pad or string Patch. For each chord below:
+          'Add the chords',
+          `A chord is a few notes played at the same time. Press **Synth 2** and choose a soft, long sound (look for pad or strings in the name). For each chord below:
 
 - in **Patterns**, press the pattern's pad in the **Synth 2 column** (patterns 1–4 are ${patternPad(2, 1)}, ${patternPad(2, 2)}, ${patternPad(2, 3)} and ${patternPad(2, 4)}; pattern 5 is ${patternPad(2, 5)}, reached with the arrow buttons)
 - go to **Note** and enter the chord on step 1
@@ -589,27 +588,27 @@ ${chordList}`,
         ),
         step(
           'bass',
-          'Five bass patterns on Synth 1',
-          `Press **Synth 1**, choose a bass Patch and press **down** once. Make five patterns the same way, in the **Synth 1 column**: eighth notes on the chord root, then **Duplicate** + **Step Page** to fill the second bar.
+          'Add the bassline',
+          `Press **Synth 1**, choose a bass Patch and press **down** once. Make five patterns the same way, in the **Synth 1 column**. Each one plays the main note of its chord on every other step. Then use **Duplicate** + **Step Page** to fill the second bar:
 
 ${bassList}`,
           { highlight: ['synth-1', 'down', 'patterns', 'duplicate', 'step-page'] },
         ),
         step(
           'chain',
-          'Chain all five',
-          `In **Patterns**, chain patterns 1 to 5 on both synths: hold pattern 1's pad, use the arrow button to move to page 2, and press pattern 5's pad. Do it for the **Synth 1** column and the **Synth 2** column. Press **Play**: a ten-bar chorus.`,
+          'Join the five patterns together',
+          `In **Patterns**, chain patterns 1 to 5 on both synths: hold pattern 1's pad, use the arrow button to move to page 2, and press pattern 5's pad. Do it for the **Synth 1** column and the **Synth 2** column. Press **Play** and you'll hear the whole chorus, ten bars long.`,
           { highlight: ['patterns', 'up', 'down', 'pad-1', 'pad-2'] },
         ),
         step(
           'bink',
           'The "bink bink"',
-          `The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 29–32) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
+          `On the record this is an electronic drum with a short, metallic echo (a **delay**). Try a pitched sound from the end of a kit (pads 29–32) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
 
 ${approx('the exact rhythm and sound of the bleep.')}`,
           { optional: true, highlight: ['drum-4', 'fx'] },
         ),
-        common.save('You have the Tainted Love chorus, and can chain patterns across both pages.'),
+        common.save("That's the chorus of Tainted Love."),
       ],
     }),
   )
