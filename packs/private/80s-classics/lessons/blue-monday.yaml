@@ -41,9 +41,9 @@ steps:
     kind: self-tick
     highlight:
       - projects
-    instructions: Press **Projects** and choose an empty (dim blue) slot.
+    instructions: Press **Projects** and choose an empty (dim blue) pad.
   - id: tempo-and-key
-    title: Tempo, scale and key
+    title: Set the tempo and key
     kind: self-tick
     highlight:
       - tempo-swing
@@ -54,7 +54,7 @@ steps:
     instructions: |-
       Press **Tempo/Swing** and set **Macro 1** to **130 BPM** (swing at 50).
 
-      Then press **Synth 1**, **Scales**, and choose **Dorian** (**pad 19**) in the key of **D** (**pad 10**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
+      Then press **Synth 1**, **Scales**, and choose **Dorian** (**pad 19**) in the key of **D** (**pad 10**). A scale is a set of notes that sound right together. This sets it for both synths, so every note on the keyboard pads will fit the song.
   - id: sounds
     hear: []
     title: Choose your sounds

@@ -71,7 +71,7 @@ const common = {
   newProject: step(
     'new-project',
     'Start a new Project',
-    'Press **Projects** and choose an empty (dim blue) slot.',
+    'Press **Projects** and choose an empty (dim blue) pad.',
     {
       highlight: ['projects'],
     },
@@ -82,10 +82,10 @@ const common = {
 function setup({ bpm, scalePad, scaleName, keyPad, keyName }) {
   return step(
     'tempo-and-key',
-    'Tempo, scale and key',
+    'Set the tempo and key',
     `Press **Tempo/Swing** and set **Macro 1** to **${bpm} BPM** (swing at 50).
 
-Then press **Synth 1**, **Scales**, and choose **${scaleName}** (**pad ${scalePad}**) in the key of **${keyName}** (**pad ${keyPad}**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.`,
+Then press **Synth 1**, **Scales**, and choose **${scaleName}** (**pad ${scalePad}**) in the key of **${keyName}** (**pad ${keyPad}**). A scale is a set of notes that sound right together. This sets it for both synths, so every note on the keyboard pads will fit the song.`,
     { highlight: ['tempo-swing', 'macro-1', 'scales', `pad-${scalePad}`, `pad-${keyPad}`] },
   )
 }
@@ -179,7 +179,7 @@ function write(l) {
 }
 
 const approx = (what) =>
-  `> **Not from the record:** ${what} Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.`
+  `> **Not from the record:** ${what} We couldn't find out how it goes, so this is a simple version. If you know the original, change it until it sounds right to you.`
 
 // ---- Blue Monday -----------------------------------------------------------
 {

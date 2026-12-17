@@ -38,9 +38,9 @@ steps:
     kind: self-tick
     highlight:
       - projects
-    instructions: Press **Projects** and choose an empty (dim blue) slot.
+    instructions: Press **Projects** and choose an empty (dim blue) pad.
   - id: tempo-and-key
-    title: Tempo, scale and key
+    title: Set the tempo and key
     kind: self-tick
     highlight:
       - tempo-swing
@@ -51,7 +51,7 @@ steps:
     instructions: |-
       Press **Tempo/Swing** and set **Macro 1** to **126 BPM** (swing at 50).
 
-      Then press **Synth 1**, **Scales**, and choose **Natural Minor** (**pad 17**) in the key of **C** (**pad 9**). The scale and key apply to both synths, so every keyboard pad is now in the song's key.
+      Then press **Synth 1**, **Scales**, and choose **Natural Minor** (**pad 17**) in the key of **C** (**pad 9**). A scale is a set of notes that sound right together. This sets it for both synths, so every note on the keyboard pads will fit the song.
   - id: drums
     hear: ['drum-1', 'drum-2', 'drum-3']
     title: A drum machine beat
@@ -67,7 +67,7 @@ steps:
       - **Drum 2** (snare/clap): pads 5 and 13
       - **Drum 3** (closed hat): pads 1, 3, 5, 7, 9, 11, 13 and 15
 
-      > **Not from the record:** the exact drum part. Our sources don't describe it, so this is a plain stand-in. Change it by ear if you know the original.
+      > **Not from the record:** the exact drum part. We couldn't find out how it goes, so this is a simple version. If you know the original, change it until it sounds right to you.
   - id: bass
     hear: ['synth-1']
     title: The bass
