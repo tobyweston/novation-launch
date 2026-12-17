@@ -7,7 +7,7 @@ import { join } from 'node:path'
 
 const repo = process.argv[2]
 const require = createRequire(join(repo, 'package.json'))
-const { stringify } = require('yaml')
+const { Document, visit } = require('yaml')
 
 // ---- helpers -------------------------------------------------------------
 
@@ -108,12 +108,73 @@ function lesson({ id, title, summary, minutes, sources, teaches, requires, steps
   }
 }
 
+/** Which parts the app plays back at each step, by lesson and step id. */
+const HEAR = {
+  'blue-monday': {
+    sounds: [],
+    'snare-hats': ['drum-2', 'drum-3'],
+    'stutter-kick': ['drum-1'],
+    'bass-1': ['synth-1/1'],
+    'bass-2': ['synth-1/2'],
+    chain: ['synth-1'],
+    hook: ['synth-2'],
+    gate: ['synth-2'],
+  },
+  'sweet-dreams': {
+    drums: ['drum-1', 'drum-2', 'drum-3'],
+    bass: ['synth-1'],
+    riff: ['synth-2'],
+    movement: [],
+    build: [],
+  },
+  'tainted-love': {
+    drums: ['drum-1', 'drum-2', 'drum-3'],
+    chords: ['synth-2'],
+    bass: ['synth-1'],
+    chain: ['synth-1', 'synth-2'],
+    bink: [],
+  },
+  cars: {
+    drums: ['drum-1', 'drum-2', 'drum-3'],
+    riff: ['synth-1/1'],
+    'riff-2': ['synth-1/2'],
+    'riff-3': ['synth-1/3'],
+    strings: ['synth-2'],
+    chain: ['synth-1', 'synth-2'],
+  },
+  'only-you': {
+    drums: ['drum-1', 'drum-2', 'drum-3'],
+    'arp-1': ['synth-1/1'],
+    'arp-2': ['synth-1/2'],
+    'arp-3': ['synth-1/3'],
+    'arp-4': ['synth-1/4'],
+    'chain-arp': ['synth-1'],
+    'melody-1': ['synth-2/1'],
+    'melody-2': ['synth-2/2'],
+    'melody-3': ['synth-2/3'],
+    'chain-melody': ['synth-2'],
+    gate: [],
+  },
+}
+
 const header = () =>
   `# yaml-language-server: $schema=../../../../schemas/lesson.schema.json\n# Private Pack: recreates a copyrighted song for personal learning. Remove before any public release (ADR 0005).\n`
 
 function write(l) {
   const file = join(repo, 'packs/private/80s-classics/lessons', `${l.id}.yaml`)
-  writeFileSync(file, header() + stringify(l, { lineWidth: 0 }))
+  const steps = l.steps.map(({ id, ...rest }) => {
+    const hear = HEAR[l.id]?.[id]
+    return hear ? { id, hear, ...rest } : { id, ...rest }
+  })
+  const doc = new Document({ ...l, steps })
+  visit(doc, {
+    Pair(_, pair) {
+      if (pair.key.value !== 'hear') return
+      pair.value.flow = true
+      for (const item of pair.value.items) item.type = 'QUOTE_SINGLE'
+    },
+  })
+  writeFileSync(file, header() + doc.toString({ lineWidth: 0, flowCollectionPadding: false }))
   console.log('wrote', file)
 }
 
@@ -540,7 +601,7 @@ ${bassList}`,
         step(
           'bink',
           'The "bink bink"',
-          `The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 13–16) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
+          `The record's signature bleep was an electronic drum with a short, metallic delay. Try a pitched sound from the end of a kit (pads 29–32) on **Drum 4**, short and bright, as two quick hits at the start of the loop, and add a little **delay** in **FX**.
 
 ${approx('the exact rhythm and sound of the bleep.')}`,
           { optional: true, highlight: ['drum-4', 'fx'] },
