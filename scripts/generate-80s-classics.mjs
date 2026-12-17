@@ -391,8 +391,7 @@ ${entries(hook)}`,
     lesson({
       id: 'sweet-dreams',
       title: 'Sweet Dreams (Are Made of This) (Eurythmics, 1983)',
-      summary:
-        'The two-bar C minor loop: a sequenced bass under the famous eighth-note synth riff.',
+      summary: 'Build the famous synth riff, with drums and a simple bassline under it',
       minutes: 35,
       sources: [
         {
@@ -423,15 +422,17 @@ ${entries(hook)}`,
         step(
           'about',
           'About the track',
-          `Dave Stewart programmed the beat and riff on new synths in a tiny studio, and Annie Lennox answered on another synth: the "duelling synths" became the song. The whole track sits on a **two-bar loop**: **C minor** for a bar, then **A♭** and **G** for half a bar each, at about 126 BPM.
+          `Dave Stewart programmed the beat and riff in a tiny studio, and Annie Lennox played along on another synth. Those two synths playing off each other became the song.
 
-On the record two riffs are panned hard left and right. Here **Synth 1** plays the bass and **Synth 2** the main riff.`,
+Almost all of it is the same **two bars** going round: **C minor** for a bar, then **A♭** and **G** for half a bar each, at about 126 BPM.
+
+On the record there are two riffs, one in each speaker. Here **Synth 1** plays the bass and **Synth 2** the main riff.`,
         ),
         common.newProject,
         setup({ bpm: 126, scalePad: 17, scaleName: 'Natural Minor', keyPad: 9, keyName: 'C' }),
         step(
           'drums',
-          'A drum machine beat',
+          'Add the drums',
           `Pick a kick, a snare or clap and a closed hat, then:
 
 - **Drum 1** (kick): ${list([1, 9])}
@@ -443,28 +444,28 @@ ${approx('the exact drum part.')}`,
         ),
         step(
           'bass',
-          'The bass',
-          `Press **Synth 1**, choose a bass Patch (**Preset**), go back to **Note**, press **down** once, and press **Step Page** for 32 steps. Program the roots of the loop in eighth notes:
+          'Add the bassline',
+          `Press **Synth 1**, choose a bass sound, called a Patch (**Preset**), go back to **Note**, press **down** once, and press **Step Page** for 32 steps. The bass plays the main note of each chord, on every other step:
 
 ${entries(bass)}
 
-> **Simplified:** this bass just follows the chord roots. MusicRadar's tutorial lists the real left-hand riff's notes (C, A♭, G and B♭) but not their rhythm, so work it out by ear if you want the exact part.`,
+> **Simplified:** the real bassline does more than this. MusicRadar's tutorial gives its notes (C, A♭, G and B♭) but not its rhythm, so work it out by ear if you want the exact part.`,
           { highlight: ['synth-1', 'down', 'step-page', `pad-${C}`, `pad-${Ab}`, `pad-${G}`] },
         ),
         step(
           'riff',
-          'The riff',
-          `Press **Synth 2**, choose a bright, buzzy Patch (pulse or saw), go back to **Note** and press **Step Page** for 32 steps. The riff is sixteen eighth notes over the two bars: **C C C C, E♭ E♭, C C** over C minor, then **A♭ A♭ A♭, C** and **G G G, C**.
+          'Add the riff',
+          `Press **Synth 2**, choose a bright, buzzy Patch (look for one with pulse or saw in the name), go back to **Note** and press **Step Page** for 32 steps. The riff is sixteen notes over the two bars, one on every other step: **C C C C, E♭ E♭, C C** over C minor, then **A♭ A♭ A♭, C** and **G G G, C**.
 
 ${entries(riff)}
 
-The source names the notes but not their octaves. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.`,
+Our source names the notes but doesn't say which C is the high one. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.`,
           { highlight: ['synth-2', 'step-page', ...highlightSteps(riff)] },
         ),
         step(
           'movement',
-          'Make the riff evolve',
-          `On the record the riff's tone keeps thickening and thinning (its pulse width is swept slowly). While it plays, slowly turn a few **Macros** on Synth 2 to find a similar movement.`,
+          'Make the riff change as it plays',
+          `On the record the riff slowly gets fatter and thinner as it goes. While it plays, slowly turn a few **Macros** on Synth 2 and see if you can find something similar.`,
           {
             optional: true,
             highlight: [
@@ -481,11 +482,11 @@ The source names the notes but not their octaves. We use the higher C after the 
         ),
         step(
           'build',
-          'Build the intro',
-          `Press **Mixer**, mute **Synth 2**, and play: drums and bass alone. Unmute Synth 2 after a few loops and the riff arrives, just like the record.`,
+          'Play the intro',
+          `Press **Mixer**, mute **Synth 2**, and play, so you hear the drums and bass on their own. Unmute Synth 2 after a few goes round to bring the riff in.`,
           { optional: true, highlight: ['mixer'] },
         ),
-        common.save('You have the Sweet Dreams loop.'),
+        common.save("That's Sweet Dreams."),
       ],
     }),
   )

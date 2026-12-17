@@ -5,7 +5,7 @@ title: Sweet Dreams (Are Made of This) (Eurythmics, 1983)
 kind: track-build
 status: draft
 genre: synth-pop-80s
-summary: 'The two-bar C minor loop: a sequenced bass under the famous eighth-note synth riff.'
+summary: Build the famous synth riff, with drums and a simple bassline under it
 estimatedMinutes: 35
 firmwareTarget: latest
 sources:
@@ -30,9 +30,11 @@ steps:
     title: About the track
     kind: self-tick
     instructions: |-
-      Dave Stewart programmed the beat and riff on new synths in a tiny studio, and Annie Lennox answered on another synth: the "duelling synths" became the song. The whole track sits on a **two-bar loop**: **C minor** for a bar, then **A♭** and **G** for half a bar each, at about 126 BPM.
+      Dave Stewart programmed the beat and riff in a tiny studio, and Annie Lennox played along on another synth. Those two synths playing off each other became the song.
 
-      On the record two riffs are panned hard left and right. Here **Synth 1** plays the bass and **Synth 2** the main riff.
+      Almost all of it is the same **two bars** going round: **C minor** for a bar, then **A♭** and **G** for half a bar each, at about 126 BPM.
+
+      On the record there are two riffs, one in each speaker. Here **Synth 1** plays the bass and **Synth 2** the main riff.
   - id: new-project
     title: Start a new Project
     kind: self-tick
@@ -54,7 +56,7 @@ steps:
       Then press **Synth 1**, **Scales**, and choose **Natural Minor** (**pad 17**) in the key of **C** (**pad 9**). A scale is a set of notes that sound right together. This sets it for both synths, so every note on the keyboard pads will fit the song.
   - id: drums
     hear: ['drum-1', 'drum-2', 'drum-3']
-    title: A drum machine beat
+    title: Add the drums
     kind: self-tick
     highlight:
       - drum-1
@@ -70,7 +72,7 @@ steps:
       > **Not from the record:** the exact drum part. We couldn't find out how it goes, so this is a simple version. If you know the original, change it until it sounds right to you.
   - id: bass
     hear: ['synth-1']
-    title: The bass
+    title: Add the bassline
     kind: self-tick
     highlight:
       - synth-1
@@ -80,7 +82,7 @@ steps:
       - pad-30
       - pad-29
     instructions: |-
-      Press **Synth 1**, choose a bass Patch (**Preset**), go back to **Note**, press **down** once, and press **Step Page** for 32 steps. Program the roots of the loop in eighth notes:
+      Press **Synth 1**, choose a bass sound, called a Patch (**Preset**), go back to **Note**, press **down** once, and press **Step Page** for 32 steps. The bass plays the main note of each chord, on every other step:
 
       **Steps 1–16** (Step Page blue):
 
@@ -106,10 +108,10 @@ steps:
 
       Press **Step Page** again to go back to steps 1–16.
 
-      > **Simplified:** this bass just follows the chord roots. MusicRadar's tutorial lists the real left-hand riff's notes (C, A♭, G and B♭) but not their rhythm, so work it out by ear if you want the exact part.
+      > **Simplified:** the real bassline does more than this. MusicRadar's tutorial gives its notes (C, A♭, G and B♭) but not its rhythm, so work it out by ear if you want the exact part.
   - id: riff
     hear: ['synth-2']
-    title: The riff
+    title: Add the riff
     kind: self-tick
     highlight:
       - synth-2
@@ -123,7 +125,7 @@ steps:
       - pad-13
       - pad-15
     instructions: |-
-      Press **Synth 2**, choose a bright, buzzy Patch (pulse or saw), go back to **Note** and press **Step Page** for 32 steps. The riff is sixteen eighth notes over the two bars: **C C C C, E♭ E♭, C C** over C minor, then **A♭ A♭ A♭, C** and **G G G, C**.
+      Press **Synth 2**, choose a bright, buzzy Patch (look for one with pulse or saw in the name), go back to **Note** and press **Step Page** for 32 steps. The riff is sixteen notes over the two bars, one on every other step: **C C C C, E♭ E♭, C C** over C minor, then **A♭ A♭ A♭, C** and **G G G, C**.
 
       **Steps 1–16** (Step Page blue):
 
@@ -149,10 +151,10 @@ steps:
 
       Press **Step Page** again to go back to steps 1–16.
 
-      The source names the notes but not their octaves. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.
+      Our source names the notes but doesn't say which C is the high one. We use the higher C after the A♭s and Gs; try **pad 25** instead if it sounds wrong to you.
   - id: movement
     hear: []
-    title: Make the riff evolve
+    title: Make the riff change as it plays
     kind: self-tick
     optional: true
     highlight:
@@ -164,21 +166,21 @@ steps:
       - macro-6
       - macro-7
       - macro-8
-    instructions: On the record the riff's tone keeps thickening and thinning (its pulse width is swept slowly). While it plays, slowly turn a few **Macros** on Synth 2 to find a similar movement.
+    instructions: On the record the riff slowly gets fatter and thinner as it goes. While it plays, slowly turn a few **Macros** on Synth 2 and see if you can find something similar.
   - id: build
     hear: []
-    title: Build the intro
+    title: Play the intro
     kind: self-tick
     optional: true
     highlight:
       - mixer
-    instructions: 'Press **Mixer**, mute **Synth 2**, and play: drums and bass alone. Unmute Synth 2 after a few loops and the riff arrives, just like the record.'
+    instructions: Press **Mixer**, mute **Synth 2**, and play, so you hear the drums and bass on their own. Unmute Synth 2 after a few goes round to bring the riff in.
   - id: save
     title: Save it
     kind: self-tick
     highlight:
       - save
-    instructions: Press **Save** twice. You have the Sweet Dreams loop.
+    instructions: Press **Save** twice. That's Sweet Dreams.
 target:
   bpm: 126
   scale:
