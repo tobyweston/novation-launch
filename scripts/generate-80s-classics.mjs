@@ -646,8 +646,7 @@ ${approx('the exact rhythm and sound of the bleep.')}`,
     lesson({
       id: 'cars',
       title: 'Cars (Gary Numan, 1979)',
-      summary:
-        'The bass riff the whole song grew from, over sustained strings, across three chained patterns.',
+      summary: 'Build the riff the whole song grew from, and put long string chords over it',
       minutes: 35,
       sources: [
         {
@@ -686,15 +685,15 @@ ${approx('the exact rhythm and sound of the bleep.')}`,
         step(
           'about',
           'About the track',
-          `Gary Numan wrote "Cars" in half an hour, starting from a **bass riff** on a newly bought bass guitar. On the record a **Minimoog** doubles that riff and a **Polymoog** plays cold string chords over it; it reached number one in 1979.
+          `Gary Numan wrote "Cars" in half an hour, starting from a **riff** (a short tune that repeats) on a bass guitar he'd just bought. On the record a **Minimoog** synth plays the riff with the bass and a **Polymoog** plays cold string chords over the top. It reached number one in 1979.
 
-The riff sits on **A** for four bars, then moves to **G** for two. We follow the intro transcription in **A Mixolydian** at about 126 BPM. (A transcription of the instrumental hook uses a different key, so we leave that part out.)`,
+The riff sits on **A** for four bars, then moves to **G** for two. We're following a transcription of the intro, in **A Mixolydian** at about 126 BPM. We've left out the instrumental tune, because the transcription we found for it is in a different key.`,
         ),
         common.newProject,
         setup({ bpm: 126, scalePad: 21, scaleName: 'Mixolydian', keyPad: 14, keyName: 'A' }),
         step(
           'drums',
-          'A straight rock beat',
+          'Add the drums',
           `- **Drum 1** (kick): ${list([1, 9])}
 - **Drum 2** (snare): ${list([5, 13])}
 - **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
@@ -704,7 +703,7 @@ ${approx("the drummer's part (it was a live rhythm section).")}`,
         ),
         step(
           'riff',
-          'The riff (pattern 1)',
+          'Add the riff',
           `Press **Synth 1**, choose a fat bass Patch, go to **Note**, and press **down** once so **A is on pad 32**. Press **Step Page** for 32 steps. The riff is one bar, played twice:
 
 ${entries(p1)}`,
@@ -722,13 +721,13 @@ ${entries(p1)}`,
         ),
         step(
           'riff-2',
-          'Pattern 2: the pickup',
-          `In **Patterns**, hold **Duplicate**, press **pad 1** then **pad 9** to copy the riff to pattern 2. Select **pad 9**, go to **Note**, press **Step Page** (orange), and add one note: hold **step pad 15**, press **pad ${Fs}** (F♯). It leads into the change.`,
+          'Add an extra note the second time',
+          `In **Patterns**, hold **Duplicate**, press **pad 1** then **pad 9** to copy the riff to pattern 2. Select **pad 9**, go to **Note**, press **Step Page** (orange), and add one note: hold **step pad 15**, press **pad ${Fs}** (F♯). That note leads you into the change of chord.`,
           { highlight: ['patterns', 'duplicate', 'pad-1', 'pad-9', 'pad-15', `pad-${Fs}`] },
         ),
         step(
           'riff-3',
-          'Pattern 3: over G',
+          'Add the riff over G',
           `In **Patterns**, press **pad 17** (Synth 1, pattern 3), go to **Note**, press **Step Page** for 32 steps:
 
 ${entries(p3)}`,
@@ -736,8 +735,8 @@ ${entries(p3)}`,
         ),
         step(
           'strings',
-          'Polymoog-style strings on Synth 2',
-          `Press **Synth 2** and choose a cold string or pad Patch. Make three patterns in the **Synth 2 column** (pads 2, 10 and 18):
+          'Add the strings',
+          `Press **Synth 2** and choose a cold, long sound (look for strings or pad in the name). Make three patterns in the **Synth 2 column** (pads 2, 10 and 18):
 
 1. **A major** (pads 25, 27, 29): hold step 1 and press them, set **Gate** to 16 (**pad 32**), then **Duplicate** + **Step Page**
 2. copy pattern 1 to pattern 2 (**Duplicate**, pad 2, pad 10)
@@ -746,11 +745,11 @@ ${entries(p3)}`,
         ),
         step(
           'chain',
-          'Chain the six bars',
-          `In **Patterns**, hold **pad 1** and press **pad 17** to chain Synth 1's patterns 1–3, then hold **pad 2** and press **pad 18** for Synth 2. Press **Play**: four bars on A, two on G, round and round.`,
+          'Join it all together',
+          `In **Patterns**, hold **pad 1** and press **pad 17** to chain Synth 1's patterns 1–3, then hold **pad 2** and press **pad 18** for Synth 2. Press **Play** and you'll hear four bars on A, then two on G, round and round.`,
           { highlight: ['patterns', 'pad-1', 'pad-17', 'pad-2', 'pad-18'] },
         ),
-        common.save('You have the Cars riff and its chord change.'),
+        common.save("That's Cars."),
       ],
     }),
   )
