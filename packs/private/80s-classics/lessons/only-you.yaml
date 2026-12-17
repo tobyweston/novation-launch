@@ -13,6 +13,8 @@ sources:
     url: https://userguides.novationmusic.com/hc/en-gb/articles/25494476232594-Introduction-to-the-Circuit-Tracks
   - label: Only You (Hooktheory TheoryTab)
     url: https://www.hooktheory.com/theorytab/view/yazoo/only-you
+  - label: Only You intro arpeggio, guitar tab (GuitareTab)
+    url: https://www.guitaretab.com/y/yazoo/364710.html
   - label: Only You (Wikipedia)
     url: https://en.wikipedia.org/wiki/Only_You_(Yazoo_song)
 soundPack:
@@ -30,7 +32,7 @@ steps:
     instructions: |-
       Vince Clarke wrote "Only You" on guitar just after leaving Depeche Mode, then turned the guitar part into a synth **arpeggio**, which is a chord played one note at a time. It was Yazoo's first single, and it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
 
-      In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; we couldn't find the exact arpeggio from the record, so you'll play a simple one made from the chords.
+      In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; nobody seems to have written down the synth arpeggio from the record, so ours takes its shape from a guitar tab of the intro and uses it on each chord.
   - id: new-project
     title: Start a new Project
     kind: self-tick
@@ -74,27 +76,27 @@ steps:
       - pad-1
       - step-page
     instructions: |-
-      Press **Synth 1** and choose a soft, bell-like Patch. In **Patterns**, select **pad 1** (Synth 1, pattern 1), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
+      Press **Synth 1** and choose a soft, bell-like Patch. In **Patterns**, select **pad 1** (Synth 1, pattern 1), go to **Note** and press **Step Page** for 32 steps. Each chord is played the same way: its main note, the same note higher up, then the two notes in between coming back down. That's four notes, played twice a bar.
 
       **Steps 1–16** (Step Page blue):
 
       - hold **step pad 1**, press **pad 28** (D)
-      - hold **step pad 3**, press **pad 30** (F♯)
+      - hold **step pad 3**, press **pad 20** (high D)
       - hold **step pad 5**, press **pad 32** (A)
       - hold **step pad 7**, press **pad 30** (F♯)
       - hold **step pad 9**, press **pad 28** (D)
-      - hold **step pad 11**, press **pad 30** (F♯)
+      - hold **step pad 11**, press **pad 20** (high D)
       - hold **step pad 13**, press **pad 32** (A)
       - hold **step pad 15**, press **pad 30** (F♯)
 
       **Steps 17–32**: press **Step Page** so it lights orange, then:
 
       - hold **step pad 1**, press **pad 29** (E)
-      - hold **step pad 3**, press **pad 31** (G♯)
+      - hold **step pad 3**, press **pad 21** (high E)
       - hold **step pad 5**, press **pad 18** (B)
       - hold **step pad 7**, press **pad 31** (G♯)
       - hold **step pad 9**, press **pad 29** (E)
-      - hold **step pad 11**, press **pad 31** (G♯)
+      - hold **step pad 11**, press **pad 21** (high E)
       - hold **step pad 13**, press **pad 18** (B)
       - hold **step pad 15**, press **pad 31** (G♯)
 
@@ -109,27 +111,27 @@ steps:
       - pad-9
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 9** (Synth 1, pattern 2), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
+      In **Patterns**, select **pad 9** (Synth 1, pattern 2), go to **Note** and press **Step Page** for 32 steps. Each chord is played the same way: its main note, the same note higher up, then the two notes in between coming back down. That's four notes, played twice a bar.
 
       **Steps 1–16** (Step Page blue):
 
       - hold **step pad 1**, press **pad 25** (A)
-      - hold **step pad 3**, press **pad 27** (C♯)
+      - hold **step pad 3**, press **pad 32** (high A)
       - hold **step pad 5**, press **pad 29** (E)
       - hold **step pad 7**, press **pad 27** (C♯)
       - hold **step pad 9**, press **pad 25** (A)
-      - hold **step pad 11**, press **pad 27** (C♯)
+      - hold **step pad 11**, press **pad 32** (high A)
       - hold **step pad 13**, press **pad 29** (E)
       - hold **step pad 15**, press **pad 27** (C♯)
 
       **Steps 17–32**: press **Step Page** so it lights orange, then:
 
       - hold **step pad 1**, press **pad 28** (D)
-      - hold **step pad 3**, press **pad 30** (F♯)
+      - hold **step pad 3**, press **pad 20** (high D)
       - hold **step pad 5**, press **pad 32** (A)
       - hold **step pad 7**, press **pad 30** (F♯)
       - hold **step pad 9**, press **pad 28** (D)
-      - hold **step pad 11**, press **pad 30** (F♯)
+      - hold **step pad 11**, press **pad 20** (high D)
       - hold **step pad 13**, press **pad 32** (A)
       - hold **step pad 15**, press **pad 30** (F♯)
 
@@ -144,27 +146,27 @@ steps:
       - pad-17
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 17** (Synth 1, pattern 3), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
+      In **Patterns**, select **pad 17** (Synth 1, pattern 3), go to **Note** and press **Step Page** for 32 steps. Each chord is played the same way: its main note, the same note higher up, then the two notes in between coming back down. That's four notes, played twice a bar.
 
       **Steps 1–16** (Step Page blue):
 
       - hold **step pad 1**, press **pad 28** (D)
-      - hold **step pad 3**, press **pad 30** (F♯)
+      - hold **step pad 3**, press **pad 20** (high D)
       - hold **step pad 5**, press **pad 32** (A)
       - hold **step pad 7**, press **pad 30** (F♯)
       - hold **step pad 9**, press **pad 28** (D)
-      - hold **step pad 11**, press **pad 30** (F♯)
+      - hold **step pad 11**, press **pad 20** (high D)
       - hold **step pad 13**, press **pad 32** (A)
       - hold **step pad 15**, press **pad 30** (F♯)
 
       **Steps 17–32**: press **Step Page** so it lights orange, then:
 
       - hold **step pad 1**, press **pad 29** (E)
-      - hold **step pad 3**, press **pad 31** (G♯)
+      - hold **step pad 3**, press **pad 21** (high E)
       - hold **step pad 5**, press **pad 18** (B)
       - hold **step pad 7**, press **pad 31** (G♯)
       - hold **step pad 9**, press **pad 29** (E)
-      - hold **step pad 11**, press **pad 31** (G♯)
+      - hold **step pad 11**, press **pad 21** (high E)
       - hold **step pad 13**, press **pad 18** (B)
       - hold **step pad 15**, press **pad 31** (G♯)
 
@@ -179,27 +181,27 @@ steps:
       - pad-25
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 25** (Synth 1, pattern 4), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
+      In **Patterns**, select **pad 25** (Synth 1, pattern 4), go to **Note** and press **Step Page** for 32 steps. Each chord is played the same way: its main note, the same note higher up, then the two notes in between coming back down. That's four notes, played twice a bar.
 
       **Steps 1–16** (Step Page blue):
 
       - hold **step pad 1**, press **pad 25** (A)
-      - hold **step pad 3**, press **pad 27** (C♯)
+      - hold **step pad 3**, press **pad 32** (high A)
       - hold **step pad 5**, press **pad 29** (E)
       - hold **step pad 7**, press **pad 27** (C♯)
       - hold **step pad 9**, press **pad 25** (A)
-      - hold **step pad 11**, press **pad 27** (C♯)
+      - hold **step pad 11**, press **pad 32** (high A)
       - hold **step pad 13**, press **pad 29** (E)
       - hold **step pad 15**, press **pad 27** (C♯)
 
       **Steps 17–32**: press **Step Page** so it lights orange, then:
 
       - hold **step pad 1**, press **pad 25** (A)
-      - hold **step pad 3**, press **pad 27** (C♯)
+      - hold **step pad 3**, press **pad 32** (high A)
       - hold **step pad 5**, press **pad 29** (E)
       - hold **step pad 7**, press **pad 27** (C♯)
       - hold **step pad 9**, press **pad 25** (A)
-      - hold **step pad 11**, press **pad 27** (C♯)
+      - hold **step pad 11**, press **pad 32** (high A)
       - hold **step pad 13**, press **pad 29** (E)
       - hold **step pad 15**, press **pad 27** (C♯)
 
@@ -353,7 +355,7 @@ target:
             - step: 1
               pad: 28
             - step: 3
-              pad: 30
+              pad: 20
             - step: 5
               pad: 32
             - step: 7
@@ -361,7 +363,7 @@ target:
             - step: 9
               pad: 28
             - step: 11
-              pad: 30
+              pad: 20
             - step: 13
               pad: 32
             - step: 15
@@ -369,7 +371,7 @@ target:
             - step: 17
               pad: 29
             - step: 19
-              pad: 31
+              pad: 21
             - step: 21
               pad: 18
             - step: 23
@@ -377,7 +379,7 @@ target:
             - step: 25
               pad: 29
             - step: 27
-              pad: 31
+              pad: 21
             - step: 29
               pad: 18
             - step: 31
@@ -387,7 +389,7 @@ target:
             - step: 1
               pad: 25
             - step: 3
-              pad: 27
+              pad: 32
             - step: 5
               pad: 29
             - step: 7
@@ -395,7 +397,7 @@ target:
             - step: 9
               pad: 25
             - step: 11
-              pad: 27
+              pad: 32
             - step: 13
               pad: 29
             - step: 15
@@ -403,7 +405,7 @@ target:
             - step: 17
               pad: 28
             - step: 19
-              pad: 30
+              pad: 20
             - step: 21
               pad: 32
             - step: 23
@@ -411,7 +413,7 @@ target:
             - step: 25
               pad: 28
             - step: 27
-              pad: 30
+              pad: 20
             - step: 29
               pad: 32
             - step: 31
@@ -421,7 +423,7 @@ target:
             - step: 1
               pad: 28
             - step: 3
-              pad: 30
+              pad: 20
             - step: 5
               pad: 32
             - step: 7
@@ -429,7 +431,7 @@ target:
             - step: 9
               pad: 28
             - step: 11
-              pad: 30
+              pad: 20
             - step: 13
               pad: 32
             - step: 15
@@ -437,7 +439,7 @@ target:
             - step: 17
               pad: 29
             - step: 19
-              pad: 31
+              pad: 21
             - step: 21
               pad: 18
             - step: 23
@@ -445,7 +447,7 @@ target:
             - step: 25
               pad: 29
             - step: 27
-              pad: 31
+              pad: 21
             - step: 29
               pad: 18
             - step: 31
@@ -455,7 +457,7 @@ target:
             - step: 1
               pad: 25
             - step: 3
-              pad: 27
+              pad: 32
             - step: 5
               pad: 29
             - step: 7
@@ -463,7 +465,7 @@ target:
             - step: 9
               pad: 25
             - step: 11
-              pad: 27
+              pad: 32
             - step: 13
               pad: 29
             - step: 15
@@ -471,7 +473,7 @@ target:
             - step: 17
               pad: 25
             - step: 19
-              pad: 27
+              pad: 32
             - step: 21
               pad: 29
             - step: 23
@@ -479,7 +481,7 @@ target:
             - step: 25
               pad: 25
             - step: 27
-              pad: 27
+              pad: 32
             - step: 29
               pad: 29
             - step: 31

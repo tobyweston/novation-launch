@@ -757,23 +757,24 @@ ${entries(p3)}`,
 
 // ---- Only You ----------------------------------------------------------------
 {
-  // A major: 25 A, 26 B, 27 C#, 28 D, 29 E, 30 F#, 31 G#, 32 A'; upper 18 B'.
+  // A major: 25 A, 26 B, 27 C#, 28 D, 29 E, 30 F#, 31 G#, 32 A'; upper 17 A', 18 B', 20 D', 21 E'.
+  // Root, root an octave up, fifth, third: the shape of the intro figure in the guitar tab.
   const arps = {
     D: [
       [28, 'D'],
-      [30, 'F♯'],
+      [20, 'high D'],
       [32, 'A'],
       [30, 'F♯'],
     ],
     E: [
       [29, 'E'],
-      [31, 'G♯'],
+      [21, 'high E'],
       [18, 'B'],
       [31, 'G♯'],
     ],
     A: [
       [25, 'A'],
-      [27, 'C♯'],
+      [32, 'high A'],
       [29, 'E'],
       [27, 'C♯'],
     ],
@@ -836,7 +837,7 @@ ${entries(p3)}`,
     step(
       `arp-${i + 1}`,
       `Arpeggio pattern ${i + 1}: ${a} then ${b}`,
-      `${i === 0 ? 'Press **Synth 1** and choose a soft, bell-like Patch. ' : ''}In **Patterns**, select **pad ${i * 8 + 1}** (Synth 1, pattern ${i + 1}), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
+      `${i === 0 ? 'Press **Synth 1** and choose a soft, bell-like Patch. ' : ''}In **Patterns**, select **pad ${i * 8 + 1}** (Synth 1, pattern ${i + 1}), go to **Note** and press **Step Page** for 32 steps. Each chord is played the same way: its main note, the same note higher up, then the two notes in between coming back down. That's four notes, played twice a bar.
 
 ${entries([...arpBar(a, 0), ...arpBar(b, 16)])}`,
       { highlight: ['synth-1', 'patterns', `pad-${i * 8 + 1}`, 'step-page'] },
@@ -863,6 +864,10 @@ ${entries(notes)}`,
         {
           label: 'Only You (Hooktheory TheoryTab)',
           url: 'https://www.hooktheory.com/theorytab/view/yazoo/only-you',
+        },
+        {
+          label: 'Only You intro arpeggio, guitar tab (GuitareTab)',
+          url: 'https://www.guitaretab.com/y/yazoo/364710.html',
         },
         {
           label: 'Only You (Wikipedia)',
@@ -892,7 +897,7 @@ ${entries(notes)}`,
           'About the track',
           `Vince Clarke wrote "Only You" on guitar just after leaving Depeche Mode, then turned the guitar part into a synth **arpeggio**, which is a chord played one note at a time. It was Yazoo's first single, and it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
 
-In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; we couldn't find the exact arpeggio from the record, so you'll play a simple one made from the chords.`,
+In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; nobody seems to have written down the synth arpeggio from the record, so ours takes its shape from a guitar tab of the intro and uses it on each chord.`,
         ),
         common.newProject,
         setup({ bpm: 108, scalePad: 18, scaleName: 'Major', keyPad: 14, keyName: 'A' }),
