@@ -836,7 +836,7 @@ ${entries(p3)}`,
     step(
       `arp-${i + 1}`,
       `Arpeggio pattern ${i + 1}: ${a} then ${b}`,
-      `${i === 0 ? 'Press **Synth 1** and choose a soft, bell-like Patch. ' : ''}In **Patterns**, select **pad ${i * 8 + 1}** (Synth 1, pattern ${i + 1}), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+      `${i === 0 ? 'Press **Synth 1** and choose a soft, bell-like Patch. ' : ''}In **Patterns**, select **pad ${i * 8 + 1}** (Synth 1, pattern ${i + 1}), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
 
 ${entries([...arpBar(a, 0), ...arpBar(b, 16)])}`,
       { highlight: ['synth-1', 'patterns', `pad-${i * 8 + 1}`, 'step-page'] },
@@ -845,8 +845,8 @@ ${entries([...arpBar(a, 0), ...arpBar(b, 16)])}`,
   const melodySteps = melody.map((notes, i) =>
     step(
       `melody-${i + 1}`,
-      `Melody pattern ${i + 1}`,
-      `${i === 0 ? 'Press **Synth 2** and choose a warm lead Patch. This is the chorus melody, played on the synth. ' : ''}In **Patterns**, select **pad ${i * 8 + 2}** (Synth 2, pattern ${i + 1}), go to **Note**, press **Step Page** for 32 steps:
+      `Tune pattern ${i + 1}`,
+      `${i === 0 ? 'Press **Synth 2** and choose a warm lead Patch. This part is the tune that is sung in the chorus. ' : ''}In **Patterns**, select **pad ${i * 8 + 2}** (Synth 2, pattern ${i + 1}), go to **Note**, press **Step Page** for 32 steps:
 
 ${entries(notes)}`,
       { highlight: ['synth-2', 'patterns', `pad-${i * 8 + 2}`] },
@@ -857,7 +857,7 @@ ${entries(notes)}`,
       id: 'only-you',
       title: 'Only You (Yazoo, 1982)',
       summary:
-        'The chorus: an arpeggiated chord sequence on one synth and the melody on the other, over eight chained bars.',
+        'Build the chorus, with chords played one note at a time on one synth and the tune on the other',
       minutes: 50,
       sources: [
         {
@@ -890,15 +890,15 @@ ${entries(notes)}`,
         step(
           'about',
           'About the track',
-          `Vince Clarke wrote "Only You" just after leaving Depeche Mode, first on guitar, then turned the part into a sequenced **synth arpeggio**. Yazoo's first single, it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
+          `Vince Clarke wrote "Only You" on guitar just after leaving Depeche Mode, then turned the guitar part into a synth **arpeggio**, which is a chord played one note at a time. It was Yazoo's first single, and it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
 
-This build covers the **chorus**: eight bars, so four chained 32-step patterns per synth. The chords and melody follow a Hooktheory transcription; the exact arpeggio on the record isn't in our sources, so we build a simple one from the chords.`,
+In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; we couldn't find the exact arpeggio from the record, so you'll play a simple one made from the chords.`,
         ),
         common.newProject,
         setup({ bpm: 108, scalePad: 18, scaleName: 'Major', keyPad: 14, keyName: 'A' }),
         step(
           'drums',
-          'A gentle beat',
+          'Add the drums',
           `- **Drum 1** (kick): ${list([1, 9])}
 - **Drum 2** (snare): ${list([5, 13])}
 - **Drum 3** (closed hat): ${list([1, 3, 5, 7, 9, 11, 13, 15])}
@@ -909,24 +909,24 @@ ${approx('the drum part.')}`,
         ...arpSteps,
         step(
           'chain-arp',
-          'Chain the arpeggio',
-          `In **Patterns**, hold **pad 1** and press **pad 25** to chain Synth 1's patterns 1–4: **D E | A D | D E | A A**. Press **Play** and let it cycle.`,
+          'Join the arpeggio together',
+          `In **Patterns**, hold **pad 1** and press **pad 25** to chain Synth 1's patterns 1–4: **D E | A D | D E | A A**. Press **Play** and let it go round.`,
           { highlight: ['patterns', 'pad-1', 'pad-25'] },
         ),
         ...melodySteps,
         step(
           'chain-melody',
-          'Chain the melody',
-          `Pattern 4 of the melody stays empty (the last note rings over it). In **Patterns**, hold **pad 2** and press **pad 26** to chain Synth 2's patterns 1–4. Press **Play**: the full chorus.`,
+          'Join the tune together',
+          `Pattern 4 of the tune stays empty (the last note rings over it). In **Patterns**, hold **pad 2** and press **pad 26** to chain Synth 2's patterns 1–4. Press **Play** to hear the whole chorus.`,
           { highlight: ['patterns', 'pad-2', 'pad-26'] },
         ),
         step(
           'gate',
-          'Shape the melody',
-          `Some melody notes should be longer. In **Gate**, try lengthening the last note of each phrase (for example the A on step 23 of pattern 2) to four steps or more.`,
+          'Make some notes longer',
+          `Some notes in the tune should last longer. In **Gate**, try lengthening the last note of each phrase (for example the A on step 23 of pattern 2) to four steps or more.`,
           { optional: true, highlight: ['gate'] },
         ),
-        common.save('You have the Only You chorus: arpeggio and melody over eight bars.'),
+        common.save("That's the chorus of Only You."),
       ],
     }),
   )

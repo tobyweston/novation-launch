@@ -5,7 +5,7 @@ title: Only You (Yazoo, 1982)
 kind: track-build
 status: draft
 genre: synth-pop-80s
-summary: 'The chorus: an arpeggiated chord sequence on one synth and the melody on the other, over eight chained bars.'
+summary: Build the chorus, with chords played one note at a time on one synth and the tune on the other
 estimatedMinutes: 50
 firmwareTarget: latest
 sources:
@@ -28,9 +28,9 @@ steps:
     title: About the track
     kind: self-tick
     instructions: |-
-      Vince Clarke wrote "Only You" just after leaving Depeche Mode, first on guitar, then turned the part into a sequenced **synth arpeggio**. Yazoo's first single, it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
+      Vince Clarke wrote "Only You" on guitar just after leaving Depeche Mode, then turned the guitar part into a synth **arpeggio**, which is a chord played one note at a time. It was Yazoo's first single, and it reached number two in the UK in 1982. It's in **A major** at about **108 BPM**.
 
-      This build covers the **chorus**: eight bars, so four chained 32-step patterns per synth. The chords and melody follow a Hooktheory transcription; the exact arpeggio on the record isn't in our sources, so we build a simple one from the chords.
+      In this lesson you'll build the **chorus**. It's eight bars, so each synth gets four 32-step patterns chained together. The chords and melody follow a Hooktheory transcription; we couldn't find the exact arpeggio from the record, so you'll play a simple one made from the chords.
   - id: new-project
     title: Start a new Project
     kind: self-tick
@@ -52,7 +52,7 @@ steps:
       Then press **Synth 1**, **Scales**, and choose **Major** (**pad 18**) in the key of **A** (**pad 14**). A scale is a set of notes that sound right together. This sets it for both synths, so every note on the keyboard pads will fit the song.
   - id: drums
     hear: ['drum-1', 'drum-2', 'drum-3']
-    title: A gentle beat
+    title: Add the drums
     kind: self-tick
     highlight:
       - drum-1
@@ -74,7 +74,7 @@ steps:
       - pad-1
       - step-page
     instructions: |-
-      Press **Synth 1** and choose a soft, bell-like Patch. In **Patterns**, select **pad 1** (Synth 1, pattern 1), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+      Press **Synth 1** and choose a soft, bell-like Patch. In **Patterns**, select **pad 1** (Synth 1, pattern 1), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
 
       **Steps 1–16** (Step Page blue):
 
@@ -109,7 +109,7 @@ steps:
       - pad-9
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 9** (Synth 1, pattern 2), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+      In **Patterns**, select **pad 9** (Synth 1, pattern 2), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
 
       **Steps 1–16** (Step Page blue):
 
@@ -144,7 +144,7 @@ steps:
       - pad-17
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 17** (Synth 1, pattern 3), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+      In **Patterns**, select **pad 17** (Synth 1, pattern 3), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
 
       **Steps 1–16** (Step Page blue):
 
@@ -179,7 +179,7 @@ steps:
       - pad-25
       - step-page
     instructions: |-
-      In **Patterns**, select **pad 25** (Synth 1, pattern 4), go to **Note** and press **Step Page** for 32 steps. Each bar walks up and down the chord: root, third, fifth, third.
+      In **Patterns**, select **pad 25** (Synth 1, pattern 4), go to **Note** and press **Step Page** for 32 steps. Each bar plays up through the three notes of a chord and back to the middle one, over and over.
 
       **Steps 1–16** (Step Page blue):
 
@@ -206,23 +206,23 @@ steps:
       Press **Step Page** again to go back to steps 1–16.
   - id: chain-arp
     hear: ['synth-1']
-    title: Chain the arpeggio
+    title: Join the arpeggio together
     kind: self-tick
     highlight:
       - patterns
       - pad-1
       - pad-25
-    instructions: "In **Patterns**, hold **pad 1** and press **pad 25** to chain Synth 1's patterns 1–4: **D E | A D | D E | A A**. Press **Play** and let it cycle."
+    instructions: "In **Patterns**, hold **pad 1** and press **pad 25** to chain Synth 1's patterns 1–4: **D E | A D | D E | A A**. Press **Play** and let it go round."
   - id: melody-1
     hear: ['synth-2/1']
-    title: Melody pattern 1
+    title: Tune pattern 1
     kind: self-tick
     highlight:
       - synth-2
       - patterns
       - pad-2
     instructions: |-
-      Press **Synth 2** and choose a warm lead Patch. This is the chorus melody, played on the synth. In **Patterns**, select **pad 2** (Synth 2, pattern 1), go to **Note**, press **Step Page** for 32 steps:
+      Press **Synth 2** and choose a warm lead Patch. This part is the tune that is sung in the chorus. In **Patterns**, select **pad 2** (Synth 2, pattern 1), go to **Note**, press **Step Page** for 32 steps:
 
       **Steps 1–16** (Step Page blue):
 
@@ -243,7 +243,7 @@ steps:
       Press **Step Page** again to go back to steps 1–16.
   - id: melody-2
     hear: ['synth-2/2']
-    title: Melody pattern 2
+    title: Tune pattern 2
     kind: self-tick
     highlight:
       - synth-2
@@ -271,7 +271,7 @@ steps:
       Press **Step Page** again to go back to steps 1–16.
   - id: melody-3
     hear: ['synth-2/3']
-    title: Melody pattern 3
+    title: Tune pattern 3
     kind: self-tick
     highlight:
       - synth-2
@@ -297,27 +297,27 @@ steps:
       Press **Step Page** again to go back to steps 1–16.
   - id: chain-melody
     hear: ['synth-2']
-    title: Chain the melody
+    title: Join the tune together
     kind: self-tick
     highlight:
       - patterns
       - pad-2
       - pad-26
-    instructions: "Pattern 4 of the melody stays empty (the last note rings over it). In **Patterns**, hold **pad 2** and press **pad 26** to chain Synth 2's patterns 1–4. Press **Play**: the full chorus."
+    instructions: Pattern 4 of the tune stays empty (the last note rings over it). In **Patterns**, hold **pad 2** and press **pad 26** to chain Synth 2's patterns 1–4. Press **Play** to hear the whole chorus.
   - id: gate
     hear: []
-    title: Shape the melody
+    title: Make some notes longer
     kind: self-tick
     optional: true
     highlight:
       - gate
-    instructions: Some melody notes should be longer. In **Gate**, try lengthening the last note of each phrase (for example the A on step 23 of pattern 2) to four steps or more.
+    instructions: Some notes in the tune should last longer. In **Gate**, try lengthening the last note of each phrase (for example the A on step 23 of pattern 2) to four steps or more.
   - id: save
     title: Save it
     kind: self-tick
     highlight:
       - save
-    instructions: 'Press **Save** twice. You have the Only You chorus: arpeggio and melody over eight bars.'
+    instructions: Press **Save** twice. That's the chorus of Only You.
 target:
   bpm: 108
   scale:
